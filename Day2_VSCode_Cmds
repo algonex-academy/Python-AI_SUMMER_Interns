@@ -1,0 +1,115 @@
+VSCODE CMDS & SHORTCUTS - VS Code itself is just an editor
+
+The commands run inside its terminal, which behaves like:
+- Command Prompt (Windows)
+- PowerShell
+- Bash (Linux/macOS)
+-> So when you type commands in VS Code, you're actually using the system terminal
+
+1. BASIC TERMINAL COMMANDS
+ Command                  What It Does             
+ pwd             Show current folder path 
+ ls              List files (Linux/macOS) 
+ dir             List files (Windows)     
+ cd folder_name  Enter folder             
+ cd ..           Go back one folder       
+ cls / clear   Clear terminal screen  
+
+2. FILE & FOLDER COMMANDS
+   Command                          What It Does      
+ mkdir project                | Create new folder 
+ rmdir folder                 | Delete folder     
+ type nul > file.py (Windows) | Create file       
+ touch file.py (Linux/macOS)  | Create file       
+
+3. PYTHON COMMANDS - Used to run Python Codes
+ Command          What It Does                  
+python file.py | Run Python script             
+python         | Open Python interactive shell 
+exit()         | Exit Python shell             
+
+4. GIT COMMANDS - Used for Verwsion control with GitHub for You guys
+ Command                      Purpose              
+ git init                | Start Git in project 
+ git status              | Check changes        
+ git add .               | Add files            
+ git commit -m "message" | Save version         
+ git push                | Upload to GitHub     
+ git pull                | Get latest updates   
+
+5. PACKAGE / LIBRARY COMMANDS for Interns - Used to Install Python libraries
+ Command                        What It Does            
+ pip install package_name | Install library       Ex:  pip install pandas   
+ pip list                 | Show installed packages 
+ pip uninstall package    | Remove package          
+
+6. VIRTUAL ENVIRONMENT COMMANDS - Imp for SPARK/Intern students real projects
+ Command                          Purpose                
+python -m venv env      | Create environment     
+env\Scripts\activate    | Activate (Windows)     
+source env/bin/activate | Activate (Linux/macOS) 
+deactivate              | Exit environment       
+
+7. PROJECT EXECUTION COMMANDS
+Command                      What It Does       
+python main.py            | Run main project   
+python app.py             | Run backend script 
+uvicorn main:app --reload | Run FastAPI app    
+
+Essential Shortcuts in Visual Studio Code chudhaama::
+1. CORE SHORTCUTS - Don't miss memorize use it daily
+ Shortcut            Action  enti                  
+Ctrl + S         | Save file                    
+Ctrl + `         | Open/Close terminal          
+Ctrl + Shift + P | Command Palette (power menu) 
+Ctrl + /         | Comment / Uncomment code     
+Ctrl + A         | Select all                   
+Ctrl + C / V / X | Copy / Paste / Cut           
+
+2.FILE & NAVIGATION SHORTCUTS
+Shortcut            Action enti               
+Ctrl + P         | Quick open file      
+Ctrl + Tab       | Switch between files 
+Ctrl + W         | Close file           
+Ctrl + Shift + N | New VS Code window   
+Ctrl + N         | New file    
+
+3. CODE EDITING SHORTCUTS
+Shortcut                    Action                
+Alt + ↑ / ↓      | Move line up/down     
+Shift + Alt + ↓  | Duplicate line        
+Ctrl + Enter     | New line below        
+Ctrl + Shift + K | Delete line           
+Ctrl + D         | Select same word      
+Ctrl + Shift + L | Select all same words 
+
+4. SEARCH & FIND
+Shortcut	            Action chudu
+Ctrl + F	         Find in file
+Ctrl + H	          Replace
+Ctrl + Shift + F	Search entire project
+
+TERMINAL SHORTCUTS
+Shortcut	    Action
+Ctrl + `	  Open terminal
+Ctrl + C	  Stop running program
+Up Arrow	  Previous command
+Tab	         Auto-complete command
+
+Oka real Development Flow iaane untundi INTERNS:
+mkdir CareerOS
+cd CareerOS
+type nul > main.py
+python main.py
+git init
+git add .
+git commit -m "Day 1 project"
+git push
+
+COMMONga STUDENT MISTAKES
+1. Typing commands in Python file instead of terminal
+2. Wrong folder locationlo run cheyadam
+3. Spaces in folder names causing issues
+4. Forgetting to save file before running
+
+VS Code anedi is just your workspace -> but the terminal is where real control happens
