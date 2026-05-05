@@ -1,4 +1,4 @@
-DAY-1: 
+DAY-1: CLI(COMMAND LINE INTERFACE) - A CLI is simply a way to interact with a computer by typing commands instead of clicking buttons
 What they ship by end of day 1
 
 A file called hello.py that prints their name, college, and 'I am building a job tracker.' Pushed to a GitHub repo called job-tracker. Public. With a README.
