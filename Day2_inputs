@@ -8,3 +8,4 @@ Comparison operators: ==, !=, len()
 String methods: .strip(), .upper(), .lower()
 Debugging: reading a traceback line by line
 
+-> Escape characters are special characters used inside strings to perform special actions
