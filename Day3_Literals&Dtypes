@@ -1,0 +1,39 @@
+Data Types and Literals in Python
+
+Data Types: What kind of data the program is handling
+Literals: Actual fixed values written directly in code
+
+1. DATA TYPES (Because software handles different kinds of information)
+A datatype tells Python:
+- what type of value is stored
+- what operations are possible
+- how memory should handle it
+
+Examples: age -> number
+name -> text
+salary -> decimal
+login status -> true/false
+Different data - different behavior
+
+ Data Type     Meaning               Example            
+ int       | Integer numbers      |     A= 10               
+ float     | Decimal numbers      |  A= 99.5             
+ str       | Text/String          | A="Rahul"          
+ bool      | True/False values    | A= True             
+ list      | Collection of values | A= [1,2,3]          
+ tuple     | Immutable collection | A=(1,2)            
+ set       | Unique values        | A= {1,2,3}          
+ dict      | Key-value data       | A= {"name":"Rahul"} 
+
+Variable	-> storage container
+Literal	  -> actual fixed value
+
+COMMON BEGINNER ERRORS
+age = 21
+print("Age: " + age) # Mixing datatypes incorrectly
+-> print("Age:", age) or print(f"Age: {age}")
+
+#2 Forgetting quotes for strings
+name = Rahul # Python thinks Rahul is variable
+-> name = "Rahul"
+
