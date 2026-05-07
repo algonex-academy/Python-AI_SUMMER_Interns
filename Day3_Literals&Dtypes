@@ -37,6 +37,43 @@ print("Age: " + age) # Mixing datatypes incorrectly
 name = Rahul # Python thinks Rahul is variable
 -> name = "Rahul"
 
+# Special Parameters in print() Function
+print(object1, object2, sep=' ', end='\n')
+1. sep=' ' -> space between values (Controls what comes BETWEEN printed values)
+
+print("Python", "AI", "Backend") 
+print("Python", "AI", "Backend", sep="-")
+print("Name", "Role", "CGPA", sep=" | ")
+print("Input", "Process", "Output", sep=" -> ")
+
+2. end='\n' -> newline after print (Controls what happens AFTER print statement)
+print("Hello")
+print("Indumathi") # end="\n"
+
+print("Hello", end=" ")
+print("Indumathi")
+
+print("Loading", end="...")
+print("Python", "AI", sep=" | ", end=" --> ")
+print("Ganesh")
+print(Ganesh)
+print("Hello\nWorld")
+print("Name:\tRahul")
+
+print("""
+=== CareerOS ===
+1. Add Profile
+2. View Profile
+3. Exit
+""")
+
+name = "Rahul"
+role = "AI Engineer"
+print(f"{name} is preparing for {role}")
+
+name = "Keerthana NRI"
+print("Welcome {}".format(name))
+
 ===== CareerOS =====
 Enter your name: Rahul
 Enter your college: ABC College
