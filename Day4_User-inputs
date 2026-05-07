@@ -1,0 +1,52 @@
+Inputs in Python:
+taking data from the user into the program
+
+Without input aythee: software becomes static (antee fixed values)
+With input: software becomes interactive (you can change for diff user)
+
+ Application | User Input         
+ Instagram   | username, password 
+ Swiggy      | delivery address   
+ Google      | search query       
+ ATM         | PIN                
+ CareerOS    | student details    
+
+-> Everything interactive in software starts with input
+
+COMMON INPUT TYPES
+1. STRING INPUT
+name = input("Enter name: ")
+2. INTEGER INPUT
+age = int(input("Enter age: "))
+3. FLOAT INPUT
+cgpa = float(input("Enter CGPA: "))
+
+4. BOOLEAN INPUT (Advanced) -> Usually handled manually
+status = input("Placed? (yes/no): ")
+
+MULTIPLE INPUTS
+name = input("Enter name: ")
+city = input("Enter city: ")
+
+a, b = input("Enter two values: ").split()
+
+name = input("Enter your name: ")
+role = input("Enter target role: ")
+cgpa = float(input("Enter CGPA: "))
+print(f"{name} is preparing for {role}")
+
+COMMON BEGINNER ERRORS
+#1 Forgetting Type Casting
+age = input("Enter age: ")
+print(age + 5) #Error
+
+-> age = int(input("Enter age: "))
+print(age + 5)
+
+#2 Wrong Input Type
+cgpa = int(input("Enter CGPA: ")) # if user enters 8.5 then use float
+
+#3 Input Variable Naming
+x = input()
+student_name = input("Enter student name: ") # Meaningful names improve readability
+
