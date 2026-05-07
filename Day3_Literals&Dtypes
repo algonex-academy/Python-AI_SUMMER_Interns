@@ -37,3 +37,46 @@ print("Age: " + age) # Mixing datatypes incorrectly
 name = Rahul # Python thinks Rahul is variable
 -> name = "Rahul"
 
+===== CareerOS =====
+Enter your name: Rahul
+Enter your college: ABC College
+Enter your target role: AI Engineer
+Enter your CGPA: 8.2
+Enter your skills: Python, SQL
+
+===== STUDENT PROFILE =====
+Name: Rahul
+College: ABC College
+Role: AI Engineer
+CGPA: 8.2
+Skills: Python, SQL
+
+Status: Eligible for Internship
+
+Try writing CODE on your own::
+print("===== CareerOS =====\n")
+
+# Taking Inputs
+name = input("Enter your name: ")
+college = input("Enter your college: ")
+role = input("Enter your target role: ")
+
+# Type Casting
+cgpa = float(input("Enter your CGPA: "))
+
+skills = input("Enter your skills: ")
+
+# Display Profile
+print("\n===== STUDENT PROFILE =====\n")
+
+print(f"Name: {name}")
+print(f"College: {college}")
+print(f"Role: {role}")
+print(f"CGPA: {cgpa}")
+print(f"Skills: {skills}")
+
+# Eligibility Check
+if cgpa >= 7.0:
+    print("\nStatus: Eligible for Internship")
+else:
+    print("\nStatus: Need Skill Improvement")
