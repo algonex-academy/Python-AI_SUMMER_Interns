@@ -1,0 +1,110 @@
+Python OPERATORS
+
+An operator is a symbol that performs an operation on data
+-> Operators help programs make calculations, comparisons, and decisions
+
+ Software Feature    Operator Usage       
+ Login validation  |      ==                
+ Eligibility check |      >=                
+ Price calculation |   +,  -, *         
+ AI filtering      |   and, or          
+ Ranking systems   |  comparison operators 
+
+ Type                 | Purpose                        
+ Arithmetic Operators | Mathematical operations       
+ Comparison Operators | Compare values                 
+ Logical Operators    | Combine conditions             
+ Assignment Operators | Assign/update values           
+ Membership Operators | Check existence                
+Identity Operators   | Compare memory/object identity 
+ Bitwise Operators    | Binary operations              
+
+1. ARITHMETIC OPERATORS - Used for calculations
+Operator              Example   
++     Addition            10 + 5
+-     Subtraction          10 - 5  
+*     Multiplication       10 * 5
+/     Division             10 / 5  
+//    Floor Division       10 // 3 
+%     Modulus (remainder)  10 % 3  
+ **    Power               2 ** 3  
+
+2. COMPARISON OPERATORS
+Used to compare values -> True, FalsE
+
+ Operator  Meaning          
+ ==     | Equal            
+ !=     | Not equal        
+ >      | Greater than     
+ <      | Less than        
+ >=     | Greater or equal 
+ <=     | Less or equal    
+
+if cgpa = 7:  # = means assignment
+-> if cgpa == 7: # IDI Correct
+
+3. LOGICAL OPERATORS-> Used to combine conditions
+ Operator  Meaning              
+and    | Both conditions true
+or     | At least one true    
+not    | Reverse result       
+
+Ex: print(True and True)
+print(True or False)
+print(not True)
+
+cgpa = int(input("Enter it amigo")
+skills = "Python"
+
+if cgpa >= 7 and skills == "Python":
+    print("Eligible")
+
+4. ASSIGNMENT OPERATORS -> Used to assign/update values
+Operator | Example  
+=      | x = 5  
++=     | x += 2 
+-=     | x -= 2
+*=     | x *= 2 
+
+count = 5
+count += 1
+print(count)
+
+5. MEMBERSHIP OPERATORS -> Check if value exists       
+in     | exists         
+not in | does not exist 
+
+skills = ["Python", "SQL"]
+print("Python" in skills)
+
+# Used in:
+search systems, validation, filtering
+
+6. IDENTITY OPERATORS -> Check if two objects are same in memory
+is     | same object      
+is not | different object 
+
+a = 10
+b = 10
+print(a is b)
+
+7. BITWISE OPERATORS (Advanced) -> Used in low-level operations
+Operator  Meaning 
+    &      | AND     
+    ^      | XOR     
+print(10 + 2 * 3)
+
+print("CareerOS")
+name = input("Enter name: ")
+cgpa = float(input("Enter CGPA: "))
+skills = input("Enter skill: ")
+
+if cgpa >= 7 and skills == "Python":
+    print(f"{name} is eligible")
+else:
+    print(f"{name} needs improvement")
+
+-> How does Swiggy calculate total?
+-> How does LinkedIn check eligibility?
+-> How does Instagram validate login? -> Then operators become meaningful
+
