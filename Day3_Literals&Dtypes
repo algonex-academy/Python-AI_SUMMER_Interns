@@ -60,13 +60,6 @@ print(Ganesh)
 print("Hello\nWorld")
 print("Name:\tRahul")
 
-print("""
-=== CareerOS ===
-1. Add Profile
-2. View Profile
-3. Exit
-""")
-
 name = "Rahul"
 role = "AI Engineer"
 print(f"{name} is preparing for {role}")
