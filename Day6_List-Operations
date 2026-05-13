@@ -1,0 +1,161 @@
+LIST: A list stores multiple values in one variable
+skills = ["Python", "SQL", "AI"]
+
+# wothout lists
+skill1 = "Python"
+skill2 = "SQL"
+skill3 = "AI"
+
+1. CREATING LIST
+numbers = [1, 2, 3]
+names = ["Rahul", "Anu"]
+mixed = [1, "Python", True]
+
+2. ACCESSING ELEMENTS
+# Positive Index
+skills = ["Python", "SQL", "AI"]
+print(skills[0])
+# Negative Index
+print(skills[-1])
+
+3. SLICING LISTS
+numbers = [1,2,3,4,5]
+print(numbers[1:4])
+
+4. MODIFYING ELEMENTS
+skills[1] = "Power BI"
+5. ADDING ELEMENTS ->  append() - Adds at end
+skills.append("FastAPI")
+
+6. INSERTING ELEMENTS → insert()
+skills.insert(1, "Git")
+
+7. EXTENDING LISTS → extend() - Combine lists
+a = [1,2]
+b = [3,4]
+
+a.extend(b)
+print(a)
+
+8. CONCATENATING LISTS
+list1 = [1,2]
+list2 = [3,4]
+result = list1 + list2
+
+9. REMOVING ELEMENTS ->  remove()
+skills.remove("SQL") # Removes specific value
+
+10. REMOVING LAST ELEMENT -> pop()
+skills.pop()
+
+11. POP USING INDEX
+skills.pop(1)
+
+12. DELETE USING del
+del skills[0]
+13. CLEAR ENTIRE LIST
+skills.clear()
+
+14. FIND LENGTH
+print(len(skills))
+15. CHECK EXISTENCE
+print("Python" in skills)
+
+16. COUNT OCCURRENCES
+numbers = [1,1,2,3]
+print(numbers.count(1))
+
+17. FIND INDEX
+skills.index("AI")
+
+18. SORT LIST
+numbers = [5,2,9]
+numbers.sort()
+numbers.sort(reverse=True) # DESCENDING SORT
+
+19. REVERSE LIST
+numbers.reverse()
+
+20. COPY LIST
+new_list = numbers.copy()
+
+21. LOOP THROUGH LIST
+for skill in skills:
+    print(skill)
+
+22. LOOP WITH INDEX
+for i in range(len(skills)):
+    print(i, skills[i])
+
+23. LIST COMPREHENSION (IMPORTANT)
+numbers = [1,2,3]
+squares = [x*x for x in numbers]
+print(squares)
+
+24. NESTED LISTS (MULTIPLE LISTS)
+List inside list
+students = [
+    ["Rahul", 21],
+    ["Anu", 22]
+]
+
+print(students[0][0]) # ACCESS NESTED DATA
+
+25. LOOP THROUGH NESTED LIST
+for student in students:
+    print(student)
+
+26. NESTED LOOP
+for student in students:
+    for value in student:
+        print(value)
+
+27. MULTIPLE LIST OPERATIONS
+ZIP LISTS - Combine lists together
+names = ["Rahul", "Anu"]
+roles = ["AI", "Backend"]
+
+for n, r in zip(names, roles):
+    print(n, r)
+
+
+28. FIND MAX/MIN
+numbers = [5,2,9]
+print(max(numbers))
+print(min(numbers))
+
+29. SUM OF LIST
+print(sum(numbers))
+print(numbers * 2) # Multiply lisr
+
+31. SPLIT STRING INTO LIST
+skills = "Python SQL AI"
+
+skills_list = skills.split()
+
+32. JOIN LIST INTO STRING
+skills = ["Python", "SQL"]
+
+print(", ".join(skills))
+
+students = []
+
+for i in range(2):
+    name = input("Enter name: ")
+    role = input("Enter role: ")
+
+    students.append([name, role])
+
+print("\n STUDENTs")
+
+for student in students:
+    print(student)
+
+ Domain             Usage               
+ AI         | datasets            
+ Backend    | API responses       
+ Analytics  | records             
+ Automation | batch processing    
+ E-commerce | product collections 
+
+
