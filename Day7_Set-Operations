@@ -1,0 +1,134 @@
+Set Operations in Python (simple collections -> intelligent collections)
+Sets are VERY important because they automatically handle:
+- uniqueness
+- filtering
+- mathematical operations - Real systems use this heavily interns
+
+
+A set isan unordered collection of unique values
+-> Sets are powerful endukantee real software constantly works with uniqueness and matching
+
+Sets Features for Interns:
+ Feature            Meaning               
+ Unordered | No fixed indexing     
+ Unique    | No duplicate values   
+ Mutable   | Can add/remove values 
+
+Ex raaskondi:
+skills = {"Python", "SQL", "AI"}
+
+numbers = {1,2,2,3,3,3}
+print(numbers) # DUPLICATES AUTOMATICALLY REMOVED
+Enduku ee sets companiesloo:
+Imagine:
+- duplicate email IDs
+- duplicate usernames
+- duplicate product IDs -> Sets solve these problems efficiently
+
+ List                     Set           
+ Ordered             | Unordered     
+ Duplicates allowed | No duplicates 
+ Indexing possible  | No indexing   
+
+BASIC SET OPERATIONS
+1. ADD ELEMENT -> add()
+skills.add("FastAPI")
+print(skills)
+
+2. ADD MULTIPLE VALUES -> update()
+skills.update(["Git", "Docker"])
+
+3. REMOVE ELEMENT -> remove()
+skills.remove("SQL") # If item doesn't exist: error occurs
+
+4. SAFE REMOVE -> discard()
+skills.discard("Java") # No error if missing
+ 
+5. REMOVE RANDOM ITEM -> pop()
+skills.pop()
+Since sets are unordered: random element removed
+
+6. CLEAR ENTIRE SET
+skills.clear()
+
+7. CHECK EXISTENCE
+print("Python" in skills) # Very common operation idi projectsloo
+
+SET MATHEMATICAL OPERATIONS -> THIS is where sets become powerful
+8. UNION (| or union()) - Combine all unique values
+a = {1,2,3}
+b = {3,4,5}
+print(a | b)
+''' Used in:
+- merging datasets
+- combining user permissions
+- AI keyword merging ''' 
+
+9. INTERSECTION (& or intersection()) ->Common values only
+
+a = {1,2,3}
+b = {2,3,4}
+print(a & b)
+
+'''Massively important in:
+- recommendation systems
+- common skills matching
+- mutual connections'''
+
+student_skills = {"Python", "SQL", "AI"}
+job_requirements = {"Python", "Git", "SQL"}
+
+matched = student_skills & job_requirements
+print(matched)
+
+10. DIFFERENCE (-) -> Values present in first set but not second
+
+a = {1,2,3}
+b = {2,3}
+print(a - b)
+
+Ekkada antee: 
+- missing skills
+- incomplete requirements
+- filtering systems
+
+student_skills = {"Python", "SQL"}
+required_skills = {"Python", "SQL", "Git"}
+
+missing = required_skills - student_skills
+print(missing)
+
+11. SYMMETRIC DIFFERENCE (^) -> Values NOT common in both sets
+a = {1,2,3}
+b = {3,4,5}
+print(a ^ b) # {1,2,4,5}
+
+12. SUBSET
+a = {1,2}
+b = {1,2,3}
+print(a.issubset(b))
+
+13. SUPERSET
+print(b.issuperset(a))
+
+14. DISJOINT SETS -> No common values
+a = {1,2}
+b = {3,4}
+print(a.isdisjoint(b))
+
+COMMON BEGINNER ERRORS telsukondi:
+ERROR 1 -> Trying indexing
+skills[0] # Sets do NOT support indexing
+ERROR 2 -> Using {} for empty set Wrong
+s = {} # Creates dictionary
+s = set() # ilaa correct
+
+student_skills = set(input("Enter your skills: ").split())
+job_skills = {"Python", "SQL", "Git"}
+
+matched = student_skills & job_skills
+missing = job_skills - student_skills
+
+print("\nMatched Skills:", matched)
+print("Missing Skills:", missing)
+
