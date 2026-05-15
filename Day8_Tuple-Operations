@@ -88,38 +88,38 @@ students = (
 print(students[0][0])
 
 
-CONVERT LIST <-> TUPLE
-LIST TO TUPLE
+16. CONVERT LIST <-> TUPLE
+# LIST TO TUPLE
 skills = ["Python", "SQL"]
-
 skills_tuple = tuple(skills)
-TUPLE TO LIST
+
+# TUPLE TO LIST
 skills_list = list(skills_tuple) # Useful when temporary modification needed.
 
-TUPLE CONCATENATION
+17. TUPLE CONCATENATION
 a = (1,2)
 b = (3,4)
-
 print(a + b)
-TUPLE REPETITION
+
+18. TUPLE REPETITION
 print((1,2) * 2)
 
  List               Tuple           
  Mutable         | Immutable       
  Uses []         | Uses ()      
- Can change data | Fixed data      
+ Can change data | Fixed data once declared   
  Slightly slower | Slightly faster 
 
 
-Practo\ise:
+Practise:
 student = (
-    "Sowmya Kakarla",
+    "Sowmya Yetti",
     21,
     "AI Engineer",
     8.5
 )
 
-print(f"Name : {student[0]}")
+print(f"Name : {student[0]}") 
 print(f"Age : {student[1]}")
 print(f"Role : {student[2]}")
 print(f"CGPA : {student[3]}")
