@@ -1,0 +1,127 @@
+Tuples in Python - "Not all data should be changeable" (That is exactly why tuples exist interns)
+
+A tuple is an ordered collection of values that CANNOT be modified after creation
+
+Antee immutable collection (can't change )
+Ex: student = ("Rahul", 21, "Python")
+
+Characteristics of Tuples:
+ Feature                Meaning            
+ Ordered           | Maintains sequence 
+ Immutable         | Cannot modify      
+ Allows duplicates | Yes                
+ Faster than lists | Generally yes  
+
+manaki TUPLES Enduku:
+Some data should NEVER accidentally change
+Examples:
+- coordinates
+- database records
+- configuration values
+- fixed user information -> Tuples protect such data
+
+Ex: location = (12.9716, 77.5946) # Latitude and longitude should stay fixed
+
+ACCESSING TUPLE ELEMENTS
+student = ("Nisha", 21, "Python")
+print(student[0])
+NEGATIVE INDEXING
+print(student[-1])
+
+SLICING TUPLES
+numbers = (1,2,3,4,5)
+print(numbers[1:4])
+
+student[0] = "Anu" # IMMUTABILITY -Immutability prevents accidental modification
+
+LOOPING THROUGH TUPLES
+skills = ("Python", "SQL", "AI")
+for skill in skills:
+    print(skill)
+
+TUPLE LENGTH
+print(len(skills))
+
+CHECKING EXISTENCE
+print("Python" in skills)
+
+COUNT VALUES
+numbers = (1,1,2,3)
+print(numbers.count(1))
+
+FIND INDEX
+skills.index("SQL")
+
+SINGLE ELEMENT TUPLE (IMPORTANT)
+t = (5) # error - this becomes integer
+t = (5,) # Correct - Comma is important
+
+TUPLE PACKING
+student = "Rahul", 21, "AI" # Python automatically creates tuple
+
+TUPLE UNPACKING - Very important feature
+
+name, age, role = student
+
+print(name)
+print(age)
+
+REAL INDUSTRY USE
+- API responses
+- database records
+- returning multiple values
+
+FUNCTION RETURN EXAMPLE
+def get_student():
+    return ("Rahul", 21)
+
+data = get_student()
+
+print(data)
+UNPACK DIRECTLY
+name, age = get_student() # Very clean coding style
+
+NESTED TUPLES
+students = (
+    ("Rahul", 21),
+    ("Anu", 22)
+)
+ACCESS NESTED TUPLES
+print(students[0][0])
+
+
+CONVERT LIST <-> TUPLE
+LIST TO TUPLE
+skills = ["Python", "SQL"]
+
+skills_tuple = tuple(skills)
+TUPLE TO LIST
+skills_list = list(skills_tuple) # Useful when temporary modification needed.
+
+TUPLE CONCATENATION
+a = (1,2)
+b = (3,4)
+
+print(a + b)
+TUPLE REPETITION
+print((1,2) * 2)
+
+ List               Tuple           
+ Mutable         | Immutable       
+ Uses []         | Uses ()      
+ Can change data | Fixed data      
+ Slightly slower | Slightly faster 
+
+
+Practo\ise:
+student = (
+    "Sowmya Kakarla",
+    21,
+    "AI Engineer",
+    8.5
+)
+
+print(f"Name : {student[0]}")
+print(f"Age : {student[1]}")
+print(f"Role : {student[2]}")
+print(f"CGPA : {student[3]}")
