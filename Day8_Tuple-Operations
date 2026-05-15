@@ -1,92 +1,90 @@
 Tuples in Python - "Not all data should be changeable" (That is exactly why tuples exist interns)
 
-A tuple is an ordered collection of values that CANNOT be modified after creation
+A tuple is an ordered collection of values that CANNOT be modified after creation/declaration
 
 Antee immutable collection (can't change )
-Ex: student = ("Rahul", 21, "Python")
+Ex: student = ("Venu", 21, "Python")
 
-Characteristics of Tuples:
- Feature                Meaning            
+Characteristics of Tuples:          
  Ordered           | Maintains sequence 
  Immutable         | Cannot modify      
  Allows duplicates | Yes                
- Faster than lists | Generally yes  
+ Faster than lists | Generally yes as it won't accept modification
 
 manaki TUPLES Enduku:
 Some data should NEVER accidentally change
 Examples:
-- coordinates
-- database records
-- configuration values
+- coordinates (Ex: location = (12.9716, 77.5946))
+- database records (Ex: emp_id, PAN, Adhar..)
+- configuration values 
 - fixed user information -> Tuples protect such data
 
-Ex: location = (12.9716, 77.5946) # Latitude and longitude should stay fixed
-
-ACCESSING TUPLE ELEMENTS
+Example of Tuple:
+D = ('Purnima', 20, 'kadapa', '75%', 'CSE', "MJRCET") 
+D[3] # 75%
+1. ACCESSING TUPLE ELEMENTS
 student = ("Nisha", 21, "Python")
 print(student[0])
-NEGATIVE INDEXING
-print(student[-1])
+print(student[-1]) # NEGATIVE INDEXING
 
-SLICING TUPLES
-numbers = (1,2,3,4,5)
-print(numbers[1:4])
+2. SLICING TUPLES
+numbers = (10,12,13,14,15)
+print(numbers[1:4]) # numbers[start:end-1]
 
-student[0] = "Anu" # IMMUTABILITY -Immutability prevents accidental modification
+3. IMMUTABILITY - Can't change once declare
+student = ("Nisha", 21, "Python")
+student[0] = "Anu" # Error-Immutability prevents accidental modification
 
-LOOPING THROUGH TUPLES
+4. LOOPING THROUGH TUPLES
 skills = ("Python", "SQL", "AI")
-for skill in skills:
-    print(skill)
+for u in skills:
+    print(u)
 
-TUPLE LENGTH
+5. TUPLE LENGTH
 print(len(skills))
 
-CHECKING EXISTENCE
+6. CHECKING EXISTENCE
 print("Python" in skills)
 
-COUNT VALUES
+7. COUNT VALUES
 numbers = (1,1,2,3)
-print(numbers.count(1))
+print(numbers.count(1)) # 2
 
-FIND INDEX
-skills.index("SQL")
+8. FIND INDEX
+skills.index("SQL") #
 
-SINGLE ELEMENT TUPLE (IMPORTANT)
-t = (5) # error - this becomes integer
+9. SINGLE ELEMENT TUPLE (imp)
+t = (5) # error - this becomes integer value
 t = (5,) # Correct - Comma is important
 
-TUPLE PACKING
-student = "Rahul", 21, "AI" # Python automatically creates tuple
+10. TUPLE PACKING
+student = "Mohan reddy", 21, "AI" # Python automatically creates tuple
 
-TUPLE UNPACKING - Very important feature
-
+11. TUPLE UNPACKING - Very imp feature
 name, age, role = student
-
 print(name)
 print(age)
 
-REAL INDUSTRY USE
+INDUSTRY USE of Tuples:
 - API responses
 - database records
 - returning multiple values
 
-FUNCTION RETURN EXAMPLE
+12. FUNCTION RETURN EXAMPLE
 def get_student():
     return ("Rahul", 21)
-
 data = get_student()
-
 print(data)
-UNPACK DIRECTLY
+
+13.  DIRECTLY
 name, age = get_student() # Very clean coding style
 
-NESTED TUPLES
+14. NESTED TUPLES
 students = (
     ("Rahul", 21),
     ("Anu", 22)
 )
-ACCESS NESTED TUPLES
+15. ACCESS NESTED TUPLES
 print(students[0][0])
 
 
