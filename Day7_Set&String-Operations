@@ -1,5 +1,7 @@
+# 𝑺𝒆𝒕𝒔 𝒂𝒏𝒅 𝑺𝒕𝒓𝒊𝒏𝒈𝒔 𝑶𝒑𝒆𝒓𝒂𝒕𝒊𝒐𝒏𝒔
+
 Set Operations in Python (simple collections -> intelligent collections)
-Sets are VERY important because they automatically handle:
+Sets are VERY imp Interns because they automatically handle:
 - uniqueness
 - filtering
 - mathematical operations - Real systems use this heavily interns
@@ -19,7 +21,6 @@ numbers = {1,2,2,3,3,3}
 print(numbers) # {1,2,3} - DUPLICATES AUTOMATICALLY REMOVED
 
 Enduku ee sets companiesloo:
-Imagine:
 - Sets removes duplicate email IDs
 - duplicate usernames
 - duplicate product IDs -> Sets solve these problems efficiently
@@ -129,3 +130,128 @@ missing = job_skills - student_skills
 print("\nMatched Skills:", matched)
 print("Missing Skills:", missing)
 
+# 𝙎𝙩𝙧𝙞𝙣𝙜 𝙊𝙥𝙚𝙧𝙖𝙩𝙞𝙤𝙣𝙨 - Real Text Processing for Real Software
+Because modern software constantly processes text:     - usernames                                                        
+                                                        - passwords
+                                                        - emails
+                                                        - AI prompts
+                                                        - search queries
+                                                        - chatbot messages
+                                                        - resumes
+                                                        - API responses
+
+P  y  t  h  o  n  # Python treats strings like sequences
+0  1  2  3  4  5 
+
+𝗜𝗠𝗣𝗢𝗥𝗧𝗔𝗡𝗧 𝗦𝗧𝗥𝗜𝗡𝗚 𝗢𝗣𝗘𝗥𝗔𝗧𝗜𝗢𝗡𝗦
+1. ACCESSING CHARACTERS (INDEXING)
+text = "Python"
+print(text[0])
+# NEGATIVE INDEXING
+print(text[-1])
+
+2. STRING SLICING - Extract part of string interns
+text = "Python"
+print(text[0:3])
+
+# Start to End
+print(text[2:])
+# Reverse String
+print(text[::-1])
+
+3. STRING LENGTH -> len()
+name = "Rahul"
+print(len(name))
+
+4. UPPERCASE & LOWERCASE
+text = "python"
+print(text.upper())
+print(text.lower())
+
+# TITLE CASE
+print(text.title())
+
+5. REMOVE SPACES -> strip()
+name = "  Rahul  "
+print(name.strip())
+lstrip() -> Left spaces only
+rstrip() -> Right spaces only
+
+6. REPLACE TEXT
+text = "I love mjr"
+print(text.replace("Java", "Algonex"))
+
+7. SPLIT STRING -> Converts string into list
+skills = "Python SQL AI"
+print(skills.split()) # ['Python', 'SQL', 'AI']
+
+# SPLIT USING CUSTOM SEPARATOR
+data = "Python,SQL,AI"
+print(data.split(","))
+
+8. JOIN LIST INTO STRING
+skills = ["Python", "SQL", "AI"]
+print(", ".join(skills)) # Python, SQL, AI
+
+9. FIND TEXT
+text = "Python AI"
+print(text.find("AI")) # 7 - Returns index position
+
+10. CHECK START/END
+# startswith()
+email = "admin@gmail.com"
+print(email.startswith("admin"))
+# endswith()
+print(email.endswith(".com"))
+
+11. CHECK CONTENT
+# in Operator
+text = "Python AI"
+print("AI" in text)
+# not in
+print("Java" not in text)
+
+12. COUNT OCCURRENCES
+text = "Python Python AI"
+print(text.count("Python"))
+
+13. STRING CONCATENATION
+first = "Rahul"
+last = "Kumar"
+
+print(first + " " + last)
+# BETTER WAY -> f-STRINGS
+print(f"{first} {last}")
+
+14. STRING REPETITION
+print("=" * 20) # Useful in CLI systems
+
+15. CHECK STRING TYPE
+isalpha()
+print("Python".isalpha())
+isdigit()
+print("123".isdigit())
+isalnum()
+print("Python123".isalnum())
+
+16. STRING COMPARISON
+print("Python" == "python") # False
+
+ Method       Purpose       
+ split() | string -> list 
+ join()  | list -> string 
+
+# Email Validator
+email = input("Enter email: ")
+
+if email.endswith(".com") and "@" in email:
+    print("Valid Email")
+else:
+    print("Invalid Email")
+
+skills = input("Enter skills: ")
+skills_list = skills.split()
+for skill in skills_list:
+    print(skill.upper())
+
+print(f"\nTotal Skills: {len(skills_list)}")
