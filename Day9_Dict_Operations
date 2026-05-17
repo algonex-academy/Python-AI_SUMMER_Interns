@@ -1,0 +1,142 @@
+# Ｄｉｃｔｉｏｎａｒｙ Ｏｐｅｒａｔｉｏｎｓ(The Most Important Data Structure for Backend & AI Systems)
+
+Because dictionaries are everywhere:  APIs                                  
+                                      databases
+                                      AI responses
+                                      backend systems
+                                      configurations
+𝗔 𝗱𝗶𝗰𝘁𝗶𝗼𝗻𝗮𝗿𝘆 𝘀𝘁𝗼𝗿𝗲𝘀 𝗱𝗮𝘁𝗮 𝗶𝗻: 𝗸𝗲𝘆 -> 𝘃𝗮𝗹𝘂𝗲 𝗳𝗼𝗿𝗺𝗮𝘁
+# 𝗕𝗔𝗦𝗜𝗖 𝗦𝗬𝗡𝗧𝗔𝗫
+𝑠𝑡𝑢𝑑𝑒𝑛𝑡 = {
+"𝑛𝑎𝑚𝑒": "𝑅𝑎ℎ𝑢𝑙",
+"𝑎𝑔𝑒": 21, 
+"𝑟𝑜𝑙𝑒": "𝐴𝐼 𝐸𝑛𝑔𝑖𝑛𝑒𝑒𝑟"
+}
+
+  𝗙𝗲𝗮𝘁𝘂𝗿𝗲                𝗠𝗲𝗮𝗻𝗶𝗻𝗴 
+ 𝐾𝑒𝑦-𝑣𝑎𝑙𝑢𝑒 𝑠𝑡𝑟𝑢𝑐𝑡𝑢𝑟𝑒 | 𝑜𝑟𝑔𝑎𝑛𝑖𝑧𝑒𝑑 𝑚𝑎𝑝𝑝𝑖𝑛𝑔 
+ 𝑀𝑢𝑡𝑎𝑏𝑙𝑒            | 𝑐𝑎𝑛 𝑚𝑜𝑑𝑖𝑓𝑦 
+ 𝐾𝑒𝑦𝑠 𝑢𝑛𝑖𝑞𝑢𝑒 | 𝑑𝑢𝑝𝑙𝑖𝑐𝑎𝑡𝑒𝑠 𝑛𝑜𝑡 𝑎𝑙𝑙𝑜𝑤𝑒𝑑 
+ 𝐹𝑎𝑠𝑡 𝑙𝑜𝑜𝑘𝑢𝑝 | 𝑒𝑓𝑓𝑖𝑐𝑖𝑒𝑛𝑡 𝑠𝑒𝑎𝑟𝑐ℎ𝑖𝑛𝑔 
+
+WHY DICTIONARIES MATTER Interns?? endukantee real software stores structured data
+Example: JSON
+{
+  "username": "rahul123",
+  "email": "rahul@gmail.com"
+} # This is dictionary-style thinking
+
+1. CREATING DICTIONARY
+student = {
+    "name": "Indumathi",
+    "cgpa": 8.5
+}
+2. ACCESS VALUES
+# Using Key
+print(student["name"]) # Rahul
+# SAFE METHOD → get()
+print(student.get("city")) #None
+
+3. ADD NEW KEY-VALUE
+student["city"] = "Bangalore"
+4. MODIFY VALUE
+student["cgpa"] = 9.0
+5. REMOVE ELEMENTS
+# pop()
+student.pop("cgpa")
+# del
+del student["city"]
+# clear()
+student.clear() # Removes everything
+
+6. GET ALL KEYS
+print(student.keys())
+7. GET ALL VALUES
+print(student.values())
+8. GET KEY-VALUE PAIRS
+print(student.items())
+
+9. LOOP THROUGH DICTIONARY
+# Loop Keys
+for key in student:
+    print(key)
+# Loop Values
+for value in student.values():
+    print(value)
+# Loop Key-Value Pairs
+for key, value in student.items():
+    print(key, value)
+
+10. CHECK KEY EXISTENCE
+print("name" in student)
+11. FIND LENGTH
+print(len(student))
+12. COPY DICTIONARY
+new_student = student.copy()
+13. UPDATE DICTIONARY
+student.update({
+    "role": "Backend Developer"
+})
+14. NESTED DICTIONARIES (Dictionary inside dictionary)
+students = {
+    "s1": {
+        "name": "Rahul",
+        "cgpa": 8.5
+    },
+
+    "s2": {
+        "name": "Anu",
+        "cgpa": 9.1
+    }
+}
+# ACCESS NESTED VALUES
+print(students["s1"]["name"]) # Rahul
+
+15. DICTIONARY WITH LISTS
+student = {
+    "name": "Rahul",
+    "skills": ["Python", "SQL", "AI"]
+}
+# ACCESS LIST INSIDE DICTIONARY
+print(student["skills"][0])
+16. LIST OF DICTIONARIES
+students = [
+    {
+        "name": "Rahul",
+        "cgpa": 8.5
+    },
+
+    {
+        "name": "Anu",
+        "cgpa": 9.0
+    }
+]
+# LOOP THROUGH LIST OF DICTIONARIES
+for student in students:
+    print(student["name"])
+
+17. DICTIONARY COMPREHENSION
+numbers = [1,2,3]
+squares = {x: x*x for x in numbers}
+print(squares)
+
+18. MERGING DICTIONARIES
+a = {"x":1}
+b = {"y":2}
+result = a | b
+print(result)
+
+19. DEFAULT VALUE -> setdefault()
+student.setdefault("city", "Unknown")
+20. REMOVE LAST INSERTED -> popitem()
+student.popitem()
+
+# Mini PROJECT-3: CareerOS Student Database
+student = {}
+
+student["name"] = input("Enter name: ")
+student["role"] = input("Enter role: ")
+student["cgpa"] = float(input("Enter CGPA: "))
+
+for key, value in student.items():
+    print(f"{key} : {value}")
