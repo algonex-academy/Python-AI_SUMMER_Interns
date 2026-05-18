@@ -8,22 +8,23 @@ Because dictionaries are everywhere:  APIs
 𝗔 𝗱𝗶𝗰𝘁𝗶𝗼𝗻𝗮𝗿𝘆 𝘀𝘁𝗼𝗿𝗲𝘀 𝗱𝗮𝘁𝗮 𝗶𝗻: 𝗸𝗲𝘆 -> 𝘃𝗮𝗹𝘂𝗲 𝗳𝗼𝗿𝗺𝗮𝘁
 # 𝗕𝗔𝗦𝗜𝗖 𝗦𝗬𝗡𝗧𝗔𝗫
 𝑠𝑡𝑢𝑑𝑒𝑛𝑡 = {
-"𝑛𝑎𝑚𝑒": "𝑅𝑎ℎ𝑢𝑙",
-"𝑎𝑔𝑒": 21, 
-"𝑟𝑜𝑙𝑒": "𝐴𝐼 𝐸𝑛𝑔𝑖𝑛𝑒𝑒𝑟"
+"𝑛𝑎𝑚𝑒": "Sowmya",
+"𝑎𝑔𝑒": [21,30,50], 
+("𝑟𝑜𝑙𝑒",'location'): ["𝐴𝐼 𝐸𝑛𝑔𝑖𝑛𝑒𝑒𝑟", "Bangalore"]
 }
 
   𝗙𝗲𝗮𝘁𝘂𝗿𝗲                𝗠𝗲𝗮𝗻𝗶𝗻𝗴 
- 𝐾𝑒𝑦-𝑣𝑎𝑙𝑢𝑒 𝑠𝑡𝑟𝑢𝑐𝑡𝑢𝑟𝑒 | 𝑜𝑟𝑔𝑎𝑛𝑖𝑧𝑒𝑑 𝑚𝑎𝑝𝑝𝑖𝑛𝑔 
+ 𝐾𝑒𝑦-𝑣𝑎𝑙𝑢𝑒 𝑠𝑡𝑟𝑢𝑐𝑡𝑢𝑟𝑒 | 𝑜𝑟𝑔𝑎𝑛𝑖𝑧𝑒𝑑 𝑚𝑎𝑝𝑝𝑖𝑛𝑔{key:value}
  𝑀𝑢𝑡𝑎𝑏𝑙𝑒            | 𝑐𝑎𝑛 𝑚𝑜𝑑𝑖𝑓𝑦 
- 𝐾𝑒𝑦𝑠 𝑢𝑛𝑖𝑞𝑢𝑒 | 𝑑𝑢𝑝𝑙𝑖𝑐𝑎𝑡𝑒𝑠 𝑛𝑜𝑡 𝑎𝑙𝑙𝑜𝑤𝑒𝑑 
- 𝐹𝑎𝑠𝑡 𝑙𝑜𝑜𝑘𝑢𝑝 | 𝑒𝑓𝑓𝑖𝑐𝑖𝑒𝑛𝑡 𝑠𝑒𝑎𝑟𝑐ℎ𝑖𝑛𝑔 
+ 𝐾𝑒𝑦𝑠 𝑢𝑛𝑖𝑞𝑢𝑒        | 𝑑𝑢𝑝𝑙𝑖𝑐𝑎𝑡𝑒𝑠 keys 𝑛𝑜𝑡 𝑎𝑙𝑙𝑜𝑤𝑒𝑑 
+  Values           |  Can be duplicate and include any dtype
+ 𝐹𝑎𝑠𝑡 𝑙𝑜𝑜𝑘𝑢𝑝 with JSON| 𝑒𝑓𝑓𝑖𝑐𝑖𝑒𝑛𝑡 for 𝑠𝑒𝑎𝑟𝑐ℎ𝑖𝑛𝑔 
 
 WHY DICTIONARIES MATTER Interns?? endukantee real software stores structured data
 Example: JSON
 {
-  "username": "rahul123",
-  "email": "rahul@gmail.com"
+  "username": "sowmya123",
+  "email": "sowmya@gmail.com"
 } # This is dictionary-style thinking
 
 1. CREATING DICTIONARY
