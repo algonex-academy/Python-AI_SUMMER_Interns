@@ -7,11 +7,9 @@ Because dictionaries are everywhere:  APIs
                                       configurations
 𝗔 𝗱𝗶𝗰𝘁𝗶𝗼𝗻𝗮𝗿𝘆 𝘀𝘁𝗼𝗿𝗲𝘀 𝗱𝗮𝘁𝗮 𝗶𝗻: 𝗸𝗲𝘆 -> 𝘃𝗮𝗹𝘂𝗲 𝗳𝗼𝗿𝗺𝗮𝘁
 # 𝗕𝗔𝗦𝗜𝗖 𝗦𝗬𝗡𝗧𝗔𝗫
-𝑠𝑡𝑢𝑑𝑒𝑛𝑡 = {
-"𝑛𝑎𝑚𝑒": "Sowmya",
-"𝑎𝑔𝑒": [21,30,50], 
-("𝑟𝑜𝑙𝑒",'location'): ["𝐴𝐼 𝐸𝑛𝑔𝑖𝑛𝑒𝑒𝑟", "Bangalore"]
-}
+
+student['age']= 20
+student.update({'agedf':20})
 
   𝗙𝗲𝗮𝘁𝘂𝗿𝗲                𝗠𝗲𝗮𝗻𝗶𝗻𝗴 
  𝐾𝑒𝑦-𝑣𝑎𝑙𝑢𝑒 𝑠𝑡𝑟𝑢𝑐𝑡𝑢𝑟𝑒 | 𝑜𝑟𝑔𝑎𝑛𝑖𝑧𝑒𝑑 𝑚𝑎𝑝𝑝𝑖𝑛𝑔{key:value}
@@ -71,9 +69,11 @@ for key, value in student.items():
     print(key, value)
 
 10. CHECK KEY EXISTENCE
-print("name" in student)
+print("name" in student) 
 11. FIND LENGTH
 print(len(student))
+print(len(student['key']))
+
 12. COPY DICTIONARY
 new_student = student.copy()
 13. UPDATE DICTIONARY
@@ -93,7 +93,7 @@ Algonex = {
     }
 }
 # ACCESS NESTED VALUES
-print(students["s1"]["name"]) # Rahul
+print(students["s1"]["name"]) # 
 
 15. DICTIONARY WITH LISTS
 student = {
