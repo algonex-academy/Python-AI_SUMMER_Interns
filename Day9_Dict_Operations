@@ -143,3 +143,4 @@ student["cgpa"] = float(input("Enter CGPA: "))
 
 for key, value in student.items():
     print(f"{key} : {value}")
+
