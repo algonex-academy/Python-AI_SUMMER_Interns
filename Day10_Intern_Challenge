@@ -1,0 +1,65 @@
+"""  PYTHON BOOTCAMP TRACKER
+  A CLI system to manage students, scores, skills, and assignments
+
+  CONCEPTS COVERED
+  Data structures : list, tuple, set, dict, nested dict
+  Control flow    : if/elif/else, for, while, break, continue
+  Functions       : def, parameters, return, default args, lambda
+  Error handling  : try/except/raise/finally
+  Comprehensions  : list comprehension, set comprehension
+  Built-ins       : enumerate, zip, sorted, max, min, sum, len
+  String ops      : f-strings, .strip(), .title(), .join(), .upper()
+  Type conversion : int(), float(), str(), list(), set(), tuple()
+  Membership ops  : in, not in
+  Modules         : json, datetime, os
+  File I/O        : open(), json.dump(), json.load()
+  OOP-adjacent    : if __name__ == "__main__", global
+"""
+
+import json
+import datetime
+import os
+
+# SECTION 1 — CONSTANTS (tuple)
+# Why tuple? These values must NEVER change at runtime.
+# A tuple is Python's contract: "this config is sealed."
+
+GRADE_THRESHOLDS = (90, 75, 60, 0)     # A, B, C, F cutoffs
+PASSING_SCORE    = 60                   # int constant
+
+ALL_SKILLS = {                          # set — unique skill names only
+    "Python", "Git", "SQL", "FastAPI",
+    "PostgreSQL", "Docker", "AI APIs", "HTML/CSS"
+}
+
+MENU_OPTIONS = (                        # tuple — fixed menu, immutable
+    "Add student",
+    "Record score",
+    "Submit assignment",
+    "Add / remove skill",
+    "View leaderboard",
+    "Skill gap report",
+    "Mark attendance",
+    "View full profile",
+    "Save data",
+    "Quit"
+)
+
+# SECTION 2 — CENTRAL DATA STORE (nested dict)
+# Why nested dict? Each student is a labelled record (dict).
+# Multiple students = dict of dicts (nested).
+
+students = {}
+# Structure of one student entry:
+# {
+#   "name":        str,
+#   "batch":       str,
+#   "scores":      list[float],       ← ordered, mutable, allows duplicates
+#   "skills":      set[str],          ← unique, unordered, supports set ops
+#   "submissions": list[tuple],       ← ordered list of immutable records
+#   "attendance":  int,
+#   "status":      str ("active" | "inactive")
+# }
+
+# SECTION 3 — PURE UTILITY FUNCTIONS
+# These take inputs and return values — no side effects.
