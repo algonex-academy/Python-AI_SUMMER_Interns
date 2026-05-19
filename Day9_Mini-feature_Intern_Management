@@ -3,7 +3,7 @@
 - one list saripothundaa
 - need structured collections right soo -> Now dictionaries become meaningful avuthaay
 
-# Create a dict
+# Create a dict with your own details (name, age, DOB, DOJ, role, Batch_type, cgpa, location, amount)
 student = {
     "name": "H A Ajay",
     "cgpa": 8.5,
@@ -24,8 +24,8 @@ print(skills) # Duplicates removed automatically
 # Should student ID accidentally change
 student_id = (101, "ALG2026") # Fixed and immutable
 
-# Let's build Student Management System
-print("CareerOS Student Management')
+# Let's build mini-project Intern Management System
+print("Intern Student Management')
 students = []
 
 for i in range(2):
