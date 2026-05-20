@@ -1,15 +1,15 @@
 Conditional Statements in Python (The Decision-making Brain of Software) - imp for Interns
 
-A conditional statement allows the program to: execute different actions based on conditions -> If something is true, do this
+A conditional statement allows the program to: execute different actions based on conditions(guardrails) -> If something is true, do this
 
 Because without conditions - software cannot:
-- validate logins
-- check eligibility
-- recommend products
-- filter AI responses
-- automate workflows
+- validate logins (mobile/laptop authentication, suggestion when battery <10 and<20)
+- check eligibility (voting cards >=18, Loans, marks credit score..)
+- recommend products (YT, insta recommendation based on watched category-sport,education, Devotee,shopping..)
+- filter AI responses (keeping conditions in AI prompts for diff result)
+- automate workflows(copilot agent mode)
 
-Conditional statements are how software makes decisions
+Conditional statements are how backend software makes decisions
 
  Software                    Condition            
  Instagram login        | if password correct  
