@@ -10,16 +10,144 @@ Because without conditions - software cannot:
 - automate workflows(copilot agent mode)
 
 Conditional statements are how backend software makes decisions
+Ask these QUESTIONS to yourself SPARK/Interns
+- How does Instagram reject wrong passwords?”
+- How does Swiggy decide delivery availability?”
+- How does ChatGPT filter unsafe prompts?”
+- How does LinkedIn recommend jobs?” - All intelligent software runs on conditions kadaa
 
  Software                    Condition            
  Instagram login        | if password correct  
  Swiggy delivery        | if restaurant open   
  Netflix recommendation | if user likes action 
  CareerOS eligibility   | if CGPA >= 7         
- AI chatbot             | if prompt valid      
+ AI chatbot             | if prompt valid    
+
+Condition Check
+      |
+True or False
+      |
+Action Taken
 
  Statement          Purpose  enti                   
  if           | check condition              
  if-else      | choose between two actions   
  if-elif-else | multiple conditions          
  nested if      | conditions inside conditions 
+
+1. IF CANDITION: Executes code ONLY if condition is true
+# Basic Syntax
+if condition:
+    statement
+
+age = 20 # variable, integer datatype, storing user information
+if age >= 18: 
+''' if means checking
+>= means comparison
+result becomes True or False
+: starts conditional block '''
+
+    print("Eligible") # indentation, block execution, action happens only if condition True
+
+print(20 >= 18) # 
+print(10 >= 18) #  conditions return boolean values
+
+SOFTWARE DECISION FLOW with Example — Instagram Login
+IF password correct
+    Login success
+ELSE
+    Reject login
+
+# Python Code
+password = "1234"
+
+if password == "1234":
+    print("Login Successful")
+
+2. ELSE - (What if condition becomes False?) - Else is for two possible outcomes(True/False)
+Check condition
+      |
+True ? -> Eligible
+False ? -> Not Eligible
+
+#eXAMPLE
+cgpa = 6
+
+if cgpa >= 7:
+    print("Eligible")
+
+else:
+    print("Not Eligible")
+
+3. elif - real software has multiple outcomes
+Mana real systems rarely have only: yes/no decisions Interns
+Usually:
+- multiple categories, multiple outcomes untaay so elif vaadali to deal with multiple condiytions
+
+Example: Excellent, Good, Average, Fail
+marks = 85
+if marks >= 90:
+    print("Excellent")
+elif marks >= 75:
+    print("Good")
+else:
+    print("Needs Improvement")
+
+# QUESTION For Interns
+marks = 80
+
+if marks >= 90:
+    print("A")
+elif marks >= 70:
+    print("B")
+else:
+    print("C")
+
+ 4. NESTED IF - Condition inside another condition
+# Example usecases chudandi :
+- authentication systems
+- permissions
+- AI filtering
+- multi-step validation
+
+cgpa = 8
+skills = "Python"
+
+if cgpa >= 7:
+
+    if skills == "Python":
+        print("Eligible for AI Internship")
+
+INDENTATION: Python uses indentation for structure.
+if True:
+    print("Valid") # Ilaa raayali
+if True:
+print("Valid") # Ilaa vaddu bcz next line anukuntundi
+
+# Login System
+username = input("Enter username: ")
+password = input("Enter password: ")
+
+if username == "admin":
+
+    if password == "1234":
+        print("Login Success")
+
+    else:
+        print("Wrong Password")
+
+else:
+    print("Invalid User")
+
+# Role Recommendation
+cgpa = float(input("Enter CGPA: "))
+
+if cgpa >= 9:
+    print("AI Engineer")
+
+elif cgpa >= 7:
+    print("Backend Developer")
+
+else:
+    print("Skill Improvement Required")
+
