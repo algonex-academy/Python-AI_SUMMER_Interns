@@ -11,10 +11,10 @@ Because without conditions - software cannot:
 
 Conditional statements are how backend software makes decisions
 Ask these QUESTIONS to yourself SPARK/Interns
-- How does Instagram reject wrong passwords?”
-- How does Swiggy decide delivery availability?”
-- How does ChatGPT filter unsafe prompts?”
-- How does LinkedIn recommend jobs?” - All intelligent software runs on conditions kadaa
+- How does Instagram reject wrong passwords?
+- How does Swiggy decide delivery availability?
+- How does ChatGPT filter unsafe prompts?
+- How does LinkedIn recommend jobs? - All intelligent software runs on conditions kadaa
 
  Software                    Condition            
  Instagram login        | if password correct  
@@ -23,106 +23,130 @@ Ask these QUESTIONS to yourself SPARK/Interns
  CareerOS eligibility   | if CGPA >= 7         
  AI chatbot             | if prompt valid    
 
-Condition Check
+Condition Check (==, >,>=,<,<=,!=, and , or, not)
       |
 True or False
       |
-Action Taken
+Action Taken (printing result)
 
  Statement          Purpose  enti                   
- if           | check condition              
- if-else      | choose between two actions   
+ if           | check condition(True condition only give result)            
+ if-else      | choose between two actions (True-if, False -else)   
  if-elif-else | multiple conditions          
- nested if      | conditions inside conditions 
+ nested if    | conditions inside conditions 
 
-1. IF CANDITION: Executes code ONLY if condition is true
+1. IF CoNDITION: Executes code ONLY if condition is true
 # Basic Syntax
 if condition:
     statement
 
-age = 20 # variable, integer datatype, storing user information
+# Example
+age = 20 # variable, integer datatype (Can also give int user input)
 if age >= 18: 
 ''' if means checking
 >= means comparison
 result becomes True or False
 : starts conditional block '''
 
-    print("Eligible") # indentation, block execution, action happens only if condition True
+    print("Eligible for Algonex Internship") # indentation, block execution, action happens only if condition True
 
-print(20 >= 18) # 
+print(20 >= 18) # True
 print(10 >= 18) #  conditions return boolean values
 
-SOFTWARE DECISION FLOW with Example — Instagram Login
+SOFTWARE DECISION FLOW with Instagram Login Example
+# Pseudocode
 IF password correct
     Login success
 ELSE
     Reject login
 
 # Python Code
-password = "1234"
-
+password = 1234
 if password == "1234":
     print("Login Successful")
 
 2. ELSE - (What if condition becomes False?) - Else is for two possible outcomes(True/False)
 Check condition
       |
-True ? -> Eligible
-False ? -> Not Eligible
+True ? -> Login Successful 
+False ? -> Login failed
 
 #eXAMPLE
 cgpa = 6
-
 if cgpa >= 7:
     print("Eligible")
-
 else:
     print("Not Eligible")
 
 3. elif - real software has multiple outcomes
-Mana real systems rarely have only: yes/no decisions Interns
+Mana real systems rarely have only: yes/no decisions
 Usually:
-- multiple categories, multiple outcomes untaay so elif vaadali to deal with multiple condiytions
+- multiple categories, multiple outcomes untaay so elif vaadali to deal with multiple conditions
 
-Example: Excellent, Good, Average, Fail
-marks = 85
+Example: Excellent, Good, Average, Fail categories
+marks = float(input("Enter your marks"))
 if marks >= 90:
     print("Excellent")
-elif marks >= 75:
+elif marks >= 75 and marks<90:
     print("Good")
+elif marks<75 and marks>=50:
+    print("Average")
 else:
     print("Needs Improvement")
 
 # QUESTION For Interns
 marks = 80
-
 if marks >= 90:
     print("A")
 elif marks >= 70:
     print("B")
+elif marks>55:
+    print('D')
 else:
     print("C")
 
- 4. NESTED IF - Condition inside another condition
+ 4. NESTED IF - Condition inside another condition (if inside another if /if-else inside another if-else) 
 # Example usecases chudandi :
 - authentication systems
 - permissions
 - AI filtering
 - multi-step validation
 
+# Example:
 cgpa = 8
 skills = "Python"
-
 if cgpa >= 7:
-
     if skills == "Python":
         print("Eligible for AI Internship")
+# Example-2: Nested-if
+App_lock = str(input("Enter main passoword")) #7702
+App_password = str(input("Enter main passoword")) # 027
+if App_lock="7702":
+      if App_password == "0277":
+           print("Open your mobile")
+else:
+      print("Incorrect Password")
 
-INDENTATION: Python uses indentation for structure.
+INDENTATION: Python uses indentation for structure
 if True:
     print("Valid") # Ilaa raayali
 if True:
-print("Valid") # Ilaa vaddu bcz next line anukuntundi
+print("Valid") # Indentation error - Ilaa vaddu bcz next line anukuntundi
+
+5. Nested if-else (An if-else inside another if-else)
+# Basic Syntax
+if condition:
+   print("Joined Algonex") 
+   if condition:
+         print("Mjr students at Algonex")
+   else: 
+        print("sit and print hello world")
+else:
+   print("Join somwhere and build great future")
+
+# Example: 
+internship = str(input("Enter where you joined for internship"))
+if 
 
 # Login System
 username = input("Enter username: ")
