@@ -62,4 +62,602 @@ students = {}
 # }
 
 # SECTION 3 — PURE UTILITY FUNCTIONS
-# These take inputs and return values — no side effects.
+# These take inputs and return values — no side effects
+
+def calculate_average(scores: list) -> float:
+    """
+    List operations: len(), sum(), conditional expression.
+    Returns 0.0 for an empty list instead of crashing.
+    """
+    return round(sum(scores) / len(scores), 1) if scores else 0.0
+
+
+def calculate_grade(avg: float) -> str:
+    """
+    Tuple unpacking + if/elif/else.
+    GRADE_THRESHOLDS is a tuple — unpack all four values at once.
+    """
+    a, b, c, _ = GRADE_THRESHOLDS      # tuple unpacking; _ discards last value
+    if avg >= a:
+        return "A"
+    elif avg >= b:
+        return "B"
+    elif avg >= c:
+        return "C"
+    else:
+        return "F"
+
+
+def is_passing(avg: float) -> bool:
+    """Comparison operator + boolean return."""
+    return avg >= PASSING_SCORE
+
+
+def format_skills(skills: set) -> str:
+    """
+    Set → sorted list → joined string.
+    sorted() works on any iterable; returns a new list.
+    """
+    return ", ".join(sorted(skills)) if skills else "None yet"
+
+
+def today_string() -> str:
+    """datetime module: get today's date as a formatted string."""
+    return datetime.date.today().strftime("%d-%b-%Y")
+
+
+# SECTION 4 — STUDENT MANAGEMENT (dict CRUD)
+
+def add_student(name: str, batch: str) -> None:
+    """
+    Nested dict creation.
+    Membership operator (in) checks for duplicates before adding.
+    """
+    name = name.strip().title()         # string methods
+
+    if name in students:                # membership operator: dict key check
+        print(f"  '{name}' already exists in the system.")
+        return
+
+    # Build the student record — all four structures initialised here
+    students[name] = {
+        "batch":       batch.strip(),
+        "scores":      [],              # list — will grow
+        "skills":      set(),           # set — unique skills only
+        "submissions": [],              # list of tuples
+        "attendance":  0,
+        "status":      "active"
+    }
+    print(f"  Student '{name}' added to batch '{batch}'.")
+
+
+def update_status(name: str, status: str) -> None:
+    """Dict value update. Validates against allowed values."""
+    allowed = {"active", "inactive"}    # set used for O(1) lookup
+    if status not in allowed:
+        print(f"  Status must be one of: {allowed}")
+        return
+    students[name]["status"] = status   # nested dict update
+    print(f"  {name}'s status updated to '{status}'.")
+
+
+def remove_student(name: str) -> None:
+    """Dict deletion with .pop() — safe, returns None if missing."""
+    removed = students.pop(name, None)
+    if removed:
+        print(f"  '{name}' removed from system.")
+    else:
+        print(f"  '{name}' not found.")
+
+
+# SECTION 5 — SCORE TRACKING (list operations)
+
+def record_score(name: str, score_input: str) -> None:
+    """
+    Type conversion + try/except/raise + list.append().
+    Input arrives as a string — must convert to float safely.
+    """
+    try:
+        score = float(score_input)          # type conversion: str → float
+        if not (0 <= score <= 100):         # chained comparison
+            raise ValueError("Score must be between 0 and 100.")
+    except ValueError as e:
+        print(f"  Invalid score: {e}")
+        return
+
+    students[name]["scores"].append(score)  # list.append()
+
+    scores = students[name]["scores"]
+    avg    = calculate_average(scores)
+    grade  = calculate_grade(avg)
+
+    print(f"  Score {score} recorded.")
+    print(f"  Scores so far : {scores}")
+    print(f"  Current avg   : {avg}  |  Grade: {grade}  |  Passing: {is_passing(avg)}")
+
+
+def remove_last_score(name: str) -> None:
+    """list.pop() — removes and returns the last element."""
+    scores = students[name]["scores"]
+    if not scores:
+        print("  No scores to remove.")
+        return
+    removed = scores.pop()              # list.pop() with no index = last item
+    print(f"  Removed score: {removed}. Remaining: {scores}")
+
+
+def score_summary(name: str) -> None:
+    """
+    Built-in functions on lists: max(), min(), sum(), sorted().
+    Also demonstrates list slicing for top-3.
+    """
+    scores = students[name]["scores"]
+    if not scores:
+        print("  No scores recorded yet.")
+        return
+
+    sorted_scores = sorted(scores, reverse=True)    # sorted() returns new list
+    top3          = sorted_scores[:3]               # list slicing [start:stop]
+
+    print(f"  All scores  : {scores}")
+    print(f"  Sorted (↓)  : {sorted_scores}")
+    print(f"  Top 3       : {top3}")
+    print(f"  Highest     : {max(scores)}")         # max() on a list
+    print(f"  Lowest      : {min(scores)}")         # min() on a list
+    print(f"  Total marks : {sum(scores)}")         # sum() on a list
+    print(f"  Average     : {calculate_average(scores)}")
+
+
+# SECTION 6 — ASSIGNMENT SUBMISSIONS (tuple operations)
+
+def submit_assignment(name: str, assignment: str) -> None:
+    """
+    Tuple creation: (name, assignment, date).
+    Tuples are immutable — a submission record cannot be edited.
+    This is intentional: once submitted, the receipt is permanent.
+    """
+    assignment = assignment.strip()
+    date       = today_string()
+
+    # Create the immutable submission record
+    record: tuple = (name, assignment, date)    # TUPLE — 3 fields, fixed forever
+
+    students[name]["submissions"].append(record)
+
+    # Tuple indexing
+    print(f"  Submitted: {record[1]} on {record[2]}")   # index access
+    print(f"  Total submissions: {len(students[name]['submissions'])}")
+
+
+def list_submissions(name: str) -> None:
+    """
+    Tuple unpacking in a for loop.
+    enumerate() gives (index, value) pairs.
+    """
+    submissions = students[name]["submissions"]
+
+    if not submissions:
+        print("  No submissions yet.")
+        return
+
+    print(f"\n  Submissions for {name}:")
+    for i, record in enumerate(submissions, 1):     # enumerate() with start=1
+        student, assignment, date = record          # TUPLE UNPACKING
+        print(f"    {i}. {assignment:<30} submitted on {date}")
+
+
+# SECTION 7 — SKILL TRACKING (set operations)
+
+def add_skill(name: str, skill: str) -> None:
+    """
+    set.add() — silently ignores duplicates.
+    Also validates skill against ALL_SKILLS using membership operator.
+    """
+    skill = skill.strip().title()
+
+    if skill not in ALL_SKILLS:         # set membership check
+        print(f"  '{skill}' is not a recognised skill.")
+        print(f"  Available: {format_skills(ALL_SKILLS)}")
+        return
+
+    students[name]["skills"].add(skill) # set.add()
+    print(f"  '{skill}' added. Current skills: {format_skills(students[name]['skills'])}")
+
+
+def remove_skill(name: str, skill: str) -> None:
+    """set.discard() — safe removal, no error if skill doesn't exist."""
+    skill = skill.strip().title()
+    students[name]["skills"].discard(skill)     # set.discard() (vs remove())
+    print(f"  Skills now: {format_skills(students[name]['skills'])}")
+
+
+def skill_gap_report(target_skills: set = None) -> None:
+    """
+    Set operations: intersection (&), difference (-), union (|).
+    The most powerful feature of sets — find what's missing in one line.
+
+    Set operations used:
+      a & b  → intersection: skills student HAS from the target
+      a - b  → difference:   skills student is MISSING
+      |=     → union update: accumulate all required skills
+    """
+    if target_skills is None:
+        target_skills = {"Python", "Git", "SQL", "FastAPI", "Docker"}
+
+    print(f"\n  Target skill set : {format_skills(target_skills)}")
+    print(f"\n  {'NAME':<15} {'MATCH':>7}  {'HAVE':<30} {'MISSING'}")
+    print("  " + "-" * 75)
+
+    # Track skills no one has yet — start with an empty set
+    missing_universally: set = set()
+
+    for name, data in students.items():
+        student_skills = data["skills"]
+
+        have    = student_skills & target_skills    # SET INTERSECTION
+        missing = target_skills - student_skills    # SET DIFFERENCE
+        pct     = round(len(have) / len(target_skills) * 100) if target_skills else 0
+
+        missing_universally |= missing              # SET UNION UPDATE
+
+        have_str    = ", ".join(sorted(have))    or "None"
+        missing_str = ", ".join(sorted(missing)) or "All covered!"
+        print(f"  {name:<15} {pct:>6}%  {have_str:<30} {missing_str}")
+
+    # Set comprehension — unique missing skills across all students
+    print(f"\n  Skills needed across the cohort: {format_skills(missing_universally)}")
+
+
+def compare_two_students(name1: str, name2: str) -> None:
+    """
+    More set operations: symmetric difference, issubset, issuperset.
+    """
+    skills1 = students[name1]["skills"]
+    skills2 = students[name2]["skills"]
+
+    only_in_1 = skills1 - skills2               # difference
+    only_in_2 = skills2 - skills1               # difference
+    common    = skills1 & skills2               # intersection
+    either    = skills1 | skills2               # union
+    unique_to_either = skills1 ^ skills2        # symmetric difference
+
+    print(f"\n  Comparing {name1} vs {name2}:")
+    print(f"  Common skills        : {format_skills(common)}")
+    print(f"  Only {name1:<12}: {format_skills(only_in_1)}")
+    print(f"  Only {name2:<12}: {format_skills(only_in_2)}")
+    print(f"  Combined (union)     : {format_skills(either)}")
+    print(f"  Unique to either     : {format_skills(unique_to_either)}")
+    print(f"  {name1} ⊆ {name2}? {skills1.issubset(skills2)}")
+
+
+# SECTION 8 — LEADERBOARD (list comprehension + lambda + sorted)
+
+def show_leaderboard() -> None:
+    """
+    List comprehension builds a processed list from the dict.
+    Lambda provides an inline sort key.
+    enumerate() adds rank numbers.
+    zip() pairs two iterables.
+    """
+    active_students = {
+        name: data for name, data in students.items()   # DICT COMPREHENSION
+        if data["status"] == "active"
+    }
+
+    if not active_students:
+        print("  No active students.")
+        return
+
+    # LIST COMPREHENSION — build leaderboard rows in one line
+    board = [
+        (name, calculate_average(data["scores"]), len(data["skills"]), data["attendance"])
+        for name, data in active_students.items()
+    ]
+
+    # LAMBDA as sort key — sort by average descending, then skills descending
+    board.sort(key=lambda row: (row[1], row[2]), reverse=True)
+
+    # Medal labels — tuple of strings
+    medals = ("GOLD", "SILVER", "BRONZE")
+
+    print(f"\n  {'RNK':<5} {'NAME':<15} {'AVG':>6} {'GRADE':<7} {'SKILLS':>7} {'DAYS':>5}  AWARD")
+    print("  " + "=" * 65)
+
+    for rank, (name, avg, skill_count, days) in enumerate(board, 1):  # enumerate()
+        grade = calculate_grade(avg)
+        award = medals[rank - 1] if rank <= len(medals) else ""
+        flag  = " ← TOP" if rank == 1 else ""
+        print(f"  {rank:<5} {name:<15} {avg:>6} {grade:<7} {skill_count:>7} {days:>5}  {award}{flag}")
+
+
+def top_performers(n: int = 3) -> list:
+    """
+    Returns top-n students by average. Default parameter n=3.
+    Uses list slicing on a sorted list comprehension.
+    """
+    ranked = sorted(
+        [(name, calculate_average(data["scores"])) for name, data in students.items()],
+        key=lambda x: x[1],            # LAMBDA: sort by second element (avg)
+        reverse=True
+    )
+    return ranked[:n]                   # LIST SLICING
+
+
+# SECTION 9 — FULL PROFILE VIEW (uses all structures together)
+
+def view_profile(name: str) -> None:
+    """
+    Accesses every data structure for one student.
+    Demonstrates: nested dict access, list ops, tuple unpacking,
+    set formatting, f-strings, conditional expressions.
+    """
+    data        = students[name]                    # nested dict access
+    scores      = data["scores"]                    # list
+    skills      = data["skills"]                    # set
+    submissions = data["submissions"]               # list of tuples
+    avg         = calculate_average(scores)
+    grade       = calculate_grade(avg)
+
+    # TUPLE: top and bottom score as a named pair
+    score_range: tuple = (min(scores), max(scores)) if scores else (0, 0)
+    low, high = score_range                         # tuple unpacking
+
+    print(f"\n  {'='*50}")
+    print(f"  PROFILE: {name.upper()}")
+    print(f"  {'='*50}")
+    print(f"  Batch       : {data['batch']}")
+    print(f"  Status      : {data['status']}")
+    print(f"  Attendance  : {data['attendance']} days")
+    print(f"  {'='*50}")
+    print(f"  SCORES      : {scores}")
+    print(f"  Average     : {avg}  (Range: {low} – {high})")
+    print(f"  Grade       : {grade}")
+    print(f"  Passing     : {'YES' if is_passing(avg) else 'NO — needs attention'}")
+    print(f"  {'='*50}")
+    print(f"  SKILLS ({len(skills)}) : {format_skills(skills)}")
+    print(f"  {'='*50}")
+    print(f"  SUBMISSIONS ({len(submissions)} total):")
+
+    if submissions:
+        for i, record in enumerate(submissions, 1):     # enumerate
+            _, assignment, date = record                # tuple unpacking
+            print(f"    {i}. {assignment:<35} on {date}")
+    else:
+        print("    None yet.")
+
+    # Comparison using set operations
+    target = {"Python", "Git", "SQL", "FastAPI", "Docker"}
+    gap    = target - skills                            # SET DIFFERENCE
+    if gap:
+        print(f"\n  SKILL GAP   : Still needs → {format_skills(gap)}")
+    else:
+        print(f"\n  SKILL GAP   : None — target skills all covered!")
+
+# SECTION 10 — ATTENDANCE
+
+def mark_attendance(name: str) -> None:
+    """Simple dict integer increment."""
+    students[name]["attendance"] += 1
+    print(f"  {name}: {students[name]['attendance']} day(s) attended.")
+
+
+def attendance_report() -> None:
+    """
+    Uses zip() to pair names and attendance counts.
+    Demonstrates iterating over two sequences together.
+    """
+    names       = list(students.keys())             # dict.keys() → list
+    attendances = [data["attendance"] for data in students.values()]  # list comprehension
+
+    print(f"\n  {'NAME':<15} {'DAYS':>6}")
+    print("  " + "-" * 24)
+
+    for name, days in zip(names, attendances):      # ZIP — pairs two lists
+        bar = "█" * days
+        print(f"  {name:<15} {days:>6}  {bar}")
+
+
+# SECTION 11 — FILE I/O (JSON persistence)
+# Sets and tuples must be converted: JSON only supports list/dict.
+
+DATA_FILE = "bootcamp_data.json"
+
+
+def save_data() -> None:
+    """
+    File write + JSON serialisation.
+    set → list (JSON cannot serialise sets).
+    tuple → list (JSON cannot serialise tuples).
+    try/except/finally — always prints outcome.
+    """
+    try:
+        exportable = {}
+        for name, data in students.items():
+            exportable[name] = {
+                **data,                                         # dict unpacking
+                "skills":      sorted(list(data["skills"])),   # set → sorted list
+                "submissions": [list(r) for r in data["submissions"]]  # tuple → list
+            }
+        with open(DATA_FILE, "w") as f:
+            json.dump(exportable, f, indent=2)
+        print(f"  Data saved to '{DATA_FILE}'. ({len(students)} students)")
+
+    except PermissionError:
+        print("  Cannot write file — check folder permissions.")
+    except Exception as e:
+        print(f"  Save failed: {e}")
+    finally:
+        print("  Save attempt complete.")         # finally always runs
+
+
+def load_data() -> None:
+    """
+    File read + JSON deserialisation.
+    list → set, list → tuple: restore original Python types.
+    """
+    global students                                 # modify module-level dict
+
+    try:
+        with open(DATA_FILE, "r") as f:
+            raw = json.load(f)
+
+        for name, data in raw.items():
+            data["skills"]      = set(data["skills"])           # list → set
+            data["submissions"] = [tuple(r) for r in data["submissions"]]  # list → tuple
+
+        students = raw
+        print(f"  Loaded {len(students)} student(s) from '{DATA_FILE}'.")
+
+    except FileNotFoundError:
+        print("  No saved data found — starting fresh.")
+    except json.JSONDecodeError:
+        print("  Data file is corrupted. Starting fresh.")
+    except Exception as e:
+        print(f"  Load failed: {e}")
+
+# SECTION 12 — INPUT HELPERS
+
+def get_valid_name(prompt: str = "Student name") -> str | None:
+    """
+    Input validation with while loop + break.
+    String methods: .strip(), .title()
+    """
+    if not students:
+        print("  No students in the system yet. Add one first.")
+        return None
+
+    # Show available names using list comprehension
+    active = [n for n, d in students.items() if d["status"] == "active"]
+    print(f"  Active students: {', '.join(active) if active else 'None'}")
+
+    name = input(f"  {prompt}: ").strip().title()
+
+    if name not in students:
+        print(f"  '{name}' not found.")
+        return None
+
+    return name
+
+
+def confirm(prompt: str) -> bool:
+    """Returns True if user types y/yes. Membership operator on a set."""
+    answer = input(f"  {prompt} [y/n]: ").strip().lower()
+    return answer in {"y", "yes"}               # set membership — clean and fast
+
+
+# SECTION 13 — MAIN MENU (while loop, try/except, all ops)
+
+def print_menu() -> None:
+    """
+    enumerate() on a tuple to print numbered menu.
+    f-string with alignment.
+    """
+    print(f"\n  {'='*38}")
+    print(f"  {'PYTHON BOOTCAMP TRACKER':^36}")
+    print(f"  {'='*38}")
+    for i, option in enumerate(MENU_OPTIONS, 1):    # enumerate on TUPLE
+        print(f"  [{i:>2}] {option}")
+    print(f"  {'='*38}")
+
+
+def main() -> None:
+    """
+    Main control loop:
+    - while True with break
+    - try/except for invalid input
+    - if/elif/else chain for routing
+    - calls every function in the module
+    """
+    load_data()
+
+    while True:
+        print_menu()
+
+        try:
+            choice = int(input("  Choose [1-10]: ").strip())
+        except ValueError:
+            print("  Please enter a number between 1 and 10.")
+            continue                             # skip rest of loop, go back to top
+
+        if choice == 1:
+            name  = input("  Name: ").strip().title()
+            batch = input("  Batch (e.g. Jun 2025): ").strip()
+            if name and batch:
+                add_student(name, batch)
+
+        elif choice == 2:
+            name = get_valid_name()
+            if name:
+                raw = input("  Score (0–100): ").strip()
+                record_score(name, raw)
+                score_summary(name)
+
+        elif choice == 3:
+            name = get_valid_name()
+            if name:
+                task = input("  Assignment name: ").strip()
+                if task:
+                    submit_assignment(name, task)
+                    list_submissions(name)
+
+        elif choice == 4:
+            name = get_valid_name()
+            if name:
+                action = input("  [a]dd or [r]emove skill? ").strip().lower()
+                skill  = input("  Skill name: ").strip()
+                if action == "a":
+                    add_skill(name, skill)
+                elif action == "r":
+                    remove_skill(name, skill)
+                else:
+                    print("  Invalid — enter 'a' or 'r'.")
+
+        elif choice == 5:
+            show_leaderboard()
+            top = top_performers(3)
+            if top:
+                print(f"\n  Top performers: {', '.join(f'{n} ({a})' for n, a in top)}")
+
+        elif choice == 6:
+            raw = input("  Target skills (comma-sep, or Enter for default): ").strip()
+            if raw:
+                # Set comprehension — build a set from a split string
+                targets = {s.strip().title() for s in raw.split(",")}
+            else:
+                targets = None
+            skill_gap_report(targets)
+
+        elif choice == 7:
+            name = get_valid_name()
+            if name:
+                mark_attendance(name)
+            attendance_report()
+
+        elif choice == 8:
+            name = get_valid_name("View profile for")
+            if name:
+                view_profile(name)
+                if len(students) >= 2:
+                    if confirm("Compare with another student?"):
+                        other = get_valid_name("Compare with")
+                        if other and other != name:
+                            compare_two_students(name, other)
+
+        elif choice == 9:
+            save_data()
+
+        elif choice == 10:
+            if confirm("Save before quitting?"):
+                save_data()
+            print("\n  Goodbye! Keep building.\n")
+            break                               # exits while loop
+
+        else:
+            print("  Invalid choice. Enter a number between 1 and 10.")
+
+# ENTRY POINT
+# __name__ == "__main__" ensures main() only runs when the
+# script is executed directly, not when it's imported as a module.
+
+if __name__ == "__main__":
+    main()
