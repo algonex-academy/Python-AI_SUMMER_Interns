@@ -1,16 +1,16 @@
 Loops in Python
 
-Let's START WITH A REAL PROBLEM
-What if Algonex has 500 students? 
+Let's START WITH A REAL PROBLEM: What if Algonex has 500 students? 
 Will you write:
 print("Purnima")
 print("Sowmya")
-print("Thoheed") -> 500 times? -> Obviously no right 
+print("Thoheed") -> until 500 times? -> Obviously Nooo right 
 
 Loop antee: repeating tasks automatically -> That's it
 
+Realworld LOOPS usecases:
  Software                 Loop Usage               
- Instagram feed    | loading posts repeatedly 
+ Instagram/YT feed    | loading posts repeatedly 
  YouTube           | displaying videos        
  AI chatbot        | processing tokens        
  Attendance system | checking students        
@@ -28,17 +28,16 @@ Condition Check
   |
 Execute Code
   |
-Update
+Update(Increment/Decrement)
   |
 Repeat
 
-
-1. for LOOP: If number of repetitions is known already
-for i in range(5):
-    print(i)
-''' for antee: repeat process.
-i: Loop variable -> Stores current value.
-
+Types of LOOPS:
+1. for LOOP: If number of repetitions/range is known already
+Ex: for i in range(0, 5):
+         print(i)
+''' for antee: repeat process
+    i: Loop variable -> Stores current value
 range(5): Generates numbers: 0 1 2 3 4
 OUTPUT intheena?
 0
@@ -47,18 +46,19 @@ OUTPUT intheena?
 3
 4 '''
 
-This is for Interns: How does YouTube display 100 videos? Using loops
-students = ["Rohitha", "Achyuth", "Gowthami"]
-
-for student in students:
-    print(student)
+Que for Interns: How does YouTube display 100 videos? Using loops
+Ex: Ajay_Playzz = ["gaming.mp4", "ajay_jugat.mp3", "Ajay_play.mp4"]
+for i in Ajay_Playzz:
+    print(i)
+fruits = ['apple', 'banana', 'Lichi', 'Jackfruit']
+for i in fruits:
+    print(i)
 
 2. while LOOP: repetitions depend on condition
+Example: 
 count = 1
-
 while count <= 5:
     print(count)
-
     count += 1
 
 Step 1:
@@ -68,14 +68,13 @@ while count <= 5: #Condition checked repeatedly
 Step 3:
 count += 1 # Update value
 Without update: infinite loop (run chesii chudhamaa)
-
 count = 1 - print
 count = 2 - print
 count = 3 - print
-...
+... infinte
 
 For SPARK: How does Instagram keep scrolling until user stops?
-Loops are what allow software to handle scale
+-> Loops are what allow software to handle scale without writing repeated code for automation
 Without loops:
 - no feeds
 - no analytics
