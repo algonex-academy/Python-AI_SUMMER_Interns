@@ -1,0 +1,175 @@
+Loops in Python
+
+Let's START WITH A REAL PROBLEM
+What if Algonex has 500 students? 
+Will you write:
+print("Purnima")
+print("Sowmya")
+print("Thoheed") -> 500 times? -> Obviously no right 
+
+Loop antee: repeating tasks automatically -> That's it
+
+ Software                 Loop Usage               
+ Instagram feed    | loading posts repeatedly 
+ YouTube           | displaying videos        
+ AI chatbot        | processing tokens        
+ Attendance system | checking students        
+ Backend APIs      | processing records       
+
+ Part              Meaning                   
+Start     | where repetition begins   
+ Condition | when repetition continues 
+ Update    | changing value each cycle 
+
+VISUAL FLOW of LOOPS:
+Start
+  |
+Condition Check
+  |
+Execute Code
+  |
+Update
+  |
+Repeat
+
+
+1. for LOOP: If number of repetitions is known already
+for i in range(5):
+    print(i)
+''' for antee: repeat process.
+i: Loop variable -> Stores current value.
+
+range(5): Generates numbers: 0 1 2 3 4
+OUTPUT intheena?
+0
+1
+2
+3
+4 '''
+
+This is for Interns: How does YouTube display 100 videos? Using loops
+students = ["Rohitha", "Achyuth", "Gowthami"]
+
+for student in students:
+    print(student)
+
+2. while LOOP: repetitions depend on condition
+count = 1
+
+while count <= 5:
+    print(count)
+
+    count += 1
+
+Step 1:
+count = 1 # Starting value
+Step 2:
+while count <= 5: #Condition checked repeatedly
+Step 3:
+count += 1 # Update value
+Without update: infinite loop (run chesii chudhamaa)
+
+count = 1 - print
+count = 2 - print
+count = 3 - print
+...
+
+For SPARK: How does Instagram keep scrolling until user stops?
+Loops are what allow software to handle scale
+Without loops:
+- no feeds
+- no analytics
+- no AI processing
+- no backend systems
+
+Types of Looping:
+# LIST LOOPING
+students = ["Rahul", "Anu", "Kiran"]
+for student in students:
+    print(student)
+
+# SET LOOPING
+skills = {"Python", "AI", "SQL"}
+for skill in skills:
+    print(skill)
+
+# TUPLE LOOPING
+data = ("Rahul", 21, "AI")
+
+for value in data:
+    print(value)
+
+# DICTIONARY LOOPING
+student = {
+    "name": "Rahul",
+    "cgpa": 8.5
+}
+for key, value in student.items():
+    print(key, value)
+
+3. NESTED LOOPS
+Each student has multiple skills.”
+
+Now:
+
+students = [
+    ["Chithra Avula", "Python"],
+    ["Aneesha", "SQL"]
+]
+
+for student in students:
+    for value in student:
+        print(value)
+
+4. LOOP CONTROL STATEMENTS
+1. break: Stops loop completely
+for i in range(10):
+    if i == 5:
+        break
+    print(i)
+Ekkada antee: login attempt limits
+- stopping search
+- terminating process
+
+2. continue: Skips current iteration
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)
+# REAL USE enti?:
+- skipping invalid records
+- filtering data
+
+3. pass: Just a Placeholder
+if True:
+    pass
+
+students = []
+
+for i in range(3):
+
+    name = input("Enter student name: ")
+
+    students.append(name)
+
+for student in students:
+    print(student)
+
+skills = ["Python", "SQL", "AI"]
+
+for skill in skills:
+
+    if skill == "Python":
+        print("AI Eligible")
+
+# Mee mboile Login Attempts System
+attempts = 1
+while attempts <= 3:
+    password = input("Enter that sweet password: ")
+
+    if password == "1234":
+        print("Login Successful ayindi")
+        break
+    else:
+        print("enti password marchipoyaava?")
+    attempts += 1
