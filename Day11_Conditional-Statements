@@ -120,8 +120,9 @@ elif marks>55:
 else:
     print("C")
 
-3. and: ALL conditions must be True. One False makes the whole thing False
-Syntax
+3. and: ALL conditions must be True even One False makes the whole thing False
+
+# Syntax
 if condition_A and condition_B and condition_C:
     # only runs when A, B, and C are ALL True
 # Real example from the project
@@ -134,52 +135,54 @@ if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
 else:
     print("One or more criteria not met")
 
-Golden rule: Short-circuit: if the FIRST condition is False, Python skips the rest immediately. Use your most likely-to-fail condition first for efficiency.
+Golden rule:
+if the FIRST condition is False, Python skips the rest immediately for efficient codes
+
 # Most common mistake
 # If cgpa check fails, Python does NOT evaluate the rest
 if cgpa >= 7.0 and backlogs == 0 and skills_check():
     ...  # skills_check() never called if cgpa fails
 
-4. or: ANY one condition being True is enough. All False = False.
+4. or: ANY one condition being True is enough -> All False = False
 Syntax:
 if condition_A or condition_B:
     # runs when A is True, OR B is True, OR both
-Real example from the project
 
+# Real example from the project
 projects   = 2
 internship = 4
-
 # Either one qualifies you
 if projects >= 5 or internship >= 3:
     print("Strong profile — apply for senior role")
 else:
     print("Build more projects or get more experience")
-Golden rule: Short-circuit: if the FIRST condition is True, Python skips the rest. Use your most likely-to-be-True condition first.
-Most common mistake
 
-# COMMON BUG — or doesn't work like English
-# 'if skill is Python or SQL' in English →
+# Example
+if cgpa>=9 or attendance <= 60:
+      print("Your're detained")
+else:
+      print("You're promoted") 
+
+Golden rule:  if the FIRST condition is True, Python skips the rest
+
+# Common mistake
+# 'if skill is Python or SQL' in English 
 if skill == "Python" or "SQL":    # WRONG! "SQL" alone is always truthy
     ...
-
-# RIGHT
-if skill == "Python" or skill == "SQL":
+if skill == "Python" or skill == "SQL": # RIGHT
     ...
 # OR better:
 if skill in {"Python", "SQL"}:
     ...
 
-not
+7. not: Flip a boolean. True becomes False, False becomes True
 
-Flip a boolean. True becomes False, False becomes True.
-
-Syntax
-
+# Syntax
 if not condition:
     # runs when condition is False
-Real example from the project
 
-backlogs     = 0
+# Real example from the project
+backlogs     = int(input("Enter no. of backlogs"))
 has_backlogs = backlogs > 0    # False
 
 if not has_backlogs:            # not False = True
@@ -189,9 +192,11 @@ if not has_backlogs:            # not False = True
 skills = {"Python", "SQL"}
 if "Docker" not in skills:      # 'not in' is one operator
     print("Add Docker to your skillset")
-Golden rule: 'not in' is a single membership operator, not 'not' applied to 'in'. Prefer 'not in' over 'not x in y' — it's cleaner and reads like English.
-Most common mistake
 
+Golden rule: 'not in' is a single membership operator, not 'not' applied to 'in'
+-> Prefer 'not in' over 'not x in y' — it's cleaner and reads like English.
+
+# Most common mistake
 # AVOID double negatives — hard to read kadaa
 if not student not in rejected_list:
     ...
@@ -200,35 +205,37 @@ if not student not in rejected_list:
 if student in accepted_list:
     ...
 
-5. in / not in: Check if a value exists inside a collection (list, tuple, set, dict, string).
+5. in / not in: Check if a value exists inside a collection (list, tuple, set, dict, string)
 
-Syntax
+# Syntax
 - value in collection      # True if value is present
 - value not in collection  # True if value is absent
 
 #Real example from the project
 skills        = {"Python", "Git", "SQL"}
-required      = {"Python", "SQL"}
+required =  {'Python', SQL'}
 dream_cos     = ["Freshworks", "Zoho"]
 email         = "ravi@gmail.com"
 
 print("Python" in skills)         # True  — set
 print("Docker" not in skills)     # True  — set
 print("Zoho" in dream_cos)        # True  — list
-print("Zoho" in companies)        # True  — dict (checks KEYS)
 print("@gmail" in email)          # True  — string
 
 # Practical: check all required skills
-if required.issubset(skills):     # set method — cleaner for subsets
+if required.issubset(skills):     
     print("All required skills present")
-Golden rule: On a dict, 'in' checks KEYS only, not values. For O(1) lookup, prefer sets over lists — 'in' on a large list is slow.
 
-6. Ternary expression: Assign one of two values based on a condition — all in one line.
+Golden rule: On a dict, 'in' checks KEYS only, not values
+-> For O(1) lookup, prefer sets over lists — 'in' on a large list is slow.
+
+6. Ternary expression: (Advancement of if-else)
+-> Assign one of two values based on a condition — all in one line
 
 # Syntax raskondi
 result = value_if_true  if  condition  else  value_if_false
-Real example from the project
 
+# Real example from the project
 cgpa     = 7.8
 backlogs = 0
 
