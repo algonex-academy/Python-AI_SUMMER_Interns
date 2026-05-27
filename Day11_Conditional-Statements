@@ -71,6 +71,11 @@ Check condition
 True ? -> Login Successful 
 False ? -> Login failed
 
+if condition:
+    # runs when condition is True
+else:
+    # runs when condition is False
+
 #eXAMPLE
 cgpa = 6
 if cgpa >= 7:
@@ -78,11 +83,21 @@ if cgpa >= 7:
 else:
     print("Not Eligible")
 
+Most common mistake
+# WRONG — redundant comparison to True
+if is_eligible == True:
+    ...
+# RIGHT — booleans are already True/False
+if is_eligible:
+    ...
+
 3. elif - real software has multiple outcomes
+if / elif / else: More than two outcomes, Python checks top to bottom — FIRST True wins. Rest are skipped
 Mana real systems rarely have only: yes/no decisions
 Usually:
 - multiple categories, multiple outcomes untaay so elif vaadali to deal with multiple conditions
 
+Golden rule: Once a condition is True, the remaining elif/else blocks are completely ignored. Order matters — put the strictest condition first
 Example: Excellent, Good, Average, Fail categories
 marks = float(input("Enter your marks"))
 if marks >= 90:
@@ -105,7 +120,154 @@ elif marks>55:
 else:
     print("C")
 
- 4. NESTED IF - Condition inside another condition (if inside another if /if-else inside another if-else) 
+3. and: ALL conditions must be True. One False makes the whole thing False
+Syntax
+if condition_A and condition_B and condition_C:
+    # only runs when A, B, and C are ALL True
+# Real example from the project
+cgpa       = 7.8
+backlogs   = 0
+attendance = 82
+# All three must pass
+if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
+    print("Eligible for campus drive")
+else:
+    print("One or more criteria not met")
+
+Golden rule: Short-circuit: if the FIRST condition is False, Python skips the rest immediately. Use your most likely-to-fail condition first for efficiency.
+# Most common mistake
+# If cgpa check fails, Python does NOT evaluate the rest
+if cgpa >= 7.0 and backlogs == 0 and skills_check():
+    ...  # skills_check() never called if cgpa fails
+
+4. or: ANY one condition being True is enough. All False = False.
+Syntax:
+if condition_A or condition_B:
+    # runs when A is True, OR B is True, OR both
+Real example from the project
+
+projects   = 2
+internship = 4
+
+# Either one qualifies you
+if projects >= 5 or internship >= 3:
+    print("Strong profile — apply for senior role")
+else:
+    print("Build more projects or get more experience")
+Golden rule: Short-circuit: if the FIRST condition is True, Python skips the rest. Use your most likely-to-be-True condition first.
+Most common mistake
+
+# COMMON BUG — or doesn't work like English
+# 'if skill is Python or SQL' in English →
+if skill == "Python" or "SQL":    # WRONG! "SQL" alone is always truthy
+    ...
+
+# RIGHT
+if skill == "Python" or skill == "SQL":
+    ...
+# OR better:
+if skill in {"Python", "SQL"}:
+    ...
+
+not
+
+Flip a boolean. True becomes False, False becomes True.
+
+Syntax
+
+if not condition:
+    # runs when condition is False
+Real example from the project
+
+backlogs     = 0
+has_backlogs = backlogs > 0    # False
+
+if not has_backlogs:            # not False = True
+    print("Clean record — no backlogs")
+
+# Real use: guard clause
+skills = {"Python", "SQL"}
+if "Docker" not in skills:      # 'not in' is one operator
+    print("Add Docker to your skillset")
+Golden rule: 'not in' is a single membership operator, not 'not' applied to 'in'. Prefer 'not in' over 'not x in y' — it's cleaner and reads like English.
+Most common mistake
+
+# AVOID double negatives — hard to read kadaa
+if not student not in rejected_list:
+    ...
+
+# BETTER — flatten the logic anthee
+if student in accepted_list:
+    ...
+
+5. in / not in: Check if a value exists inside a collection (list, tuple, set, dict, string).
+
+Syntax
+- value in collection      # True if value is present
+- value not in collection  # True if value is absent
+
+#Real example from the project
+skills        = {"Python", "Git", "SQL"}
+required      = {"Python", "SQL"}
+dream_cos     = ["Freshworks", "Zoho"]
+email         = "ravi@gmail.com"
+
+print("Python" in skills)         # True  — set
+print("Docker" not in skills)     # True  — set
+print("Zoho" in dream_cos)        # True  — list
+print("Zoho" in companies)        # True  — dict (checks KEYS)
+print("@gmail" in email)          # True  — string
+
+# Practical: check all required skills
+if required.issubset(skills):     # set method — cleaner for subsets
+    print("All required skills present")
+Golden rule: On a dict, 'in' checks KEYS only, not values. For O(1) lookup, prefer sets over lists — 'in' on a large list is slow.
+
+6. Ternary expression: Assign one of two values based on a condition — all in one line.
+
+# Syntax raskondi
+result = value_if_true  if  condition  else  value_if_false
+Real example from the project
+
+cgpa     = 7.8
+backlogs = 0
+
+# One-line assignment cheyandiii
+status  = "PASS"  if cgpa >= 6.0  else "FAIL"
+clean   = "Clean" if backlogs == 0 else f"{backlogs} backlogs"
+strength = "Strong" if cgpa >= 8.0 else ("Average" if cgpa >= 7.0 else "Weak")
+
+print(f"Status   : {status}")    # PASS
+print(f"Backlogs : {clean}")     # Clean
+print(f"Profile  : {strength}")  # Average
+
+# Common in f-strings
+print(f"{'Shortlisted' if cgpa >= 8.0 else 'Eligible'}")
+Golden rule: Use ternary for simple label/value assignments. If the logic is complex or needs side effects (like print()), use a full if/else block instead.
+
+# Most common mistake
+# AVOID — nested ternary beyond 2 levels is unreadable
+result = "A" if x>90 else "B" if x>75 else "C" if x>60 else "F"
+
+# BETTER — use if/elif/else for 3+ outcomes
+if x > 90:   result = "A"
+elif x > 75: result = "B"
+elif x > 60: result = "C"
+else:        result = "F"
+
+4. NESTED IF - Condition inside another condition (if inside another if /if-else inside another if-else) 
+=> A condition inside another condition. Use when Stage 2 only makes sense if Stage 1 passed
+# Syntax
+if outer_condition:
+    # outer is True
+    if inner_condition:
+        # both outer AND inner are True
+    else:
+        # outer True, inner False
+else:
+    # outer is False — inner never checked
+
+
 # Example usecases chudandi :
 - authentication systems
 - permissions
@@ -126,6 +288,42 @@ if App_lock="7702":
            print("Open your mobile")
 else:
       print("Incorrect Password")
+
+# Inkoo Example
+eal example from the project
+
+cgpa     = 7.8
+backlogs = 0
+skills   = {"Python", "SQL"}
+required = {"Python", "SQL"}
+
+# Three-stage gate — each only runs if previous passed
+if cgpa >= 7.0:
+    print("Stage 1 PASS — CGPA ok")
+    if backlogs == 0:
+        print("Stage 2 PASS — No backlogs")
+        if required.issubset(skills):
+            print("Stage 3 PASS — Skills ok")
+            print("ELIGIBLE")
+        else:
+            missing = required - skills
+            print(f"Stage 3 FAIL — Missing: {missing}")
+    else:
+        print("Stage 2 FAIL — Has backlogs. Stop here.")
+else:
+    print("Stage 1 FAIL — CGPA too low. Stop here.")
+# Golden rule: If you can combine conditions with 'and', do it — it's cleaner. Nest only when you need different error messages per stage, or when later checks are expensive and you want to skip them early
+
+# Most common mistake
+# OVER-NESTED — this is just 'and' in disguise
+if cgpa >= 7.0:
+    if backlogs == 0:
+        if attendance >= 75:
+            print("Eligible")
+
+# BETTER — flatten with and
+if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
+    print("Eligible")
 
 INDENTATION: Python uses indentation for structure
 if True:
