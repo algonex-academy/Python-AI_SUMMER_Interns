@@ -81,7 +81,7 @@ Without loops:
 - no AI processing
 - no backend systems
 
-Types of Looping:
+Types of Looping through LIST, tUPLE, SET, DICT:
 # LIST LOOPING
 students = ["Rahul", "Anu", "Kiran"]
 for student in students:
@@ -106,62 +106,60 @@ student = {
 for key, value in student.items():
     print(key, value)
 
-3. NESTED LOOPS
-Each student has multiple skills.”
-
-Now:
+3. NESTED LOOPS (Writing loop iteration in another iteration loop)
+Ex: Each student has multiple skills
 
 students = [
     ["Chithra Avula", "Python"],
     ["Aneesha", "SQL"]
 ]
 
-for student in students:
-    for value in student:
+for i in students:
+    for value in i:
         print(value)
 
-4. LOOP CONTROL STATEMENTS
-1. break: Stops loop completely
+4. LOOPs through CONTROL STATEMENTS
+1. break: Stops loop completely when condition met
+attempts =0
 for i in range(10):
-    if i == 5:
+    if attempts > 3:
+        print("Wait for 30 seconds")
         break
-    print(i)
+    attempts += 1
+    print(attempts)
 Ekkada antee: login attempt limits
 - stopping search
 - terminating process
 
-2. continue: Skips current iteration
-for i in range(5):
-    if i == 2:
+2. continue: Skips the current iteration
+Ex: for i in range(5):
+    if i <=7 and i in ["Fail",'Pass']:
         continue
     print(i)
 # REAL USE enti?:
 - skipping invalid records
 - filtering data
 
-3. pass: Just a Placeholder
+3. pass: Just a Placeholder in Python
 if True:
     pass
 
+# Examples on LOOPS:
 students = []
-
 for i in range(3):
-
     name = input("Enter student name: ")
-
     students.append(name)
 
 for student in students:
     print(student)
 
 skills = ["Python", "SQL", "AI"]
-
 for skill in skills:
 
     if skill == "Python":
         print("AI Eligible")
 
-# Mee mboile Login Attempts System
+# Mee mobile Login Attempts System
 attempts = 1
 while attempts <= 3:
     password = input("Enter that sweet password: ")
