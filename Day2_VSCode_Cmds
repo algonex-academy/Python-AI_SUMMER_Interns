@@ -7,13 +7,14 @@ The commands run inside its terminal, which behaves like:
 -> So when you type commands in VS Code, you're actually using the system terminal
 
 1. BASIC TERMINAL COMMANDS
- Command                  What It Does             
- pwd             Show current folder path 
- ls              List files (Linux/macOS) 
- dir             List files (Windows)     
- cd folder_name  Enter folder             
- cd ..           Go back one folder       
- cls / clear   Clear terminal screen  
+ Command                               What It Does             
+ pwd
+(present Working Directory)  Show current folder path 
+ ls                          List files (Linux/macOS) 
+ dir                         List files (Windows)     
+ cd folder_name              Enter folder             
+ cd ..                       Go back one folder       
+ cls / clear                 Clear terminal screen  
 
 2. FILE & FOLDER COMMANDS
    Command                          What It Does      
