@@ -1,0 +1,12 @@
+Python Functions - If there is one topic that separates beginners from developers, it is functions
+
+Meelo Most students think:
+
+def greet():
+    print("Hello")
+
+and believe they learned functions
+They haven't
+They only learned syntax
+The real purpose of functions is: To organize complexity
+
