@@ -1,0 +1,1062 @@
+
+Idee Actual Part Dont' Sleeep now...
+Defining Functions (def, return)
+Parameters and Arguments:
+Default and Keyword Arguments:
+Types of Functions
+Mini Project-8 - Students Marks management System (Only with functions)
+x=5
+y=10
+z=15
+print(x+y+z)
+30
+def addi(x,y,z):
+          # x=5
+          # y=10
+          # z=15
+          print(x+y+z)
+addi(10,20,30)
+60
+def addi(x,y,z):
+         
+          print(x+y+z)
+addi(10,20,5)
+35
+What is a Function in Python?
+A function is a reusable block of code that performs a specific task.
+Write once → use multiple times
+
+Instead of writing the same code again and again, we define it once and reuse it
+
+Can you describe what you think a function is in programming, and specifically in Python? For example, how would you explain the role of a function to someone new to coding?
+Why might you want to use a function instead of writing the same code repeatedly in different parts of a program?
+Consider a simple task like calculating the square of a number. How could grouping that logic into a function make your code more organized or reusable?
+OUR MAIN OBJECTIVE
+
+Functions for a REASON:
+
+Understand what Python functions are and why they’re useful
+
+Code reuse
+Better readability
+Easy debugging
+Modular programming
+Used in real industry projects
+Learn how to define and call functions with parameters and return values.
+
+Apply functions to solve real-world problems, like automating tasks for a small business.
+
+Practice writing clean, reusable code with functions.
+
+def function_name():
+          #code block logic
+          return output
+function_name()
+def function_name(parameters):
+    # code block
+    return value
+def Algonex():
+    print("Hello, Welcome to Algonex!")
+
+Algonex()
+Hello, Welcome to Algonex!
+# Function with Parameters
+
+def greet(name, Location):
+    print(f"Hello {name} how are you doing? from {Location}")
+
+greet("Ganesh", "Bangalore")
+Hello Ganesh how are you doing? from Bangalore
+def add(a, b):
+          # print(a + b)
+          # return a + b
+          a+b
+          
+
+add(10, 20)
+# Function with Return Value
+
+def add(a, b):
+    return a + b
+
+result = add(10, 20)
+print(result)
+
+# return sends result back
+# Without return -> function gives None
+30
+Arguments in Python
+Positional Arguments
+Keyword
+Default Arguments
+def add(w=5,x=19): #Default Argument
+          print("Salma is a Founder")
+          return w+x
+add()
+Salma is a Founder
+24
+def Spark(Roll, paid):
+          print(f"Roll No: {Roll} and Paid Amount: {paid}")
+          return Roll, paid
+Spark(101, 500)
+
+
+def add(w=5,x=19): #Default Argument
+          print("Salma is a Founder")
+          return w+x
+add(10,20) #Positional Argument
+
+add(w=10, x=5) #Keyword Argument
+add(w=10) # defaultly it will take x=19
+add(x=5) # defaultly it will take w=5
+Roll No: 101 and Paid Amount: 500
+(101, 500)
+What is a Function in Python?
+Defining and Calling a Function
+Adding Parameters for Flexibility
+Returning Values
+Real-World Application: Automating a Coffee Shop Order
+Best Practices for Writing Functions
+Common Pitfalls
+def addition():
+          a =10
+          b =20
+          return a+b
+addition()
+30
+def addition(a):
+          return a**2
+addition(10)
+100
+What Are Functions and Why Use Them?
+
+Functions are like reusable tools in your code. They group a set of instructions together to perform a specific task, making your code organized, readable, and efficient.
+
+Real-World Analogy: Imagine you run a coffee shop. Instead of manually writing down each customer’s order every time, you create a standard “order form” (a function) that you can reuse with different customer details (parameters).
+
+Discussion Question:
+
+Why might a coffee shop owner want a reusable “order form” instead of writing every order from scratch?
+
+How could grouping code into functions help in a program that manages customer orders?
+
+1. Defining Functions (def, return)
+Functions are reusable blocks of code that perform a specific task. In Python, functions are defined using the def keyword, and return is used to send a result back to the caller.
+
+A function is a reusable block of code that performs a specific task.
+# Basic Syntax
+
+def function_name():
+    # code block
+def addition(a = 100, b=5,c = 200):
+          a= 50
+          b= 30
+          return a+b
+
+addition() # It will take inside a,b values instead of default as caller going inside
+80
+def sub(a = 4, b= 8):
+          print("Hai this is Salma")
+          print(b-a)
+          return "Welcome", a-b,b
+
+sub(a=5, b=6)
+Hai this is Salma
+1
+('Welcome', -1, 6)
+def multiply(n1, n2):
+          product = n1*n2
+          print("Product is ", product)
+          return f" {product}, n1"
+          print(n1,n2) # This won't get execute as return already send result to caller
+
+multiply(n1 = 10, n2 = 20)
+Product is  200
+' 200, n1'
+def square(x):
+          return x*x, x+1, x**3,x-1
+print("Square of number is", square(5))
+print(f"Square of number is{square(5)}")
+
+square(4)
+Square of number is (25, 6, 125, 4)
+Square of number is(25, 6, 125, 4)
+(16, 5, 64, 3)
+def mypractise_fun():
+          print("Iam in my fun concept")
+          return "done"
+mypractise_fun()
+Iam in my fun concept
+'done'
+def function_name():
+    # block of code
+    print("something")  # optional
+function_name()  # call the function
+
+# Function with Parameters : Parameters allow us to pass data into a function.
+
+def function_name(parameters):
+    # block of code
+    return result  # Optional
+
+def greet(name):
+    print("Welcome", name)
+
+greet("Rahul")
+greet("Aisha")
+
+# Function with Return Value - Used to send a result back
+
+def function_name(a,b):
+    result = a + b
+    print(result) 
+    return result  # Optional
+    # optional
+function_name(2,10)
+
+def greet(name):
+    message = f"Hello, {name}!"
+    return message
+# Call the function
+greet("Abhul Khayum") 
+12
+12
+# def powerofvalue():
+#           a = 10
+#           return a ** a
+# powerofvalue()
+
+# def powerofvalue(a):
+#           return a ** a
+
+# powerofvalue(10)
+
+def powerofvalue( a = 10):
+          print("power of value is:",a**a)
+          return a ** a
+          print("power of value is:",a**2)
+
+powerofvalue()
+print("power of value is:",powerofvalue(20))
+power of value is: 10000000000
+power of value is: 104857600000000000000000000
+power of value is: 104857600000000000000000000
+v=10
+s=100
+print(v)
+print(s)
+10
+100
+def greet():
+    return f"Hello {1999+6}, welcome to Amigo's Python!"
+
+messsage = greet()
+print(messsage)  # Output: Hello 2005, welcome to Amigo's Python!
+Hello 2005, welcome to Amigo's Python!
+# Example 1: Salary Calculation
+
+def calculate_salary(basic, bonus):
+    total = basic + bonus
+    return total
+
+salary = calculate_salary(30000, 5000)
+print(salary)
+# Example 2: API Data Processing
+def process_user(user):
+    return f"User {user} processed"
+
+users = ["A", "B", "C"]
+
+for u in users:
+    print(process_user(u))
+ 
+In Python, we define a function using the def keyword, followed by a function name, parentheses (), and a colon :. The code block inside is indented.
+
+def greet_customer():
+    print("Welcome to our Juice shop!")
+    
+# To use (call) the function, you write its name followed by parentheses:
+
+greet_customer()  # Output: Welcome to our coffee shop!
+Welcome to our coffee shop!
+Hands-On Exercise:
+
+Write a function called say_hello that prints “Hello, Python Software intern!”.
+
+Call the function three times. What happens each time?
+
+Question:
+
+  - What do you think happens if you define a function but never call it?
+Differnce btw return and print
+def say_hello():
+          print("Hello, Salma")
+          return "Hello, Python Software intern!"
+          print("This won't get executed")
+say_hello()
+say_hello()
+say_hello()
+
+# return Send a value back from a function to the caller
+# return - gives output back
+# Function ends immediately after return
+Hello, Salma
+Hello, Salma
+Hello, Salma
+'Hello, Python Software intern!'
+def test():
+    print("Hello")
+    return
+    print("World")  # never runs
+
+test()
+
+# print() is for debugging only
+# return is for real application logic
+Hello
+def say_hello():
+          # print("Hello, Python Software intern!")
+          return "Hello, Python Software intern!"
+say_hello()
+say_hello()
+say_hello()
+'Hello, Python Software intern!'
+Key Points:
+Functions are called by their name followed by parentheses ()
+return exits the function and sends back a value. If omitted, the function returns None
+Functions can have no parameters or multiple parameters
+Do this:
+Write a function square(num) that returns the square of a number
+def square(n):
+          return n * n
+# square()  # Output: 25
+square(int(input("Enter a number")))  # Example input: 5
+100
+def square(num):
+          square = num * num
+return square
+square(5)  # Output: 25
+  Cell In[25], line 3
+    return square
+    ^
+IndentationError: expected an indented block after function definition on line 1
+def analyze_data(data):
+    total = sum(data)
+    avg = total / len(data)
+    return total, avg
+
+data = [10, 20, 30]
+
+total, average = analyze_data(data)
+
+print("Total:", total)
+print("Average:", average)
+Total: 60
+Average: 20.0
+2. Parameters and Arguments
+Parameters are variables in the function definition.
+
+Parameters: Variables defined in the function's declaration (e.g., name in greet(name)).
+
+Arguments are the values passed to the function when it's called.
+
+Arguments: Values passed to the function when calling it (e.g., "Karthik" in greet("Karthik")).
+
+def greet_customer():
+    print("Welcome to our coffee shop!")
+Adding Parameters for Flexibility
+
+Parameters let functions accept input values, making them more versatile.
+Real-World Scenario: Suppose your coffee shop needs to greet customers by name.
+
+def greet_customer(name, drink):
+    # drink = str(input("What drink would you like? "))
+    print(f"Welcome to our coffee shop, {name} your {drink} is ready!")
+    
+# Call it with different arguments:
+
+greet_customer(str(input("Enter your sweeet Name")),str(input("Enter your favourite drink")))  # Output: Welcome to our coffee shop, Abdhul!
+# greet_customer("Mahendhra")    # Output: Welcome to our coffee shop, Mahendhra!
+# greet_customer("Jana Janhi")  # Output: Welcome to our coffee shop, Jana Janhi!
+# greet_customer("Nelamalli")  # Output: Welcome to our coffee shop, Nelamalli!
+Welcome to our coffee shop, Mahendra your Pulpyyy is ready!
+Exercise:
+
+Modify the greet_customer function to include the customer’s favorite drink, e.g., “Welcome, Alice! Your latte is ready!”
+
+Call the function with your name and favorite drink.
+
+Question:
+
+Why might parameters make a function more useful for a coffee shop’s ordering system?
+def add(a, b):  # a, b are parameters
+    return f"The sum is {a + b}"
+
+result = add(a = 3, b=15)  # 3, 15 are arguments
+print(result)  # Output: 18
+The sum is 18
+def fu(a,b,c):
+    return a + b + c
+a,b,c = 1,2,4
+# a = int(input("Enter first number: "))
+# b = int(input("Enter second number: "))
+# c = int(input("Enter third number: "))
+a,b,c = map(int, input("Enter three numbers separated by space: ").split())
+
+fu(a, b, c)  # Example input: 1 2 3 
+6
+Returning Values
+
+Functions can return results using the return statement, allowing you to use the output elsewhere in your program.
+
+Real-World Scenario: Calculate the total cost of a customer’s order.
+
+def add(a, b):
+    """Returns sum of two numbers"""
+def calculate_order_total(coffee_price, quantity):
+    total = coffee_price * quantity
+    return total
+
+# Use the returned value:
+cost = calculate_order_total(4.5, 2)  # 2 coffees at $4.50 each
+print(f"Your total is ${cost}")       # Output: Your total is $9.0
+# Give the 10% discount = 0.1 then get the total amount
+def calculate_order_total(Name, coffee_price, quantity,discount =0.1):
+          total = (coffee_price * quantity)
+          total -= total * discount  # Apply discount
+          return total
+
+# Use the returned value:
+# Name = "Bhav"
+cost = calculate_order_total(Name="Bhavishya",coffee_price=90, quantity= 2)  
+print(f"Hello {Name} Your total is ${cost}")      
+Hello Bhav Your total is $162.0
+def calculate_discount(quantity = 1, amount_p_q = 10,discount = 10):
+          total = quantity * amount_p_q
+          print("total amount is:",total)
+          discounted_amount = (total*discount)/100
+          print("discounted amount is :",discounted_amount)
+          amount_to_pay = total - discounted_amount
+          return amount_to_pay
+          # return total
+calculate_discount(quantity = 10,amount_p_q = 20,discount = 15)
+          
+total amount is: 200
+discounted amount is : 30.0
+170.0
+Exercise:
+
+Write a function calculate_discount that takes a total amount and a discount percentage (e.g., 10 for 10%) and returns the discounted amount.
+
+Call it with a total of $20 and a 10% discount. What’s the result?
+
+Question:
+
+Why is returning a value better than just printing it inside the function?
+def factorial(nu, fact=1):
+    if nu == 0:
+        return fact
+    else:
+        return factorial(nu - 1, nu * fact)
+factorial(4) 
+24
+def greet_user(name):
+    print("Heyy", name)
+    print("Welcome to our coffee shop!")
+    return name
+    return name  # This line will not execute   
+    print("This will not be printed")  # This line will not execute
+greet_user("BagunnaVa Romeo")  
+Heyy BagunnaVa Romeo
+'BagunnaVa Romeo'
+Types of Functions
+Built-in Functions - print(), len(), type(), range(), sum()
+
+User-Defined Functions - Functions created by programmers
+
+Lambda Functions add = lambda a, b: a + b print(add(5, 3))
+
+ 
+Types of Arguments:
+Positional Arguments: Passed in the order of parameters.
+Keyword Arguments: Passed by explicitly naming the parameter
+Default Arguments: Passed at defining of the function
+VARIABLE-LENGTH arguments
+# Positional Arguments
+def sub(q, r):
+          return q-r
+sub(10,5)
+          
+5
+# Keyword Arguments
+def sub(q,r):
+          return q-r
+sub(r= 100,q = 5)
+-95
+def introduce(name, age):
+    return f"{name} is {age} years old."
+
+# Positional
+print(introduce("Praveen", 25))  # Output: Praveen is 25 years old.
+
+# Keyword
+print(introduce(age=20, name=""))  
+Praveen is 25 years old.
+ is 20 years old.
+def add(a = 5, b= 10):
+          # return a + b
+          print(a+b)
+add()
+15
+Do this now Amigo:
+Write a function subtract(x, y) that subtracts y from x. Call it using both positional and keyword arguments.
+
+3. Default and Keyword Arguments
+Default Arguments: Parameters with predefined values. If no argument is provided, the default value is used.
+
+Keyword Arguments: Allow passing arguments by parameter name with value, improving readability and flexibility.
+
+# Example (Default Arguments): - You can assign default values to parameters.
+
+def greet(name="Guest"):
+    print("Hello", name)
+
+greet()           #  Hello Guest
+greet("Sasi Vardhan")     # Hello Saasi Vardhan
+Hello Guest
+Hello Sasi Vardhan
+def greet(name="Renuka Duvvuru"):
+    return f"Hello, {name}!"
+
+print(greet())        # Output: Hello, Renuka Duvvuru!
+print(greet("joe"))   
+Hello, Renuka Duvvuru!
+Hello, joe!
+Keyword Arguments
+You can call a function using parameter names.
+# Example (Keyword Arguments): - You can pass arguments by explicitly specifying the parameter names.
+# This allows you to pass arguments in any order.
+
+def display(name, age):
+    print("Name:", name)
+    print("Age:", age)
+
+display(age=25, name="Kiran")
+def describe_person(name, age, city="Unknown"):
+    return f"{name}, {age} years old, lives in {city}."
+
+print(describe_person("Alice", 25))  # Output: Alice, 25 years old, lives in Unknown.
+print(describe_person(name="Bob", age=30, city="New York"))  # Output: Bob, 30 years old, lives in New York.
+Key Points:
+Default arguments must come after non-default arguments in the function definition. Keyword arguments allow you to pass arguments in any order.
+
+Idi chey ippude:
+Write a function calculate_area(length, width=10) that calculates the area of a rectangle. Test it with and without the width argument.
+def calculate_area(length, width=10):
+          area = length * width
+          return area
+calculate_area(5)  # Output: 50 (width defaults to 10)
+calculate_area(5,20)
+100
+VARIABLE-LENGTH arguments
+*args (Non keyword arguments)
+**kwargs (Keyword arguments)
+# 1. *args (Non keyword arguments) - Allows multiple values -> stored as tuple
+def total(*numbers):
+    print(numbers)
+
+total(10, 20, 30,7,57,6,76) 
+(10, 20, 30, 7, 57, 6, 76)
+def sum_all(*nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total
+
+print(sum_all(1, 2, 3, 4))
+10
+**kwargs (Keyword arguments)
+Accepts multiple key-value pairs -> stored as dictionary
+def student_info(**data):
+    print(data)
+
+student_info(name="John", age=21)
+{'name': 'John', 'age': 21}
+def create_profile(**details):
+    for key, value in details.items():
+        print(key, value)
+
+create_profile(name="Jaya krishna", city="Bangalore")
+name Jaya krishna
+city Bangalore
+def demo(a, b, c=5, *args, **kwargs):
+    print(a, b, c)
+    print(args)
+    print(kwargs)
+
+demo(1, 2, 3, 4, 5,6,7, x=10, y=20)
+1 2 3
+(4, 5, 6, 7)
+{'x': 10, 'y': 20}
+*Best Practices for Writing Functions**
+Descriptive Names: Use names like calculate_order_total to clearly describe what the function does.
+
+Single Responsibility: Each function should do one thing well (e.g., calculate a total, not calculate and print).
+
+Docstrings: Add a description of what the function does.
+
+def calculate_order_total(coffee_price, quantity):
+    """Calculate the total cost of a coffee order.
+    Args:
+        coffee_price (float): Price per coffee.
+        quantity (int): Number of coffees.
+    Returns:
+        float: Total cost of the order.
+    """
+    return coffee_price * quantity
+calculate_order_total(200, 3)
+600
+Common Pitfalls
+
+Forgetting to Return: If you don’t return a value, the function returns None by default.
+
+Incorrect Arguments: Calling a function with the wrong number or type of arguments causes errors.
+
+cost = calculate_order_total(4.5)  # Error: missing quantity argument
+Exercise:
+
+Try calling calculate_order_total with one argument. What error do you get?
+
+Fix the call by providing both required arguments.
+
+def calculate_order_total(coffee_price, quantity, discount):
+    """Calculate the total cost of a coffee order with an optional discount.
+    Args:
+        coffee_price (float): Price per coffee.
+        quantity (int, optional): Number of coffees. Defaults to 1.
+        discount (float, optional): Discount rate. Defaults to 0.1.
+    Returns:
+        float: Total cost of the order after applying the discount.
+    """
+    total = coffee_price * quantity
+    total -= total * discount  # Apply discount
+    return total
+
+calculate_order_total(90, 100,0.1)  # Example input: 90, 2
+8100.0
+def cal(x= 10):
+          return x
+print(cal(x=10))
+10
+def calculator(a = 10,b = 20):
+         symbol = str(input("enter your symbol to perform"))
+         match symbol:
+                   case '+': 
+                             print(a+b)
+                   case '-':
+                             print(a-b)
+                   case '*':
+                             print(a*b)
+                   case '/':
+                             print(a/b)
+                   case '%':
+                             print(a%b)
+calculator(2,6)
+                    
+4. Mini Project:
+Simple Calculator
+Create a Python program that uses functions to build a calculator supporting addition, subtraction, multiplication, and division. Use default arguments and keyword arguments for flexibility.
+Real-World Application: Automating a Coffee Shop Order
+Let’s combine functions to automate a simple order process for the coffee shop.
+Group Exercise:
+
+Write a function apply_discount that takes a total and a discount percentage, then returns the final amount after the discount.
+
+Modify the take_order function to apply a 10% discount if the customer orders 3 or more drinks.
+
+Test it with different customers, drinks, and quantities.
+
+Real-World Application: Automating a Coffee Shop Order
+Let’s combine functions to automate a simple order process for the coffee shop.
+Group Exercise:
+
+Write a function apply_discount that takes a total and a discount percentage, then returns the final amount after the discount.
+
+Modify the take_order function to apply a 10% discount if the customer orders 3 or more drinks.
+
+Test it with different customers, drinks, and quantities.
+
+def coffe_Shop(name = input("Tell your sweet name"), drink_type= input("What you want to drink today"), price =15, quantity = float(input("How many drinks"))):
+          Total = price*quantity
+          Available_drinks= ["Coffee", "Tea", "Horlicks"]
+          discount = Total * 5/100
+          if drink_type in Available_drinks:
+                    print(f"Hello {name} Your {drink_type} drink will arrive in few minutes")
+          else:
+                    print(f"Sorry {name}, ordered {drink_type} drink is out of stock choose another")
+          
+          if Total >= 100:
+                    discount = Total*10/100
+                    Total -= discount
+                    print(f"Hey {name} you ordered more than 100 so here is your total {Total}")
+        
+          
+          else:
+                    f"Hey {name} your bill amount is {Total-discount}"
+coffe_Shop()
+Hello Salma Your Coffee drink will arrive in few minutes
+Hey Salma you ordered more than 100 so here is your total 135.0
+# Function to apply discount
+def apply_discount(total, discount_percent):
+    return total - (total * discount_percent / 100)
+
+# Function to take an order and apply discount if needed
+def take_order(name, drink, price_per_drink, quantity):
+    total = price_per_drink * quantity
+    if quantity >= 3:
+        total = apply_discount(total, 10)  # 10% discount
+        print(f"Congrats {name}, you got a 10% discount!")
+    else:
+        print(f"Thank you {name},OOPS!! this time no discount applied.")
+    print(f"{name}, your total for {quantity} {drink}(s) is: ${total:.3f}")
+
+# Test with different customers
+take_order("Bellamkonda", "Latte", 4.5, 2)   # No discount
+take_order("Cheepineti", "Cappuccino", 5.0, 3) # Discount applied
+take_order("Santenna", "Espresso", 3.0, 5) # Discount applied
+Thank you Bellamkonda,OOPS!! this time no discount applied.
+Bellamkonda, your total for 2 Latte(s) is: $9.000
+Congrats Cheepineti, you got a 10% discount!
+Cheepineti, your total for 3 Cappuccino(s) is: $13.500
+Congrats Santenna, you got a 10% discount!
+Santenna, your total for 5 Espresso(s) is: $13.500
+def apply_discount(total, discount_percent):
+    """
+    Returns the total after applying a discount percentage.
+    """
+    discount = total * (discount_percent / 100)
+    return total - discount
+
+def take_order(customer, drink, quantity, price_per_drink):
+    """
+    Calculates the total bill for an order. 
+    Applies a 10% discount if quantity is 3 or more.
+    """
+    total = quantity * price_per_drink
+    discount_applied = False
+    if quantity >= 3:
+        total = apply_discount(total, 10)
+        discount_applied = True
+    return total, discount_applied
+
+# Prices of drinks
+prices = {
+    'Latte': 5.0,
+    'Espresso': 4.5,
+    'Cappuccino': 5.0,
+    'Mocha': 5.0
+}
+
+# Test cases
+orders = [
+    ("Alice", "Latte", 2),
+    ("Bob", "Espresso", 3),
+    ("Charlie", "Cappuccino", 5),
+    ("Donna", "Mocha", 1)
+]
+
+# Process orders
+for customer, drink, quantity in orders:
+    price = prices[drink]
+    total, discount_applied = take_order(customer, drink, quantity, price)
+    print(f"{customer} ordered {quantity} {drink}(s). "
+          f"{'Discount applied. ' if discount_applied else ''}"
+          f"Total amount: ${total:.2f}")
+Alice ordered 2 Latte(s). Total amount: $10.00
+Bob ordered 3 Espresso(s). Discount applied. Total amount: $12.15
+Charlie ordered 5 Cappuccino(s). Discount applied. Total amount: $22.50
+Donna ordered 1 Mocha(s). Total amount: $5.00
+Discussion:
+
+How could these functions help a coffee shop owner save time or reduce errors?
+
+What other tasks in a business (e.g., inventory, employee scheduling) could benefit from functions?
+
+def cal(num1,num2, operation):
+          if operation == "add":
+                    return num1 + num2
+          elif operation == "subtract":
+                    return num1 - num2
+          elif operation == "multiply":
+                    return num1 * num2
+          else: 
+                    return "Invalid operation, i don't know how that name"
+          
+# cal(10, 5, operation = "add")  # Example input: 10, 5, "add"
+
+# cal(float(input("Enter num1:")), 5, operation = "add")  # Example input: 10, 5, "add"
+cal(float(input("Enter num1:")), 5, operation = input("Enter operations in add,subtract, multiply"))  # Example input: 10, 5, "add"
+50.0
+# EE problem meeku manchi clarity isthundii follow avvu code chusi don;t fear to ask questions
+def calculator(operation, num1, num2=0):
+    if operation == "add":
+        return num1 + num2
+    elif operation == "subtract":
+        return num1 - num2
+    elif operation == "multiply":
+        return num1 * num2
+    elif operation == "divide":
+        if num2 != 0:
+            return num1 / num2
+        else:
+            return "Error: Division by zero!"
+    else:
+        return "Invalid operation"
+
+# Test the calculator
+print(calculator("add", 10, 5))  # Output: 15
+print(calculator("subtract", num1=10, num2=3))  # Output: 7
+print(calculator("multiply", 4, num2=5))  # Output: 20
+print(calculator("divide", 10, 2))  # Output: 5.0
+print(calculator("divide", 10))  # Output: Error: Division by zero!
+print(calculator("mod", 10, 3))  # Output: Invalid operation
+def calculator(operation, num1, num2):
+          operation  = ["+", "-", "*", "/"]
+          # operation  = list(input(f" Enter operator in ["+", "-", "*", "/"]"))
+          if operation in ["+", "-", "*", "/"]:
+                    if operation == "+":
+                              return num1 + num2
+                    elif operation == "-":
+                              return num1 - num2
+                    elif operation == "*":
+                              return num1 * num2
+                    elif operation == "/":
+                              if num2 != 0:
+                                        return num1 / num2
+                              else:
+                                        return "Error: Division by zero!"
+                    else:
+                              return "Invalid operation"
+How It Works:
+The calculator function takes an operation and two numbers (num1, num2).
+num2 has a default value of 0.
+The function checks the operation and performs the corresponding calculation.
+It handles errors like division by zero and invalid operations.
+Enhancement Ideas:
+Add a user input loop to let users choose the operation and numbers.
+Extend the calculator to support modulus (%) or power (**).
+Create a function to validate inputs before passing them to the calculator.
+Sample with User Input:
+
+def run_calculator():
+    while True:
+        operation = input("Enter operation (add/subtract/multiply/divide/exit): ")
+        if operation == "exit":
+            print("Goodbye!")
+            break
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
+        result = calculator(operation, num1, num2)
+        print(f"Result: {result}")
+
+run_calculator()
+Student Grade Evaluator
+-> Description:
+
+Create a function that accepts student marks and returns the grade.
+def evaluate_grade(marks):
+    if marks >= 90:
+        return "A+"
+    elif marks >= 75:
+        return "A"
+    elif marks >= 60:
+        return "B"
+    elif marks >= 50:
+        return "C"
+    else:
+        return "Fail"
+
+# Get marks from user
+score = int(input("Enter student marks (0-100): "))
+grade = evaluate_grade(score)
+print("Grade:", grade)
+Do this now: Anagram??
+
+Practice okate ninnu coder ni chesthundi
+Write a function is_even(num) that returns True if a number is even, else False.
+Create a function print_details(name, age=18, city="Unknown") that prints a person's details.
+Modify the calculator to include a power operation (e.g., num1 ** num2).
+-> a+b -
+def calculator(a = int(input("enter your a default valuee")),b = int(input("enter your b default value"))):
+          num = int(input("enter your choice"))
+          if(num == 1):
+                    return a+b
+          elif(num == 2):
+                    return a - b
+          elif(num == 3):
+                    return a * b
+          elif(num == 4):
+                    return a / b
+          elif(num == 5):
+                    return a % b
+          elif(num == 6):
+                    return a ** b
+          else:
+                    return a ** b
+          
+calculator(int(input("enter your a value")), int(input("enter your b value")))
+3
+def print_details(name,age = 18, city = "unknown"):
+          print(f"iam {name} and my age is {age} and iam from {city} city")
+          
+print_details(input("enter your name"),int(input("enter the age")),input("enter the city"))
+iam shaik  and my age is 22 and iam from nellore city
+def iseven(num):
+          if(num%2 == 0):
+                    print(f"{num} is even")
+          else:
+                    print(f"{num} is not even")
+                    
+iseven(int(input("enter your number")))
+6 is even
+Key Takeaways chudham:
+
+Functions make code reusable, organized, and easier to maintain.
+
+Parameters and return values add flexibility and functionality.
+
+Real-world scenarios, like automating a coffee shop, show how functions solve practical problems.
+
+Homework:
+1. Create a function to calculate the tax (e.g., 8%) on a coffee shop order and combine it with take_order.
+2. Write a function for another business scenario (e.g., tracking inventory or calculating employee hours).
+Challenge: Can you write a function that handles multiple drink types with different prices (e.g., latte 
+5.00)?
+
+Mini Project: Student Marks Management System (Using Only Functions)
+Objective
+Build a simple system that can:
+
+Add student details
+
+Calculate total & average marks
+
+Display results
+
+Work fully using only functions
+
+Concepts Covered
+
+Functions with parameters
+Return values
+Default arguments
+Loops inside functions
+Menu-driven program
+Real-life application logic
+Features
+
+Add student details
+Calculate total marks
+Calculate average
+Display result (Pass/Fail)
+Menu-driven interaction
+Fully function-based design
+# Mini Project: Student Marks Management System - Using ONLY Functions
+
+def add_student():
+    name = input("Enter Student Name: ")
+    m1 = int(input("Enter Marks 1: "))
+    m2 = int(input("Enter Mks 2: "))
+    m3 = int(input("Enter Maks 3: "))
+    return name, m1, m2, m3
+
+def calculate_total(m1, m2, m3):
+    return m1 + m2 + m3
+
+def calculate_average(total):
+    return total / 3
+
+def calculate_result(m1, m2, m3):
+    if m1 >= 35 and m2 >= 35 and m3 >= 35:
+        return "PASS"
+    else:
+        return "FAIL"
+
+def display_report(name, m1, m2, m3, total, avg, result):
+    print("\n------ STUDENT REPORT ------")
+    print("Name       :", name)
+    print("Marks      :", m1, m2, m3)
+    print("Total      :", total)
+    print("Average    :", avg)
+    print("Result     :", result)
+  
+
+def main():
+    while True:
+        print("\n--- STUDENT MARKS SYSTEM ---")
+        print("1. Add Student & Generate Report")
+        print("2. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            name, m1, m2, m3 = add_student()
+            total = calculate_total(m1, m2, m3)
+            avg = calculate_average(total)
+            result = calculate_result(m1, m2, m3)
+            display_report(name, m1, m2, m3, total, avg, result)
+
+        elif choice == "2":
+            print("Thank you for using the system!")
+            break
+
+        else:
+            print("Invalid choice! Try again.")
+
+# Program starts here
+main()
+--- STUDENT MARKS SYSTEM ---
+1. Add Student & Generate Report
+2. Exit
+Invalid choice! Try again.
+
+--- STUDENT MARKS SYSTEM ---
+1. Add Student & Generate Report
+2. Exit
+
+------ STUDENT REPORT ------
+Name       : Kirankumar
+Marks      : 90 99 34
+Total      : 223
+Average    : 74.33333333333333
+Result     : FAIL
+----------------------------
+
+--- STUDENT MARKS SYSTEM ---
+1. Add Student & Generate Report
+2. Exit
+Thank you for using the system!
+Optional Upgrades (Remeber we're Still Only Using Functions)
+
+Add multiple students
+Store data in file
+Grade calculation (A, B, C)
+Topper finder
+Attendance system
+def Duck(a,b):
+          return a+b, a-b, a**b
+Duck(a=2, b= 5)
+(7, -3, 32)
+def Duck():
+          a = 10
+          b =2
+          return a+b, a-b, a**b
+Duck()
+(12, 8, 100)
+def Duck(a =5,b=10):
+          return a+b, a-b, a**b
+Duck(a=2, b= 5)
+(7, -3, 32)
+addi(22,1,5)
+28
+ 
