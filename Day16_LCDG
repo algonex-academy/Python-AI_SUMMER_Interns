@@ -72,6 +72,27 @@ result = list(
     )
 )
 print(result)
+# General way of writing Fucntions:
+Ex1: emails = ["user1@algonex.com", "invalid",1,343434, "user2@domain.com","Nelamalli@algonex.com", "no_at_sign"]
+if '@' in 'Prathi@bha':
+          print('Algonex')
+
+Ex2: emails = ["user1@algonex.com", "invalid",1,343434, "user2@domain.com","Nelamalli@algonex.com", "no_at_sign"]
+for i in range(len(emails)):
+          if '@' in 'Prathi@bha':
+                    print('Algonex')
+Ex3: emails = ["user1@algonex.com", "invalid",1,343434, "user2@domain.com","Nelamalli@algonex.com", "no_at_sign"]
+Created_email = input("Enter new email")
+for i in emails:
+          if '@' in str(i):
+                    print(i)
+                    if Created_email in emails:
+                              print("Email already exists")
+                    else:
+                              emails.append(Created_email)
+          # else:
+                     # print("Invalid email")
+
 
 LEVEL 7 — REDUCE: Combining values
 from functools import reduce
