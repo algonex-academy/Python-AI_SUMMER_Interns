@@ -1,0 +1,84 @@
+Advanced Python Functions
+Functions are reusable code blocks kadaa 
+
+BEFORE ADVANCED FUNCTIONS
+Most students can do:
+
+def add(a, b):
+    return a + b #OK baane undi butt
+
+But industry projects don't look like this
+
+Industry projects look like:
+authenticate_user()
+validate_input()
+fetch_student_data()
+process_resume()
+generate_report()
+send_notification() -> Now functions become system components right
+
+LEVEL 1 — FIRST-CLASS FUNCTIONS: Python treats functions like data
+A function can be:
+- stored in variable
+- passed to another function
+- returned from another function
+
+Example
+def greet():
+    return "Hello"
+message = greet
+print(message())
+
+LEVEL 2 — FUNCTIONS AS PARAMETERS
+# Example
+def add(a, b):
+    return a + b
+
+def calculator(operation, x, y):
+    return operation(x, y)
+print(calculator(add, 10, 20))
+
+LEVEL 3 — FUNCTIONS RETURNING FUNCTIONS
+def outer():
+
+    def inner():
+        print("Inside Inner")
+    return inner
+
+result = outer()
+result() # Inside Inner
+
+LEVEL 4 — LAMBDA FUNCTIONS - Anonymous and small functions
+# Normal Function
+def square(x):
+    return x * x
+# Lambda Version
+square = lambda x: x * x
+print(square(5))
+
+LEVEL 5 — MAP FUNCTION: Apply function to every element
+numbers = [1,2,3,4]
+
+result = list(map(lambda x: x*x, numbers))
+print(result) # [1,4,9,16]
+
+LEVEL 6 — FILTER FUNCTION: Keep only matching data
+numbers = [1,2,3,4,5,6]
+
+result = list(
+    filter(
+        lambda x: x % 2 == 0,
+        numbers
+    )
+)
+print(result)
+
+LEVEL 7 — REDUCE: Combining values
+from functools import reduce
+numbers = [1,2,3,4]
+result = reduce(
+    lambda a,b: a+b,
+    numbers
+)
+print(result)
+
