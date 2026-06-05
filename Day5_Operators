@@ -1,39 +1,38 @@
 Python OPERATORS
 
-An operator is a symbol that performs an operation on data
+An operator is a symbol that performs an operation on variables/any data
 -> Operators help programs make calculations, comparisons, and decisions
 
  Software Feature    Operator Usage       
- Login validation  |      ==                
+ Login validation  |      ==, !=             
  Eligibility check |      >=                
  Price calculation |   +,  -, *         
  AI filtering      |   and, or          
  Ranking systems   |  comparison operators 
 
- Type                 | Purpose                        
+ Type                         Purpose                        
  Arithmetic Operators | Mathematical operations       
  Comparison Operators | Compare values                 
  Logical Operators    | Combine conditions             
  Assignment Operators | Assign/update values           
  Membership Operators | Check existence                
-Identity Operators   | Compare memory/object identity 
+Identity Operators    | Compare memory/object identity 
  Bitwise Operators    | Binary operations              
 
 1. ARITHMETIC OPERATORS - Used for calculations
 Operator              Example   
-+     Addition            10 + 5
--     Subtraction          10 - 5  
-*     Multiplication       10 * 5
-/     Division             10 / 5  
-//    Floor Division       10 // 3 
-%     Modulus (remainder)  10 % 3  
- **    Power               2 ** 3  
++     Addition            print(10 + 5) # 15
+-     Subtraction          print(10 - 5)  # 5
+*     Multiplication       print(10 * 5) # 50
+/     Division (Float)         print(10/5) # 2.0  
+//    Floor Division(Integer)   10 // 3 # 3
+%     Modulus (remainder)       10 % 3  # 1
+**    Power                    print(2**3)   # 8
 
-2. COMPARISON OPERATORS
-Used to compare values -> True, FalsE
+2. COMPARISON OPERATORS(Mainly used in conditional statements to compare values -> True, False
 
  Operator  Meaning          
- ==     | Equal            
+ ==     | Equal            if name == "Ganesh"
  !=     | Not equal        
  >      | Greater than     
  <      | Less than        
@@ -49,26 +48,29 @@ and    | Both conditions true
 or     | At least one true    
 not    | Reverse result       
 
-Ex: print(True and True)
-print(True or False)
-print(not True)
+Ex: print(True and True) # True
+print(True or False) # True
+print(not True) # False
 
+Example: 
 cgpa = int(input("Enter it amigo")
 skills = "Python"
-
 if cgpa >= 7 and skills == "Python":
     print("Eligible")
 
 4. ASSIGNMENT OPERATORS -> Used to assign/update values
-Operator | Example  
-=      | x = 5  
-+=     | x += 2 
--=     | x -= 2
-*=     | x *= 2 
+Operator          | Example  
+=                 | x = 5  
++=(Increment)     | x += 2 
+-= (Decrement)    | x -= 2
+*=                | x *= 2
+/=, //=           | x /= 5
+%=                | x %= 3
 
+Example: 
 count = 5
 count += 1
-print(count)
+print(count) # 6
 
 5. MEMBERSHIP OPERATORS -> Check if value exists       
 in     | exists         
@@ -92,7 +94,7 @@ print(a is b)
 Operator  Meaning 
     &      | AND     
     ^      | XOR     
-print(10 + 2 * 3)
+print(10 + 2 * 30/5 - 2) 
 
 print("CareerOS")
 name = input("Enter name: ")
