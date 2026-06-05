@@ -21,5 +21,205 @@ print(name)
 Again...
 Again..
 Again...
-Appudu Software becomes a mess-> Functions solve repetition
+Appudu Software becomes a mess-> But here Functions solve that repetition
 
+Think about a Algonex company
+There is:
+- HR Department
+- Finance Department
+- Sales Department
+
+->Each department performs one responsibility
+-> Functions work exactly the same way
+
+Instead of one huge program: 500 lines
+
+We divide into:
+login()
+register()
+calculate_salary()
+send_email()
+generate_report() -> Ilaa rasthee Now software becomes manageable kadaa 
+
+Ex chudandi: def square(num):
+    return num*num
+
+square(5)
+ ↓
+num = 5
+ ↓
+5*5
+ ↓
+25
+ ↓
+return
+
+LCDG Track
+L -> Lambda
+C ->? Comprehensions
+D ->? Decorators
+G -> Generators
+
+ROADMAP YOU SHOULD FOLLOW Algonex Python learners:
+1. Lambda
+       ↓
+2. List Comprehension
+       ↓
+3. Dictionary Comprehension
+       ↓
+4. Set Comprehension
+       ↓
+5. Generator Expressions
+       ↓
+6. Generators
+       ↓
+7. Constructors
+       ↓
+8. Decorators
+
+1. LAMBDA FUNCTIONS:
+lambda parameters : expression
+square = lambda x: x*x
+print(square(5))
+
+add = lambda a,b:a+b
+print(add(10,20))
+
+Mostly used with chusam kadaa notesloo:
+map()
+filter()
+sort()
+data pipelines
+
+2. LIST COMPREHENSION - 
+Syntax raskondi: [expression for item in iterable]
+squares = []
+for i in range(5):
+    squares.append(i*i)
+
+squares = [i*i for i in range(5)] # [0,1,4,9,16]
+
+Filtering:
+evens = [x for x in range(10) if x%2==0] # [0,2,4,6,8]
+
+3. DICTIONARY COMPREHENSION
+Normalga: squares = {}
+
+for i in range(5):
+    squares[i] = i*i
+
+# Comprehension
+squares = {
+    i:i*i
+    for i in range(5)
+}
+
+# ouputloo:
+{
+0:0,
+1:1,
+2:4,
+3:9,
+4:16
+}
+Real Use:
+- API responses
+- lookup tables
+- mappings
+
+4. SET COMPREHENSION
+unique = {
+    x*x
+    for x in [1,2,2,3]
+} # {1,4,9} - Duplicates removed
+
+5. GENERATOR EXPRESSIONS
+nums = [x*x for x in range(1000000)] # Creates huge list, Consumes memory
+
+Generator expression:
+nums = (
+    x*x
+    for x in range(1000000)
+) # Memory efficient
+
+6. GENERATORS:
+def numbers():
+    return [1,2,3] # Returns everything together
+
+# Generator:
+def numbers():
+    yield 1
+    yield 2
+    yield 3
+
+for n in numbers():
+    print(n)
+# Output:
+1
+2
+3
+
+Difference chudandi Return and Yieldki:
+Return: Give everything now
+Yield: Give one item at a time
+
+Ilaa you can Imagine:
+10 Million Student Records unnay:
+Don't load all
+Stream them -> Generators solve this one by one
+
+7. CONSTRUCTORS - Special method that runs automatically when object is created
+class Student:
+    def __init__(self):
+        print("Student Created")
+s = Student() # Student Created
+
+Real Constructor chudandi:
+class Student:
+    def __init__(
+        self,
+        name,
+        cgpa
+    ):
+        self.name = name
+        self.cgpa = cgpa
+
+s = Student(
+    "Rahul",
+    8.5
+)
+
+8. DECORATORS - Denne Advanced Engineering antaam
+ def login():
+    print("Start")
+    print("Login")
+    print("End") # Repeated everywhere
+
+Decorator Solution elaano chudandi:
+def logger(func):
+    def wrapper():
+        print("Start")
+        func()
+        print("End")
+    return wrapper
+
+@logger
+def login():
+    print("Login")
+# Output:
+Start
+Login
+End
+
+ Dsicussed Topic             Real Purpose teslkondi     
+ Lambda                   | Quick function        
+ List Comprehension       | Fast transformations  
+ Dictionary Comprehension | Structured mappings   
+ Set Comprehension        | Unique collections    
+ Generator                | Memory efficiency     
+ Constructor              | Object initialization 
+ Decorator                | Function enhancement  
+
+Python gives multiple ways to transform data (Comprehensions), 
+create behavior (Lambda), generate data efficiently (Generators),
+build objects (Constructors), and extend behavior without changing code (Decorators)
