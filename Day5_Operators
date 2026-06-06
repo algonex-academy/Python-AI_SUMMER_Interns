@@ -94,8 +94,86 @@ print(a is b)
 Operator  Meaning 
     &      | AND     
     ^      | XOR     
-print(10 + 2 * 30/5 - 2) 
+5 # 101
+3 # 011
 
+BITWISE AND (&)
+print(5 & 3)
+
+Convert:
+5 = 101
+3 = 011
+------------
+    001 # Output 1
+
+Rule
+1 & 1 = 1
+Else 0
+
+BITWISE OR (|)
+print(5 | 3)
+
+Binary:
+101
+011
+----
+111
+Output: 7
+
+Rule
+1 OR 0 = 1
+1 OR 1 = 1
+
+BITWISE NOT (~)
+print(~5)
+Output: -6
+
+LEFT SHIFT (<<) - Move bits left
+print(5 << 1)
+
+Binary:
+101
+↓
+1010
+Output: 10
+
+RIGHT SHIFT (>>)
+print(5 >> 1)
+
+Binary:
+101
+↓
+10
+
+Output: 2
+
+Many students see:
+and, or, not
+
+and
+&, |, ^, ~ -> and think they do the same thing, they don't
+
+THE MOST IMPORTANT DIFFERENCE
+1. Logical AND
+print(True and False) # False
+Works on: Boolean values
+
+# Bitwise AND
+print(5 & 3) # 1
+Works on: Binary bits
+
+ Feature                Logical         Bitwise              
+ Works On            | True/False   | Binary Bits          
+ Operators           | and, or, not | &, |, ^, ~           
+ Used In             | Conditions   | Low-level operations                        
+ Backend Usage       | Massive      | Limited              
+ AI Usage            | Massive      | Rare                 
+
+
+-> Logical operators help software make decisions
+-> Bitwise operators help software manipulate binary data
+
+Min-Task cheyandii:
 print("CareerOS")
 name = input("Enter name: ")
 cgpa = float(input("Enter CGPA: "))
