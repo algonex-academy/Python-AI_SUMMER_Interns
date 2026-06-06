@@ -61,8 +61,8 @@ if cgpa >= 7 and skills == "Python":
 4. ASSIGNMENT OPERATORS -> Used to assign/update values
 Operator          | Example  
 =                 | x = 5  
-+=(Increment)     | x += 2 
--= (Decrement)    | x -= 2
++=(Increment)     | x += 2 , x = x+2
+-= (Decrement)    | x -= 2 , x = x-2
 *=                | x *= 2
 /=, //=           | x /= 5
 %=                | x %= 3
@@ -76,8 +76,11 @@ print(count) # 6
 in     | exists         
 not in | does not exist 
 
-skills = ["Python", "SQL"]
-print("Python" in skills)
+name = "Sasank Purini"
+print("P" in name)
+print("s" not in "Alonex IT Solution")
+skills = ["Python", "Data Science", "Machine Learning", "Deep Learning"]
+print("Deep Learning" in skills)
 
 # Used in:
 search systems, validation, filtering
@@ -97,9 +100,8 @@ Operator  Meaning
 5 # 101
 3 # 011
 
-BITWISE AND (&)
+Example: BITWISE AND (&)
 print(5 & 3)
-
 Convert:
 5 = 101
 3 = 011
@@ -114,19 +116,19 @@ BITWISE OR (|)
 print(5 | 3)
 
 Binary:
-101
-011
+0101
+0011
 ----
-111
-Output: 7
+0111 # 7
 
 Rule
 1 OR 0 = 1
 1 OR 1 = 1
 
 BITWISE NOT (~)
-print(~5)
-Output: -6
+print(~5) # -6 
+print(~-20) # 19 - push upside
+print(~20) # -21 - push downside
 
 LEFT SHIFT (<<) - Move bits left
 print(5 << 1)
