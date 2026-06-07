@@ -1,8 +1,33 @@
 Advanced Python Functions
 Functions are reusable code blocks kadaa 
 
-BEFORE ADVANCED FUNCTIONS
-Most students can do:
+Example: You need to calculate salary for 1000 employees
+Without Function
+salary = 50000
+bonus = salary * 0.1
+final_salary = salary + bonus
+print(final_salary)
+
+salary = 60000
+bonus = salary * 0.1
+final_salary = salary + bonus
+print(final_salary)
+
+salary = 70000
+bonus = salary * 0.1
+final_salary = salary + bonus
+print(final_salary)
+
+With Function:
+def calculate_salary(salary):
+    bonus = salary * 0.1
+    final_salary = salary + bonus
+    return final_salary
+
+print(calculate_salary(50000))
+print(calculate_salary(60000))
+print(calculate_salary(70000))
+
 
 def add(a, b):
     return a + b #OK baane undi butt
