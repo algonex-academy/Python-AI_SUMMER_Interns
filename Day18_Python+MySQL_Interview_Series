@@ -1,0 +1,193 @@
+Ikanundi modalu pettandi alteast SPARK....
+
+Assessment Rules chudandii                                                   Duration: 90 Minutes
+- No Internet
+- No AI Tools
+- Hidden Test Cases
+- Code Optimization Required
+
+Python Questions (7 Questions)
+Question 1: Character Frequency Analyzer
+Difficulty: Easy-Medium
+
+Write a function that takes a string and returns the frequency of each character.
+Input: "algonex"
+
+Output:
+{
+'a':1,
+'l':1,
+'g':1,
+'o':1,
+'n':1,
+'e':1,
+'x':1
+}
+
+Ikkada Tested concepts entanee: Strings, Dictionaries, Loops, Functions
+
+Question 2: Duplicate Transaction Detector
+Given a list of transaction IDs, return all duplicate transaction IDs without using any built-in duplicate removal functions.
+
+Input:[101,102,103,101,104,102]
+Output: [101,102]
+
+Tested Concepts: Lists, Dictionaries, Sets, Problem Solving
+
+Question 3 chuudu: Employee Salary Processor
+
+Input:
+employees = [
+("John",50000),
+("David",70000),
+("Smith",40000),
+("Alice",90000)
+]
+
+Return:
+Highest Salary
+Lowest Salary
+Average Salary
+
+Expected Output:
+Highest = Alice
+Lowest = Smith
+Average = 62500
+
+Tested Concepts chudu: Tuples, Functions, Loops, Aggregations
+
+Question 4: List Comprehension Challenge
+Without using loops, generate a list of squares of even numbers from 1 to 100.
+
+Expected Output: [4,16,36,64,100....10000]
+
+Tested Concepts:
+- List Comprehension
+- Conditions
+
+Question 5: Lambda + Sorting Challenge
+
+Given:
+students = [
+("John",85),
+("Alice",92),
+("David",78),
+("Smith",95)
+]
+
+Sort students in descending order based on marks using Lambda
+
+Expected Output:
+[
+('Smith',95),
+('Alice',92),
+('John',85),
+('David',78)
+]
+
+Tested Concepts: Lambda, Sorting, Key Functions
+
+Question 6: Bank Transaction Report
+Input:
+transactions = [1000,-200,500,-100,2000,-500]
+
+Generate:
+Total Credit
+Total Debit
+Final Balance
+Expected Output:
+Total Credit = 3500
+Total Debit = 800
+Final Balance = 2700
+
+Tested Concepts: Loops, Conditional Logic, Functions
+
+Question 7: Advanced Function Challenge (Final Elimination Question)
+
+Given: numbers = [1,2,3,4,5,6,7,8,9,10]
+
+Using:
+- Lambda
+- Filter
+- Map
+
+Return squares of even numbers only
+
+Expected Output:
+[4,16,36,64,100]
+
+Restrictions:
+# No loops
+# No list comprehension
+
+Only:
+lambda
+map
+filter
+
+Tested Concepts:
+Functional Programming, Advanced Functions, Logic Building
+
+MySQL Questions (7 Questions)
+Assume table:
+Employees
+| emp_id | name | department | salary | joining_date |
+| ------ | ---- | ---------- | ------ | ------------ |
+
+Question 1: Second Highest Salary
+Write a query to find the second highest salary
+
+Expected Concepts: Subquery, MAX()
+
+Question 2: Department Wise Average Salary
+
+Display:
+department,
+avg_salary
+
+Expected Concepts: GROUP BY, AVG()
+
+Question 3: Employees Earning Above Department Average
+
+Display employees whose salary is greater than the average salary of their department.
+
+Expected Concepts: Correlated Subquery, AVG()
+
+Question 4: Top 3 Highest Paid Employees
+Display top 3 highest salary employees
+
+Expected Concepts: ORDER BY, LIMIT
+
+Question 5: Employee Count by Department
+Output:
+Department
+Total Employees
+
+Expected Concepts: GROUP BY, COUNT()
+
+Question 6: Employees Joined in Last 30 Days
+Display employees who joined during the last 30 days.
+
+Expected Concepts: CURDATE(), DATEDIFF()
+
+Question 7: Department Salary Ranking (Final Elimination Question)
+
+Display:
+department
+employee_name
+salary
+rank
+
+Highest salary employee should get Rank 1 within each department.
+
+Expected Concepts: RANK(), OVER(), PARTITION BY
+mee example Output chudandii:
+ Department | Employee | Salary | Rank 
+ IT         | Alice    | 90000  | 1    
+ IT         | John     | 80000  | 2    
+ HR         | David    | 70000  | 1    
+
+What these 14 questions actually test: Python Fundamentals, Functions, Advanced Functions, Lambda, Map, Filter, 
+List Comprehension, Problem Solving, SQL Queries, Aggregations, Window Functions, Real-world Data Analysis Logic
+
+A student who can solve all 14 questions without help is typically ready for a Python Developer Intern/Trainee technical interview
