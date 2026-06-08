@@ -28,12 +28,18 @@ print(calculate_salary(50000))
 print(calculate_salary(60000))
 print(calculate_salary(70000))
 
+A function is simply -> A block of code designed to perform a specific task whenever called
 
 def add(a, b):
-    return a + b #OK baane undi butt
+    print( a + b) #OK baane undi butt
 
-But industry projects don't look like this
+# def -> Keyword to create function
+# greet -> Function name
+# () -> Parameter section
+# : -> Start function block
+# print(a+b) -> Function body
 
+But industry projects don't look like this kadaa
 Industry projects look like:
 authenticate_user()
 validate_input()
@@ -128,3 +134,24 @@ result = reduce(
 )
 print(result)
 
+1. Arbitrary Arguments (*args) - Suppose company sends variable employee count
+def total_salary(*args):
+    print(args)
+Calling: total_salary(10000,20000,30000) # (10000,20000,30000) - Observe Tuple vachinda?
+
+def total_salary(*args):
+    return sum(args)
+print(total_salary(1000,2000,3000)) # 6000
+
+2. Arbitrary Keyword Arguments (**kwargs) - Dynamic data
+def employee(**kwargs):
+    print(kwargs)
+
+Calling: employee(name="John",salary=50000)
+# Output idee:
+{
+'name':'John',
+'salary':50000
+} # Dictionary generated
+
+Next manam scope of variables gurinchi discuss chedham...
