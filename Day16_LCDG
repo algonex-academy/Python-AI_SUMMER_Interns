@@ -154,4 +154,52 @@ Calling: employee(name="John",salary=50000)
 'salary':50000
 } # Dictionary generated
 
+Nested Functions - Function inside function
+Syntax: 
+def outer():
+    def inner():
+        print("Inside")
+    inner()
+outer()
+
+Used heavily in:
+- Decorators
+- Frameworks
+- APIs
+
+# Recursion - Function calling itself
+def countdown(n):
+    if n==0:
+        return
+    print(n)
+    countdown(n-1)
+countdown(5)
+# Output:
+5
+4
+3
+2
+1
+
+# Decorators - Very important in modern Python
+Used in:
+- Flask
+- Django
+- FastAPI
+In simple words, Add functionality without modifying original function
+def decorator(func):
+    def wrapper():
+        print("Before")
+        func()
+        print("After")
+    return wrapper
+
+@decorator
+def greet():
+    print("Hello")
+# Output 
+Before
+Hello
+After
+
 Next manam scope of variables gurinchi discuss chedham...
