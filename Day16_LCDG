@@ -135,8 +135,11 @@ result = reduce(
 print(result)
 
 1. Arbitrary Arguments (*args) - Suppose company sends variable employee count
+Ex:
 def total_salary(*args):
     print(args)
+    print(sum(args))
+    print(max(args))
 Calling: total_salary(10000,20000,30000) # (10000,20000,30000) - Observe Tuple vachinda?
 
 def total_salary(*args):
