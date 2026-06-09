@@ -4,7 +4,7 @@ A generator is an iterator-producing function that returns values lazily using t
 
 Idi meekosam SPARK: A generator generates data one item at a time and pauses its execution after each value until the next value is requested
 
-ilaa Imagine you have like:
+ilaa Imagine you have like: 
 numbers = [1,2,3,4,5] #No issue
 Now imagine: 10 Million Student Records or 50 GB Log File or 1 Million AI Predictions
 
