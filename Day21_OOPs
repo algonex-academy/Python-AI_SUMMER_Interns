@@ -1,0 +1,79 @@
+Introduction to OOPs (Object-Oriented Programming) - Ikkadee Students Stop Writing Scripts and Start Building Software
+
+Before OOP
+Let's build mana intern student records
+
+name = "Venu Madhav"
+cgpa = 8.5
+role = "AI Engineer"
+
+Now add another student
+name2 = "Kiran Kumar"
+cgpa2 = 9.1
+role2 = "Data Analyst"
+
+Now imagine: 1000 Students
+Will you create:
+name1000
+cgpa1000
+role1000 # No ilaa 1000 raaylem System becomes impossible to manage
+
+How does Instagram store millions of users?
+How does Amazon store millions of products?
+How does a college ERP store thousands of students?
+
+# Ikkadee Objects use avuthaay
+
+OOP antee?
+Object-Oriented Programming is a programming paradigm that organizes software around objects rather than individual variables and functions
+-> OOP is a way of designing software by creating real-world objects with properties and behaviors
+
+Real World Example - Consider a Student
+# Every student has: Properties (Data)
+Name
+Age
+CGPA
+Branch
+
+# Behaviors (Actions)
+Study
+Attend Class
+Write Exam
+Submit Assignment
+
+In OOP:
+Properties -> Attributes
+Behaviors -> Methods
+
+What is a Class?
+A class is a blueprint or template used to create objects
+
+OOP equivalent:
+Class -> Blueprint
+Object -> Real Instance
+
+Example:
+class Student:
+    pass # This creates a class-> othing is stored yet kadaa
+
+What is an Object? - A real instance created from a class
+class Student:
+    pass
+s1 = Student()
+# student anedi class
+# s1 is object anamaata
+
+Class
+  |
+Object 1
+Object 2
+Object 3
+
+# Ee simple example chudandi
+class Student:
+    def display(self):
+        print("Welcome Student")
+s1 = Student() # Create Object
+s1.display() # Call Method
+
+
