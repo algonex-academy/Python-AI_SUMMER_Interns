@@ -17,12 +17,15 @@ This concept is called: Lazy Evaluation
 # Idi Normal function: 
 def numbers():
     return [1,2,3] # Give everything now - Here Memory allocated immediately
+result = numbers()
+print(result) # [1,2,3] - Everything returned immediately into memory
 
 # Generator Function
 def numbers():
     yield 1
     yield 2
     yield 3
+
 Execution ilaa untundi: 
 Give one item
 Pause
@@ -37,14 +40,12 @@ Pause
 def demo():
     return 10
     return 20
-
 Output: 10 - Function ends
 
 # Yield chudandi
 def demo():
     yield 10
     yield 20
-
 Output:
 10
 20
@@ -61,7 +62,7 @@ pause
  ↓
 resume
 
-Example
+# Example:
 def countdown(n):
     while n > 0:
         yield n
@@ -76,20 +77,28 @@ Output chudandii:
 2
 1
 
+def demo():
+    print("Indupriya")
+    yield 1
+    print("Indumathi")
+    yield 2
+# g = demo()
+print(next(g)) # Indupriya
+                 1
+print(next(g)) # Indumathi
+                 2
+print(next(g)) # StopIteration
 
 Generator Expression - Like list comprehension elaano chudham
-
 List Comprehension:
-squares = [
-    x*x
-    for x in range(5)
-]# Ikkada idi Creates list
+squares = [x*x for x in range(5)]
+# Ikkada idi Creates list
 
 Generator Expression:
-squares = (
-    x*x
-    for x in range(5)
-) # IDi Creates generator
+squares = (x*x for x in range(5)) # IDi Creates generator
+
+yield = pause
+return = stop
 
 When Generators Are Used in Algonex Projects :
 - Data Engineering
@@ -101,7 +110,7 @@ When Generators Are Used in Algonex Projects :
 - Log Processing
 - Real-time monitoring
 
-# Decorator - Add functionality without modifying original function.
+# Decorator - Backend Developers (Add functionality without modifying original function)
 -> A Decorator is a special Python function that modifies or extends the behavior of another function without changing the original function's code.
 -> A decorator is a higher-order function that takes another function as input, adds additional functionality, and returns a modified function.
 
