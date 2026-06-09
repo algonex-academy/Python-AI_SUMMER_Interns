@@ -1,0 +1,185 @@
+ALGONEX IT SOLUTIONS
+Python + MySQL Technical Assessment - Day 2
+Duration: 90 Minutes
+Difficulty: Medium to Hard
+Total Questions: 14 (7 Python + 7 MySQL)
+
+# PYTHON QUESTIONS
+Question 1: Unique Words Counter
+Given a sentence, count the occurrence of each word and display the result in descending order of frequency.
+Input:
+text = "python sql python mysql sql python data"
+Expected Output
+python : 3
+sql : 2
+mysql : 1
+data : 1
+Concepts Tested
+- String Manipulation
+- Dictionary
+- Sorting
+- Functions
+
+Question 2: Student Result Analyzer
+Given:
+students = {
+    "John": 78,
+    "Alice": 92,
+    "David": 65,
+    "Smith": 88,
+    "Mary": 55
+}
+
+Display:
+Highest scorer
+Lowest scorer
+Average marks
+Students scoring above average
+
+Concepts Tested
+- Dictionary
+- Aggregation
+- Conditional Logic
+
+Question 3: List Comprehension Challenge
+Create a list containing numbers from 1 to 100 that:
+- Are divisible by 3
+- Are not divisible by 5
+Restriction: No loops allowed here SAPRK
+
+Concepts Tested
+- List Comprehension
+- Conditions
+
+Question 4: Employee Data Processing
+Given:
+employees = [
+("John","IT",50000),
+("Alice","HR",65000),
+("David","IT",70000),
+("Mary","HR",60000),
+("Smith","Finance",90000)
+]
+
+Find:
+Department-wise total salary
+Department-wise average salary
+Concepts Tested
+- Tuples
+- Dictionary
+- Aggregation
+
+Question 5: Lambda Sorting Challenge
+Given:
+products = [
+("Laptop",55000),
+("Mobile",25000),
+("Tablet",15000),
+("Monitor",12000)
+]
+
+Sort:
+- Highest price first
+- Lowest price first # Using only Lambda
+Concepts Tested
+- Lambda
+- Sorting
+
+Question 6: Transaction Fraud Detector
+Given:
+transactions = [500,1200,15000,700,25000,1000] # Display all suspicious transactions above ₹10,000
+
+Restriction: Use Filter + Lambda only
+Concepts Tested
+Filter
+Lambda
+Functional Programming
+
+Question 7: Final Python Elimination Question
+Given:
+numbers = [1,2,3,4,5,6,7,8,9,10]
+Using:
+- map()
+- filter()
+- lambda()
+
+Generate: [8, 64, 216, 512, 1000] (Hint: Cube only even numbers)
+Restrictions
+#No loops
+# No list comprehension
+
+Concepts Tested
+- Advanced Functions
+- Functional Programming
+- Logic
+
+# MYSQL QUESTIONS
+Assume Table:
+Employees
+| emp_id | name | department | salary | joining_date |
+
+Question 1: Third Highest Salary
+Write a query to find the third highest salary
+
+Concepts Tested
+- Subquery
+- LIMIT
+- ORDER BY
+
+Question 2: Department with Highest Average Salary
+Display department having highest average salary
+
+Concepts Tested
+- AVG()
+- GROUP BY
+- ORDER BY
+
+Question 3: Employees Earning More Than Overall Average
+Display employees whose salary is greater than the company's average salary
+
+Concepts Tested
+- Subquery
+- AVG()
+
+Question 4: Department Employee Count
+Display:
+- department
+- employee_count
+Sort by highest count first
+
+Concepts Tested
+- GROUP BY
+- COUNT()
+- ORDER BY
+
+Question 5: Salary Range Analysis
+Display employees whose salary falls between:
+50000 and 80000
+Concepts Tested: BETWEEN
+
+Question 6: Recent Joiners
+Display employees who joined during the current year
+Concepts Tested
+- YEAR()
+- CURDATE()
+
+Question 7: Final SQL Elimination Question
+Create the following report:
+Department	Total Employees	Average Salary	Highest Salary
+Expected Concepts
+GROUP BY
+COUNT()
+AVG()
+MAX()
+
+Bonus Challenge (For Top 10% Students) - Python + SQL Integration Case Study(Chudham enthamnadi cheyagalaroo)
+You are given employee data
+# Using Python:
+Read employee records
+Calculate department-wise average salary
+Identify employees earning below department average
+Generate a report
+
+# Using SQL:
+Retrieve department-wise statistics
+Compare SQL output with Python output
