@@ -159,6 +159,19 @@ print(text[2:])
 # Reverse String
 print(text[::-1])
 
+L = "Algonex IT Solutions"
+print(L[:])       # Full string
+print(L[::])     # Full string
+print(L[::-1])    # Reverse string
+print(L[::2])     # Every second character
+print(L[1::2])    # Alternate characters
+print(L[:5])      # First 5 characters
+print(L[5:])      # From index 5 to end
+print(L[-5:])     # Last 5 characters
+print(L[:-5])     # Remove last 5 characters
+print(L[-1])      # Last character
+print(L[0])       # First character
+
 3. STRING LENGTH -> len()
 name = "Rahul"
 print(len(name))
@@ -179,11 +192,31 @@ rstrip() -> Right spaces only
 
 6. REPLACE TEXT
 text = "I love mjr"
-print(text.replace("Java", "Algonex"))
+print(text.replace("mjr", "Algonex"))
 
 7. SPLIT STRING -> Converts string into list
 skills = "Python SQL AI"
 print(skills.split()) # ['Python', 'SQL', 'AI']
+
+L = '          algonex it solutions           '
+print(L)
+# 8. strip() - Removes spaces from both ends
+print(L.strip()) # printing temparorly
+print(L.lstrip()) # remove left side spaces
+print(L.rstrip()) # remove right side spaces
+L = L.strip() # Assign to L for Permanent space removal
+
+# 9. replace - Replace with another value
+print(L.replace("solutions", "Technologies")) # algonex it Technologies           
+
+# 10. split() - Words with spaces in string splitted to list elements with ,
+print(L.split()) # ['algonex', 'it', 'solutions']
+
+# # 9. replace - Replace with another value
+# print(L.replace("solutions", "Technologies")) # algonex it Technologies           
+
+# 10. split() - Words with spaces in string splitted to list elements with ,
+print(L.split()) # ['algonex', 'it', 'solutions']
 
 # SPLIT USING CUSTOM SEPARATOR
 data = "Python,SQL,AI"
@@ -192,6 +225,10 @@ print(data.split(","))
 8. JOIN LIST INTO STRING
 skills = ["Python", "SQL", "AI"]
 print(", ".join(skills)) # Python, SQL, AI
+
+L = 'algonex it solutions'
+# join() - It will join every char with that symbol(#, $, @...)
+print('#'.join(L)) # a#l#g#o#n#e#x# #i#t# #s#o#l#u#t#i#o#n#s
 
 9. FIND TEXT
 text = "Python AI"
@@ -225,6 +262,15 @@ print(f"{first} {last}")
 
 14. STRING REPETITION
 print("=" * 20) # Useful in CLI systems
+# 15. String concatenation and multiplication
+L = 'algonex it solutions'
+M = "By Ganesh Pasala"
+
+print(L+M) # algonex it solutionsBy Ganesh Pasala
+print(L+'   '+M)
+print(L+' # '+M)
+print(("My Love"+" " +"Sorry ")*10)
+
 
 15. CHECK STRING TYPE
 isalpha()
