@@ -110,9 +110,9 @@ When Generators Are Used in Algonex Projects :
 - Log Processing
 - Real-time monitoring
 
-# Decorator - Backend Developers (Add functionality without modifying original function)
--> A Decorator is a special Python function that modifies or extends the behavior of another function without changing the original function's code.
--> A decorator is a higher-order function that takes another function as input, adds additional functionality, and returns a modified function.
+# Decorator - Backend Developers (Which Add functionality without modifying original function/code)
+-> A Decorator is a special Python function that modifies or extends the behavior of another function without changing the original function's code
+-> A decorator is a higher-order function that takes another function as input, adds additional functionality, and returns a modified function
 
 Idi meekosam Interns: A decorator is a wrapper that adds extra functionality to a function automatically
 
