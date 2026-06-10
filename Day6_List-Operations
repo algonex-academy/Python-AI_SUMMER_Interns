@@ -46,6 +46,23 @@ list1 = [1,2]
 list2 = [3,4]
 result = list1 + list2 
 
+K = [13,34,34,5,45,345,3,4]
+print(K[3:])
+print(K[:3]) # [13, 34, 34]
+print(K[-1]) 
+print(K[-1:-6])
+print(K[::-1]) # Reverse - [4, 3, 345, 45, 5, 34, 34, 13]
+# print(K[-1:-6]) # [] - Nothing bcz back to front code running not possible
+print(K[-1:5]) # []
+print(K[-6:-2]) # [34, 5, 45, 345]
+print(K[1:5]) # [34, 34, 5, 45]
+print(K[2:7:1]) # [34, 5, 45, 345, 3]
+print(K[2:7:2]) # [34, 45, 3] 
+print(K[2::])
+print(K[::2]) # 2 step [13, 34, 45, 3]
+print(K[:2:]) # [13, 34]
+
+
 9. REMOVING ELEMENTS ->  remove()
 skills.remove("SQL") # Removes specific value
 10. REMOVING LAST ELEMENT -> pop()
