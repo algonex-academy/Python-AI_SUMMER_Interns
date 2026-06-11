@@ -7,7 +7,7 @@ Sets are VERY imp Interns because they automatically handle:
 - mathematical operations - Real systems use this heavily interns
 
 
-A set isan unordered collection of unique values
+A set is an unordered collection of unique values
 -> Sets are powerful endukantee real software constantly works with uniqueness and matching
 
 Sets Features for Interns:
@@ -31,9 +31,10 @@ Enduku ee sets companiesloo:
  Indexing possible  | No fixed indexing   
 
 BASIC SET OPERATIONS
+skills = {"Python", "SQL", "AI"}
 1. ADD ELEMENT -> add()
-skills.add("FastAPI")
-print(skills) 
+skills.add("FastAPI") 
+print(skills) # {"Python", "SQL", "AI", "FastAPI"}
 2. ADD MULTIPLE VALUES -> update()
 skills.update(["Git", "Docker"])
 
@@ -230,6 +231,14 @@ L = 'algonex it solutions'
 # join() - It will join every char with that symbol(#, $, @...)
 print('#'.join(L)) # a#l#g#o#n#e#x# #i#t# #s#o#l#u#t#i#o#n#s
 
+# Better Usecase of .join()
+L = 'algonex it solutions'
+print(L.split())
+print(L) # algonex it solutions
+L = L.split()
+print(L) # ['algonex', 'it', 'solutions']
+print("$".join(L))
+
 9. FIND TEXT
 text = "Python AI"
 print(text.find("AI")) # 7 - Returns index position
@@ -273,11 +282,11 @@ print(("My Love"+" " +"Sorry ")*10)
 
 
 15. CHECK STRING TYPE
-isalpha()
+# isalpha() - True/False check for alphabet characters
 print("Python".isalpha())
-isdigit()
+# isdigit() - True/False check for numbers
 print("123".isdigit())
-isalnum()
+# isalnum() - True/False check for alphabets & numbers
 print("Python123".isalnum())
 
 16. STRING COMPARISON
@@ -288,6 +297,8 @@ print("Python" == "python") # False
  join()  | list -> string 
 
 # Email Validator
+First_name = str(input("First Name"))
+Last_Name = str(input("Last Name"))
 email = input("Enter email: ")
 
 if email.endswith(".com") and "@" in email:
