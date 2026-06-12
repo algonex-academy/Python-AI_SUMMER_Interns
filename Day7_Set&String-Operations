@@ -65,7 +65,7 @@ print(a.union(b))
 9. INTERSECTION (& or intersection()) -> Common values only
 a = {1,2,3,1,2,14,5}
 b = {2,3,4,5}
-print(a & b) #
+print(a & b) # {2, 3, 5}
 print(a.intersection(b))
 
 '''Massively important in:
@@ -89,12 +89,12 @@ print(b-a) # {}
 Ekkada antee: 
 - missing skills
 - incomplete requirements
-- filtering systems on LinkedIn
+- filtering systems on LinkedIn (normal_users - premium_users)
 
 student_skills = {"Python", "SQL"}
 required_skills = {"Python", "SQL", "Git"}
 missing = required_skills - student_skills
-print(missing)
+print(missing) # {'git'}
 
 11. SYMMETRIC DIFFERENCE (^) -> Values NOT common in both sets
 a = {1,2,3}
