@@ -1,26 +1,26 @@
 # Ｄｉｃｔｉｏｎａｒｙ Ｏｐｅｒａｔｉｏｎｓ(The Most Important Data Structure for Freshers, Developers, Data Analysts, AI Engineers, and Backend Developers)
-A Dictionary is a collection of data stored as key-value pairs
+A Dictionary is a collection of data whcih is stored as key-value pairs
 
-How does Instagram store a user?
-
+Scenario: How does Instagram store a user?
 Name : Rakshitha
 Username : Rakshitha_Dadlittle_Princess
 Followers : 5000000
 Location : Bangalore
 
-Will Instagram store:
-
+Will Instagram store like this?:
 name = "Rahul"
 username = "rahul123"
 followers = 500
-location = "Bangalore" -> For millions of users untee?
+location = "Bangalore" -> But For millions of users untee?
 
 # Store related information together with Dictionaries                                         
-  student = {                                                                       Key         Value
+Example: 
+student = {                                                                       Key         Value
     "name": "Rahul",                                                                name    →    Rahul
    "username": "rahul123",                                                          cgpa    →    8.5
    "followers": 500,                                                                 role    →    AI Engineer
-  "location": "Bangalore"
+ "posts":['url1.img', 'url2.jpg','url3.mp4'],  
+"location": "Bangalore"
   }   -> This is exactly why dictionaries exist
 
 Because dictionaries are everywhere:  APIs                                  
@@ -42,12 +42,8 @@ student.update({'agedf':20})
  𝐹𝑎𝑠𝑡 𝑙𝑜𝑜𝑘𝑢𝑝 with JSON| 𝑒𝑓𝑓𝑖𝑐𝑖𝑒𝑛𝑡 for 𝑠𝑒𝑎𝑟𝑐ℎ𝑖𝑛𝑔 
 
 WHY DICTIONARIES MATTER Interns?? endukantee real software stores structured data
-List:
-student = [
-    "Rahul",
-    8.5,
-    "AI Engineer"
-]
+# List:
+student = ["Indumathi", 8.5,"AI Engineer"]
 Ikkada Question:
 What is 8.5?
 CGPA?
@@ -76,13 +72,13 @@ CRUD Operations
 student = {}
 student["name"] = "Heena Patel"
 # READ
-print(student["name"])
+print(student["name"]) # "Heena Patel"
 # UPDATE
 student["name"] = "Anu"
 # DELETE
 del student["name"]
 
-1. CREATING DICTIONARY
+1. Task CREATING DICTIONARY with name, Batch, role, , sem_marks(from 1st year), viisted_location, hobbies
 student = {
     "name": "Indumathi",
     "cgpa": 8.5
@@ -91,18 +87,18 @@ student = {
 # Using Key
 print(student["name"]) # Rahul
 # SAFE METHOD for million users-> get()
-print(student.get("namee")) #None
+print(student.get("name")) #None
 
 3. ADD NEW KEY-VALUE pair to existing dict
-student["city"] = "Bangalore"
+student["fav_movie"] = ["kantara",'kanchana','3']
 4. MODIFY VALUE
-student["cgpa"] = 9.0
+student["Batch"] = 2020
 
 5. REMOVE ELEMENTS(pop(), del, clear())
 # pop()
-student.pop("cgpa")
+student.pop("Batch")
 # del
-del student["city"]
+del student["location"]
 # clear()
 student.clear() # Removes everything
 
@@ -113,14 +109,14 @@ print(student.values())
 8. GET KEY-VALUE PAIRS
 print(student.items())
 
-9. LOOP THROUGH DICTIONARY
+9. DICTIONARY through Loops
 # Loop Keys
-for key in student:
-    print(key)
+for i in student:
+    print(i) # All keys only
 
 # Loop Values
 for value in student.values():
-    print(value)
+    print(value) # All values
 # Loop Key-Value Pairs
 for key, value in student.items():
     print(key, value)
