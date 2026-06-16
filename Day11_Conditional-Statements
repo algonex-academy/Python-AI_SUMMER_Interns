@@ -1,13 +1,13 @@
 Conditional Statements in Python (The Decision-making Brain of Software) - imp for Interns
 
-A conditional statement allows the program to: execute different actions based on conditions(guardrails) -> If something is true, do this
+A conditional statement allows the program to execute different actions based on conditions(guardrails) -> If something is true, do this else do this
 
 Because without conditions - software cannot:
 - validate logins (mobile/laptop authentication, suggestion when battery <10 and<20)
 - check eligibility (voting cards >=18, Loans, marks credit score..)
 - recommend products (YT, insta recommendation based on watched category-sport,education, Devotee,shopping..)
 - filter AI responses (keeping conditions in AI prompts for diff result)
-- automate workflows(copilot agent mode)
+- automate workflows(copilot agent mode asking permission 'allow' to do action)
 
 Conditional statements are how backend software makes decisions
 Ask these QUESTIONS to yourself SPARK/Interns
@@ -20,7 +20,7 @@ Ask these QUESTIONS to yourself SPARK/Interns
  Instagram login        | if password correct  
  Swiggy delivery        | if restaurant open   
  Netflix recommendation | if user likes action 
- CareerOS eligibility   | if CGPA >= 7         
+ Internship eligibility   | if CGPA >= 7         
  AI chatbot             | if prompt valid    
 
 Condition Check (==, >,>=,<,<=,!=, and , or, not)
@@ -31,17 +31,18 @@ Action Taken (printing result)
 
  Statement          Purpose  enti                   
  if           | check condition(True condition only give result)            
- if-else      | choose between two actions (True-if, False -else)   
+ if-else      | choose between two actions (True-if, False-else)   
  if-elif-else | multiple conditions          
  nested if    | conditions inside conditions 
 
-1. IF CoNDITION: Executes code ONLY if condition is true
+1. IF CONDITION: Executes code ONLY if condition is true otherwise result is nothing 
 # Basic Syntax
 if condition:
     statement
 
 # Example
-age = 20 # variable, integer datatype (Can also give int user input)
+age = int(input("Enter your age") # variable, integer datatype (Can also give int user input)
+age =20
 if age >= 18: 
 ''' if means checking
 >= means comparison
@@ -51,7 +52,7 @@ result becomes True or False
     print("Eligible for Algonex Internship") # indentation, block execution, action happens only if condition True
 
 print(20 >= 18) # True
-print(10 >= 18) #  conditions return boolean values
+print(10 >= 18) #  conditions return boolean value False
 
 SOFTWARE DECISION FLOW with Instagram Login Example
 # Pseudocode
@@ -65,12 +66,13 @@ password = 1234
 if password == "1234":
     print("Login Successful")
 
-2. ELSE - (What if condition becomes False?) - Else is for two possible outcomes(True/False)
+2. ELSE - (When if condition becomes False?) - Else is for two possible outcomes(True/False)
 Check condition
       |
 True ? -> Login Successful 
 False ? -> Login failed
 
+# Syntax
 if condition:
     # runs when condition is True
 else:
@@ -83,7 +85,8 @@ if cgpa >= 7:
 else:
     print("Not Eligible")
 
-Most common mistake
+# Most common mistake
+is_eligible = 25
 # WRONG — redundant comparison to True
 if is_eligible == True:
     ...
@@ -91,14 +94,15 @@ if is_eligible == True:
 if is_eligible:
     ...
 
-3. elif - real software has multiple outcomes
-if / elif / else: More than two outcomes, Python checks top to bottom — FIRST True wins. Rest are skipped
+3. elif(if-elif-else) - As a real software has multiple outcomes
+if / elif / else: More than two outcomes, Python checks top to bottom — FIRST True wins then Rest are skipped
 Mana real systems rarely have only: yes/no decisions
 Usually:
 - multiple categories, multiple outcomes untaay so elif vaadali to deal with multiple conditions
 
 Golden rule: Once a condition is True, the remaining elif/else blocks are completely ignored. Order matters — put the strictest condition first
-Example: Excellent, Good, Average, Fail categories
+
+Example: Excellent, Good, Average, Fail categories based on Marks
 marks = float(input("Enter your marks"))
 if marks >= 90:
     print("Excellent")
@@ -120,7 +124,7 @@ elif marks>55:
 else:
     print("C")
 
-3. and: ALL conditions must be True even One False makes the whole thing False
+and: ALL conditions must be True even One False makes the whole thing False
 
 # Syntax
 if condition_A and condition_B and condition_C:
@@ -128,15 +132,37 @@ if condition_A and condition_B and condition_C:
 # Real example from the project
 cgpa       = 7.8
 backlogs   = 0
+Sem_Fees = 0
 attendance = 82
+hallticket = True
 # All three must pass
-if cgpa >= 7.0 and backlogs == 0 and attendance >= 75:
-    print("Eligible for campus drive")
+if cgpa >= 7.0 and backlogs == 0 and attendance >= 75 and hallticket:
+    print("Eligible for campus Sem exam")
 else:
     print("One or more criteria not met")
 
+# For OR conditions
+True or True -> True
+True or False -> True
+False or True -> True
+False or False -> False
+
 Golden rule:
 if the FIRST condition is False, Python skips the rest immediately for efficient codes
+
+cgpa = float(input("Enter cgpa"))
+attendance = float(input("ENter attendance"))
+backlogs = 0
+sem_fees = 0
+hall_ticket = True
+permission = True
+
+if attendance >=75 and backlogs == 0 or sem_fees == 0:
+          print("You're allowed for exam")
+elif permission:
+          print("Allowed on permission")
+else:
+          print("You're not allowed")
 
 # Most common mistake
 # If cgpa check fails, Python does NOT evaluate the rest
@@ -166,17 +192,15 @@ else:
 Golden rule:  if the FIRST condition is True, Python skips the rest
 
 # Common mistake
-# 'if skill is Python or SQL' in English 
 if skill == "Python" or "SQL":    # WRONG! "SQL" alone is always truthy
     ...
 if skill == "Python" or skill == "SQL": # RIGHT
     ...
 # OR better:
 if skill in {"Python", "SQL"}:
-    ...
+    print(".....")
 
-7. not: Flip a boolean. True becomes False, False becomes True
-
+# not: Flip a boolean(True becomes False, False becomes True)
 # Syntax
 if not condition:
     # runs when condition is False
