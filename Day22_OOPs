@@ -96,7 +96,7 @@ class Student:
         print("Student Created")
 s1 = Student() # Student Created -> Constructor runs automatically
 
-# Real Constructor
+# Real Constructor example
 class Student:
     def __init__(self,name,cgpa):
         self.name = name
@@ -104,8 +104,8 @@ class Student:
 # Create Object:
 s1 = Student("Rahul",8.5)
 ''' Object stores:
-name → Rahul
-cgpa → 8.5 '''
+name -> Rahul
+cgpa -> 8.5 '''
 
 # Accessing Attributes
 print(s1.name) # Rahul
@@ -136,38 +136,34 @@ class Student:
         print("CGPA :",self.cgpa)
         print("Role :",self.role)
 
-s1 = Student(
-    "Rahul",
-    8.5,
-    "AI Engineer"
-)
+s1 = Student("Ramya",8.5,"AI Engineer")
 s1.show_profile()
 
 # Output:
 Student Profile
-Name : Rahul
+Name : Ramya
 CGPA : 8.5
 Role : AI Engineer
 
 # Four Pillars of OOP
- Pillar            Meaning         
- Encapsulation | Protect data    
- Inheritance   | Reuse code      
- Polymorphism  | Multiple forms  
- Abstraction   | Hide complexity 
 
-Industry Examples
+ 1. Encapsulation | Protect data    
+ 2. Inheritance   | Reuse code      
+ 3. Polymorphism  | Multiple forms  
+ 4. Abstraction   | Hide complexity 
+
+# Industry Examples
 # Instagram
 User Class
 Post Class
 Comment Class
-Message()
+Message Class
 
 # Amazon
 Product Class
 Order Class
 Customer Class
-Cart()
+Cart Class
 
 # Banking
 Account Class
@@ -183,10 +179,10 @@ Model Class
 => Class, Object, Constructor, self, Attributes, Methods -> clear ayyayi
 Object-Oriented Programming (OOP) is a programming approach that models real-world entities as objects containing both data (attributes) and behavior (methods)
 -> Object-Oriented Programming is a way of designing software around real-world entities called objects
--> OOP combines data and behavior into a single unit called an object
+-> OOP combines data(attributes) and behavior(menthods) into a single unit called an object
 
 The 4 Pillars of OOP
-The Most Misunderstood Topic by Freshers
+The Most Misunderstood Topic for Freshers
 
 Most students memorize cheskuntaaru like what is:
 1. Encapsulation
@@ -212,13 +208,12 @@ salary = 0 # Ilaa rasthaara?                            1000 Users
 
 
 PILLAR 1 — ENCAPSULATION
-=> Encapsulation is the process of bundling data and methods together 
+=> Encapsulation is the process of bundling data(Attributes) and methods(Functions) together 
 while restricting direct access to sensitive information
 
--> Protecting data from unauthorized access
-Bank Account
-
-Imagine:
+-> Also Protecting data from unauthorized access
+# Example: Bank Account
+For Suppose: 
 account.balance = 100000 # Anyone can modify it
 
 # Without Encapsulation
@@ -226,16 +221,14 @@ class BankAccount:
     def __init__(self):
         self.balance = 10000
 acc = BankAccount()
-acc.balance = -999999 # Dangerous
+acc.balance = -999999 # Dangerous as anyone can change
 
 # With Encapsulation
 class BankAccount:
     def __init__(self):
-        self.__balance = 10000
+        self.__balance = 10000 # __balance # Private variable
 
-Akkada Notice:
-__balance # Private variable
-
+Example: 
 class BankAccount:
     def __init__(self):
         self.__balance = 10000
