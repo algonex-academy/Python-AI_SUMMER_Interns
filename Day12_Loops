@@ -1,6 +1,8 @@
 Loops in Python
 
-Let's START WITH A REAL PROBLEM: What if Algonex has 500 students? 
+
+Let's START WITH A REAL PROBLEM: Why loops exist?
+What if Algonex has 500 students? 
 Will you write:
 print("Purnima")
 print("Sowmya")
@@ -32,8 +34,59 @@ Update(Increment/Decrement)
   |
 Repeat
 
-Types of LOOPS:
+# Ikkada Problem
+-> Humans hate repetitive work
+-> Computers are excellent at repetitive work
+-> Loops were invented to automate repetition
+
+# Here a loop is a programming structure that repeatedly executes a block of code until a condition is satisfied
+Instagram
+Show Post 1
+Show Post 2
+Show Post 3
+... -> Loop
+
+YouTube
+Load Video
+Load Video
+Load Video -> Loop
+
+Attendance System
+Check Student 1
+Check Student 2
+Check Student 3 -> Loop
+
+AI Resume Analyzer
+Read Resume
+Analyze Resume
+Generate Score # Repeated for thousands of resumes -> Loop
+
+Two Main Types of LOOPS:
 1. for LOOP: If number of repetitions/range is known already
+Ex: for i in range(5):
+    print("Batch-2 Jaswanth bagunnara")
+# Output:
+Hello
+Hello
+Hello
+Hello
+Hello
+
+Visuallu:
+Start
+ |
+i=0
+ |
+Execute
+ |
+i=1
+ |
+Execute
+ |
+...
+ |
+Stop
+
 Ex: for i in range(0, 5):
          print(i)
 ''' for antee: repeat process
@@ -53,6 +106,8 @@ for i in Ajay_Playzz:
 fruits = ['apple', 'banana', 'Lichi', 'Jackfruit']
 for i in fruits:
     print(i)
+
+=> Let's run all the Datatypeas through Loops Interns and SPARK
 
 2. while LOOP: repetitions depend on condition
 Example: 
