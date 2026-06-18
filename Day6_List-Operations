@@ -62,6 +62,9 @@ print(K[2::])
 print(K[::2]) # 2 step [13, 34, 45, 3]
 print(K[:2:]) # [13, 34]
 
+K = [13,34,[34,5,45],345,3,4]
+K[2][2]
+K[-4][2]
 
 9. REMOVING ELEMENTS ->  remove()
 skills.remove("SQL") # Removes specific value
