@@ -229,7 +229,7 @@ if not student not in rejected_list:
 if student in accepted_list:
     ...
 
-5. in / not in: Check if a value exists inside a collection (list, tuple, set, dict, string)
+# in / not in: Check if a value exists inside a collection (list, tuple, set, dict, string)
 
 # Syntax
 - value in collection      # True if value is present
@@ -237,14 +237,12 @@ if student in accepted_list:
 
 #Real example from the project
 skills        = {"Python", "Git", "SQL"}
-required =  {'Python', SQL'}
+platform  =   "Algonex IT Solutions"
 dream_cos     = ["Freshworks", "Zoho"]
-email         = "ravi@gmail.com"
 
 print("Python" in skills)         # True  — set
-print("Docker" not in skills)     # True  — set
 print("Zoho" in dream_cos)        # True  — list
-print("@gmail" in email)          # True  — string
+print("IT" in platform)          # True  — string
 
 # Practical: check all required skills
 if required.issubset(skills):     
@@ -267,6 +265,7 @@ backlogs = 0
 status  = "PASS"  if cgpa >= 6.0  else "FAIL"
 clean   = "Clean" if backlogs == 0 else f"{backlogs} backlogs"
 strength = "Strong" if cgpa >= 8.0 else ("Average" if cgpa >= 7.0 else "Weak")
+strength = "Strong" if cgpa >= 8.0 else ("Average" if cgpa >= 7.0 and backlogs==0 else "Weak")
 
 print(f"Status   : {status}")    # PASS
 print(f"Backlogs : {clean}")     # Clean
@@ -305,16 +304,22 @@ else:
 - AI filtering
 - multi-step validation
 
+if number_sim in phone:
+      print("login Gpay/phone/any UPI")
+   if password = exist_password:
+      print("Open UPI")
+
 # Example:
 cgpa = 8
 skills = "Python"
 if cgpa >= 7:
     if skills == "Python":
         print("Eligible for AI Internship")
+
 # Example-2: Nested-if
-App_lock = str(input("Enter main passoword")) #7702
+mobile_lock = str(input("Enter main passoword")) #7702
 App_password = str(input("Enter main passoword")) # 027
-if App_lock="7702":
+if mobile_lock="7702":
       if App_password == "0277":
            print("Open your mobile")
 else:
@@ -340,9 +345,9 @@ if cgpa >= 7.0:
             missing = required - skills
             print(f"Stage 3 FAIL — Missing: {missing}")
     else:
-        print("Stage 2 FAIL — Has backlogs. Stop here.")
+        print("Stage 2 FAIL — Has backlogs. Stop here")
 else:
-    print("Stage 1 FAIL — CGPA too low. Stop here.")
+    print("Stage 1 FAIL — CGPA too low. Stop here")
 # Golden rule: If you can combine conditions with 'and', do it — it's cleaner. Nest only when you need different error messages per stage, or when later checks are expensive and you want to skip them early
 
 # Most common mistake
