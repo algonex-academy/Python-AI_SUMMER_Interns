@@ -1,0 +1,86 @@
+# Basic Mobile Login
+mobile = input("Enter Mobile Number: ")
+password = input("Enter Password: ")
+
+if mobile == "9876543210" and password == "admin123":
+    print(" Login Successful")
+else:
+    print(" Invalid Mobile Number or Password")
+
+# Login with 3 Attempts
+correct_mobile = "9876543210"
+correct_password = "admin123"
+attempts = 3
+
+while attempts > 0:
+    mobile = input("Enter Mobile Number: ")
+    password = input("Enter Password: ")
+
+    if mobile == correct_mobile and password == correct_password:
+        print(" Login Successful")
+        break
+
+    else:
+        attempts -= 1
+        print(f" Invalid Credentials")
+        print(f"Remaining Attempts: {attempts}")
+
+if attempts == 0:
+    print(" Account Temporarily Locked")
+
+# OOP-Based Login System
+class LoginSystem:
+    def __init__(self):
+        self.mobile = "9876543210"
+        self.password = "admin123"
+
+    def login(self):
+
+        mobile = input("Enter Mobile Number: ")
+        password = input("Enter Password: ")
+        if mobile == self.mobile and password == self.password:
+            print(" Login Successful")
+
+        else:
+            print(" Invalid Credentials")
+
+app = LoginSystem()
+app.login()
+
+# Login Using Decorator (OOP + Decorator)
+def login_required(func):
+
+    def wrapper(*args, **kwargs):
+        if app.is_logged_in:
+            return func(*args, **kwargs)
+
+        else:
+            print("Please Login First")
+    return wrapper
+
+class MobileApp:
+    def __init__(self):
+        self.mobile = "9876543210"
+        self.password = "admin123"
+        self.is_logged_in = False
+
+    def login(self):
+        mobile = input("Mobile: ")
+        password = input("Password: ")
+
+        if mobile == self.mobile and password == self.password:
+            self.is_logged_in = True
+            print("Login Successful")
+
+        else:
+            print(" Invalid Credentials")
+
+    @login_required
+    def dashboard(self):
+        print(" Welcome To Dashboard")
+
+app = MobileApp()
+app.login()
+app.dashboard()
+
+=> Don't worry folks We won't stop here we'll let this project scale along with concpets... 
