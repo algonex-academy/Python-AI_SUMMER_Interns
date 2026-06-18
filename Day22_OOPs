@@ -332,7 +332,7 @@ Electronics
 Books
 Furniture
 
-Imagine you're building a college management system.
+Imagine you're building a college management system
 # Student
 Name
 Email
@@ -364,7 +364,6 @@ Don't Repeat Yourself
 # Parent Clas
 class Person:
     def __init__(self, name):
-
         self.name = name
     def display(self):
         print("Name:", self.name)
