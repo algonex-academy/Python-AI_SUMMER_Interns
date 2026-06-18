@@ -210,6 +210,7 @@ salary = 0 # Ilaa rasthaara?                            1000 Users
 PILLAR 1 — ENCAPSULATION
 => Encapsulation is the process of bundling data(Attributes) and methods(Functions) together 
 while restricting direct access to sensitive information
+-> Encapsulation is the practice of protecting and controlling data by allowing access only through well-defined methods instead of direct manipulation
 
 -> Also Protecting data from unauthorized access
 # Example: Bank Account
@@ -249,9 +250,32 @@ Password
 Email
 Private Data -> Protected
 
+# With validation:
+class Student:
+    def __init__(self):
+        self.__cgpa = 0
 
-PILLAR 2 — INHERITANCE ( Code duplication)
+    def set_cgpa(self, cgpa):
+        if 0 <= cgpa <= 10:
+            self.__cgpa = cgpa
+
+        else:
+            print("Invalid CGPA")
+
+    def get_cgpa(self):
+        return self.__cgpa
+
+s1 = Student()
+s1.set_cgpa(8.5)
+print(
+    s1.get_cgpa()
+)
+
+s1.set_cgpa(-50) # Invalid CGPA bcz Data Protect ayindhii
+
+PILLAR 2 — INHERITANCE ( Code duplication) - The Pillar That Eliminates Duplicate Code
 Inheritance allows one class to acquire properties and behaviors of another class
+-> Inheritance means acquiring properties and methods from another class
 Inheritance means: Write once -> Reuse many times
 
 Imagine:
@@ -307,3 +331,97 @@ Product
 Electronics
 Books
 Furniture
+
+Imagine you're building a college management system.
+# Student
+Name
+Email
+Phone
+Login()
+Logout()
+
+# Trainer
+Name
+Email
+Phone
+Login()
+Logout()
+
+# Admin
+Name
+Email
+Phone
+Login()
+Logout()
+
+Should we write:
+class Student: and class Trainer: and class Admin: with the same code repeatedly? -> No right
+
+That violates:
+- DRY Principle kadaa 
+Don't Repeat Yourself
+
+# Parent Clas
+class Person:
+    def __init__(self, name):
+
+        self.name = name
+    def display(self):
+        print("Name:", self.name)
+
+# Child class
+class Student(Person):
+    pass
+
+# Create Object
+s1 = Student("Achyuth")
+s1.display()
+
+Visual Understanding
+Person
+ │
+ ├── name
+ ├── display()
+ │
+ ↓
+
+Student: Student automatically gets:
+name
+display()
+
+Real College Example
+# Parent:
+class Person:
+    def __init__(
+        self,
+        name,
+        email
+    ):
+        self.name = name
+        self.email = email
+    def login(self):
+        print("Login Successful")
+
+# Student:
+class Student(Person):
+    def submit_assignment(self):
+        print("Assignment Submitted")
+
+# Trainer:
+class Trainer(Person):
+    def take_class(self):
+        print("Class Started")
+
+Ippudu:
+s1 = Student(
+    "Rahul",
+    "rahul@gmail.com"
+)
+
+can do:
+s1.login()
+s1.submit_assignment()
+
+Output:
+Login Successful
+Assignment Submitted
