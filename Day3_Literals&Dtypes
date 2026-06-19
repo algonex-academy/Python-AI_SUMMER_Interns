@@ -25,6 +25,20 @@ Different data - different behavior
  set       | Unique values        | A= {1,2,3}          
  dict      | Key-value data       | A= {"name":"Rahul"} 
 
+# Python Literals/values
+t =20
+t =200 # int
+t= 45.343 # float
+t = "Aish" # str
+t = True # bool
+t = None # None
+t = 34+2j # complex
+t = [23,[324,23],2,(3,2),3,{23,324},'354',3.9] # List 
+t= (23,[324,23],2,(3,2),3,{23,324},'354',3.9) # Tuple
+t = {23,2,(3,2),3,23,324,'354',3.9} # Set
+t = {'r':342, 'm':3432} # Dict
+print(t)
+
 Variable	-> storage container
 Literal	  -> actual fixed value
 
