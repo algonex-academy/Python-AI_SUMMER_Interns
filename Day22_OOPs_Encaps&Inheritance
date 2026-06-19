@@ -276,7 +276,7 @@ PILLAR 2 — INHERITANCE (Code duplication) - The Pillar That Eliminates Duplica
 Inheritance allows one class to acquire properties and behaviors of another class
 -> Inheritance means acquiring properties and methods from another class
 
-Inheritance means: Write once -> Reuse many times - The Evolution Story
+Inheritance means: Write once -> Reuse many times(The Evolution Story)
 
 Imagine:
 - Student
@@ -305,7 +305,7 @@ Children:
 - Bike
 - Truck -> inherit them
 
-Example
+Example for Inheritance:
 class Person:
     def __init__(self,name):
         self.name = name
@@ -332,16 +332,13 @@ Electronics
 Books
 Furniture
 
-Step 1: Imagine You're Building a College
-
+Step 1: Imagine You're Building a College System
 You have:
-
 Student
 Trainer
 Admin
 
 All of them have:
-
 Name
 Email
 Phone
@@ -373,11 +370,9 @@ Don't Repeat Yourself
 Step 2: Find The Common Things
 
 A good developer asks:
-
 What is common among all these classes?
 
 Answer:
-
 Name
 Email
 Phone
@@ -394,7 +389,7 @@ class User:
 
 Step 3: Create Specialized Classes
 Student is a User
-Trainer is a Use
+Trainer is a User
 Admin is a User
 Therefore:
 class Student(User):
