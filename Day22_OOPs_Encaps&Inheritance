@@ -206,7 +206,6 @@ cgpa = 0                                                100 Users
 salary = 0 # Ilaa rasthaara?                            1000 Users
                                                         100000 Users # Complexity explodes andukee theze 4 pillars were created to manage that complexity
 
-
 PILLAR 1 — ENCAPSULATION
 => Encapsulation is the process of bundling data(Attributes) and methods(Functions) together 
 while restricting direct access to sensitive information
@@ -273,10 +272,11 @@ print(
 
 s1.set_cgpa(-50) # Invalid CGPA bcz Data Protect ayindhii
 
-PILLAR 2 — INHERITANCE ( Code duplication) - The Pillar That Eliminates Duplicate Code
+PILLAR 2 — INHERITANCE (Code duplication) - The Pillar That Eliminates Duplicate Code
 Inheritance allows one class to acquire properties and behaviors of another class
 -> Inheritance means acquiring properties and methods from another class
-Inheritance means: Write once -> Reuse many times
+
+Inheritance means: Write once -> Reuse many times - The Evolution Story
 
 Imagine:
 - Student
@@ -424,3 +424,52 @@ s1.submit_assignment()
 Output:
 Login Successful
 Assignment Submitted
+
+Imagine you're building a Student Management System
+class Student:
+    def __init__(self,name,email):
+        self.name = name
+        self.email = email
+
+    def login(self):
+        print("Login Successful")
+Then company says: Add Trainer Module
+You write:
+class Trainer:
+    def __init__(self,name,email):
+        self.name = name
+        self.email = email
+
+    def login(self):
+        print("Login Successful")
+
+class Admin:
+    def __init__(self,name,email):
+        self.name = name
+        self.email = email
+    def login(self):
+        print("Login Successful")
+Now stop -> As a software engineer, ask: Why am I writing the same code repeatedly?
+This question is the birthplace of Inheritance Interns/SPARK
+
+So create:
+class User:
+    def __init__(self,name,email):
+        self.name = name
+        self.email = email
+    def login(self):
+        print("Login Successful")
+
+# Now Student becomes:
+class Student(User):
+    pass
+# Trainer:
+class Trainer(User):                                    User
+     pass                                                 │
+                                                ┌─────────┼─────────┐
+                                                │         │         │
+                                             Student   Trainer    Admin
+## Admin:                                 Everything common lives at the top
+class Admin(User):                          Everything specific lives below
+   pass
+
