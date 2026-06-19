@@ -332,27 +332,36 @@ Electronics
 Books
 Furniture
 
-Imagine you're building a college management system
-# Student
-Name
-Email
-Phone
-Login()
-Logout()
+Step 1: Imagine You're Building a College
 
-# Trainer
-Name
-Email
-Phone
-Login()
-Logout()
+You have:
 
-# Admin
+Student
+Trainer
+Admin
+
+All of them have:
+
 Name
 Email
 Phone
-Login()
-Logout()
+Login
+Logout
+
+Now ask yourself: Should we write these features 3 times?
+class Student:
+    name
+    email
+    phone
+class Trainer:
+    name
+    email
+    phone
+class Admin:
+    name
+    email
+    phone
+No -> Because repetition creates problems
 
 Should we write:
 class Student: and class Trainer: and class Admin: with the same code repeatedly? -> No right
@@ -360,6 +369,54 @@ class Student: and class Trainer: and class Admin: with the same code repeatedly
 That violates:
 - DRY Principle kadaa 
 Don't Repeat Yourself
+
+Step 2: Find The Common Things
+
+A good developer asks:
+
+What is common among all these classes?
+
+Answer:
+
+Name
+Email
+Phone
+Login
+Logout
+
+These belong to everybody -> So create a common class
+class User:
+    def __init__(self,name,email):
+        self.name = name
+        self.email = email
+    def login(self):
+        print("Login Successful") -> Now User becomes the parent
+
+Step 3: Create Specialized Classes
+Student is a User
+Trainer is a Use
+Admin is a User
+Therefore:
+class Student(User):
+    pass
+
+class Trainer(User):                            Student IS-A User
+       pass                                     Trainer IS-A User
+                                                Admin IS-A User
+                                                This is inheritance
+class Admin(User):
+    pass
+
+Step 4: What Actually Gets Inherited?
+Create:
+s1 = Student(
+    "Rahul",
+    "rahul@gmail.com"
+) # Student inherited it from User
+s1.login()
+s1.submit_assignment()
+
+
 
 # Parent Clas
 class Person:
@@ -383,7 +440,6 @@ Person
  ├── display()
  │
  ↓
-
 Student: Student automatically gets:
 name
 display()
@@ -452,7 +508,7 @@ class Admin:
 Now stop -> As a software engineer, ask: Why am I writing the same code repeatedly?
 This question is the birthplace of Inheritance Interns/SPARK
 
-So create:
+So create(Parent):
 class User:
     def __init__(self,name,email):
         self.name = name
@@ -460,7 +516,7 @@ class User:
     def login(self):
         print("Login Successful")
 
-# Now Student becomes:
+# Now Student becomes (Child Class):
 class Student(User):
     pass
 # Trainer:
@@ -472,4 +528,10 @@ class Trainer(User):                                    User
 ## Admin:                                 Everything common lives at the top
 class Admin(User):                          Everything specific lives below
    pass
+
+# Object:
+s1 = Student(
+    "Rahul",
+    "rahul@gmail.com"
+)
 
