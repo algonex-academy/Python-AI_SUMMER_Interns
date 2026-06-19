@@ -4,9 +4,9 @@ Loops in Python
 Let's START WITH A REAL PROBLEM: Why loops exist?
 What if Algonex has 500 students? 
 Will you write:
-print("Purnima")
-print("Sowmya")
-print("Thoheed") -> until 500 times? -> Obviously Nooo right 
+print("Vamsi Priya")
+print("Jaswanth")
+print("Indumathi") -> until 500 times? -> Obviously Nooo right 
 
 Loop antee: repeating tasks automatically -> That's it
 
@@ -61,16 +61,38 @@ Read Resume
 Analyze Resume
 Generate Score # Repeated for thousands of resumes -> Loop
 
+In industry, loops are not about printing numbers
+Loops are about:
+- Processing thousands of records
+- Reading database rows
+- Validating users
+- Automating tasks
+- Processing API responses
+- Monitoring servers
+- Analyzing data
+- Training ML models
+A loop antee simply: "Keep doing something until the work is finished" -> That's automation
+
 Two Main Types of LOOPS:
 1. for LOOP: If number of repetitions/range is known already
-Ex: for i in range(5):
+Ex: for i in range(5): # range(start, stop)
     print("Batch-2 Jaswanth bagunnara")
+# Used when we know what we are iterating over
+for item in collection:
+    do_work()
+
 # Output:
 Hello
 Hello
 Hello
 Hello
 Hello
+
+numbers # Ilaa print avuthundi..
+│
+├── 10
+├── 20
+└── 30
 
 Visuallu:
 Start
@@ -107,7 +129,28 @@ fruits = ['apple', 'banana', 'Lichi', 'Jackfruit']
 for i in fruits:
     print(i)
 
+## range() Function
+for i in range(5):
+    print(i)
+
+## range(start, stop)
+for i in range(1,6):
+    print(i)
+
+## range(start, stop, step)
+for i in range(0,11,2):
+    print(i)
+
 => Let's run all the Datatypeas through Loops Interns and SPARK
+
+employees = [
+    {"name":"Ganesh","salary":50000},
+    {"name":"Rahul","salary":60000},
+    {"name":"John","salary":70000}
+]
+
+for emp in employees:
+    print(emp["name"]) # Exactly how HR software processes records
 
 2. while LOOP: repetitions depend on condition
 Example: 
@@ -160,6 +203,17 @@ student = {
 }
 for key, value in student.items():
     print(key, value)
+
+for key in employee:
+    print(key)
+
+for value in employee.values():
+    print(value)
+
+# enumerate() - Used when index is needed
+students = ["A","B","C"]
+for index,student in enumerate(students):
+    print(index,student)
 
 3. NESTED LOOPS (Writing loop iteration in another iteration loop)
 Ex: Each student has multiple skills
