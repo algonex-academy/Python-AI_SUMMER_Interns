@@ -21,7 +21,7 @@ Realworld LOOPS usecases:
  Part              Meaning                   
 Start     | where repetition begins   
  Condition | when repetition continues 
- Update    | changing value each cycle 
+ Update    | changing value in each cycle 
 
 VISUAL FLOW of LOOPS:
 Start
@@ -75,8 +75,13 @@ A loop antee simply: "Keep doing something until the work is finished" -> That's
 
 Two Main Types of LOOPS:
 1. for LOOP: If number of repetitions/range is known already
+syntax:
+for variable in iterable:
+        print(variable)
+
 Ex: for i in range(5): # range(start, stop)
-    print("Batch-2 Jaswanth bagunnara")
+         print("Batch-2 Jaswanth bagunnara")
+
 # Used when we know what we are iterating over
 for item in collection:
     do_work()
@@ -94,7 +99,7 @@ numbers # Ilaa print avuthundi..
 ├── 20
 └── 30
 
-Visuallu:
+Visually:
 Start
  |
 i=0
@@ -125,15 +130,20 @@ Que for Interns: How does YouTube display 100 videos? Using loops
 Ex: Ajay_Playzz = ["gaming.mp4", "ajay_jugat.mp3", "Ajay_play.mp4"]
 for i in Ajay_Playzz:
     print(i)
+
+Beast_YT_Channel = ["car_launch.mp4", "hjagshj.png", "food_money.mp3".....]
+for i in Beast_YT_Channel:
+     print(i)
+
 fruits = ['apple', 'banana', 'Lichi', 'Jackfruit']
 for i in fruits:
     print(i)
 
-## range() Function
-for i in range(5):
-    print(i)
+## range() Function in Loops
+for i in range(5): # range(stop)
+    print(i) 
 
-## range(start, stop)
+## range(start, stop) # Here stop = stop-1
 for i in range(1,6):
     print(i)
 
@@ -179,9 +189,9 @@ Without loops:
 - no AI processing
 - no backend systems
 
-Types of Looping through LIST, tUPLE, SET, DICT:
+Types of Looping through LIST, TUPLE, SET, DICT:
 # LIST LOOPING
-students = ["Rahul", "Anu", "Kiran"]
+students = ["Jyoshna",232 "Anu",[1,23,34,3],True,23.25]
 for student in students:
     print(student)
 
@@ -192,9 +202,14 @@ for skill in skills:
 
 # TUPLE LOOPING
 data = ("Rahul", 21, "AI")
-
 for value in data:
     print(value)
+
+data = ('Heena', 32, 90.5, False)
+# print(data)
+for i in data:
+          print(data)
+          print(i)
 
 # DICTIONARY LOOPING
 student = {
@@ -210,10 +225,18 @@ for key in employee:
 for value in employee.values():
     print(value)
 
+for p,q in hero.items():
+        print(p, ":",q)
+print(hero)
+
 # enumerate() - Used when index is needed
 students = ["A","B","C"]
 for index,student in enumerate(students):
     print(index,student)
+
+students = {"A":23,"B":23232,"C":4564}
+for T,S in enumerate(students):
+    print(T,S)
 
 3. NESTED LOOPS (Writing loop iteration in another iteration loop)
 Ex: Each student has multiple skills
