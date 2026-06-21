@@ -1,0 +1,114 @@
+Abstraction in Python OOPs
+
+When you drive a bike: Do you know how:
+- Fuel Injection Works?
+- Piston Moves?
+- Combustion Happens?
+- Engine Timing Works?
+
+Because the bike gives you only:
+- Accelerator
+- Brake
+- Clutch
+- Gear and hides everything else
+
+Abstraction says:
+Show only what the user needs
+Hide unnecessary complexity
+
+Real Life Example 1: ATM working chudaama abstraction chudhamaa
+You see:
+-Withdraw Money
+-Deposit Money
+-Check Balance
+
+You don't see:
+-Database Queries
+-Server Calls
+-Encryption
+-Transaction Tables -> All hidden
+
+When you press: Withdraw ₹1000
+the ATM performs thousands of operations internally - You don't care -> That's abstraction
+
+Real Life Example 2: ChatGPT
+You type: Explain Python -> You get an answer
+
+You don't see:
+-Neural Networks
+-Transformers
+-Tokenization
+-Vector Math
+-Attention Mechanisms -> Everything hidden
+
+### Abstraction is the process of exposing only essential functionality while hiding implementation complexity
+-> Abstraction is the process of hiding implementation complexity and exposing only the essential functionality required by the user
+Abstraction = Define WHAT should happen, not HOW it should happe
+
+Python implements abstraction using: from abc import ABC, abstractmethod
+Where:
+ABC = Abstract Base Class
+@abstractmethod = Method that child classes must implement
+
+Why Was Abstraction Invented?: Imagine Jayakrishna using a mobile phone
+Without abstraction meeru:
+-Call Tower Logic
+-Signal Routing
+-Network Protocols
+-Battery Algorithms
+
+You would need a telecom engineering degree just to make a call -> Impossible
+
+Step 1: Without Abstraction -> Imagine a payment system
+class UPI:
+    def pay(self):
+        print("UPI Payment")
+class Card:
+    def pay(self):
+        print("Card Payment")
+# But there is no guarantee that every future payment class will have a pay() method
+
+Step 2: With Abstraction (Create a blueprint)
+from abc import ABC, abstractmethod
+class Payment(ABC):
+    @abstractmethod
+    def pay(self):
+        pass
+class Payment(ABC) # Payment is abstract -> Cannot create its object
+
+Step 3: Implement Child Classes
+from abc import ABC, abstractmethod
+class Payment(ABC):
+    @abstractmethod
+    def pay(self):
+        pass
+
+class UPI(Payment):
+    def pay(self):
+        print("UPI Payment Successful")
+
+class Card(Payment):
+    def pay(self):
+        print("Card Payment Successful")
+u = UPI()
+u.pay() # UPI Payment Successful
+
+c = Card()
+c.pay() # Card Payment Successful
+ 
+Abstraction = Define the rules        Payment
+Child Classes = Implement the rules     │
+                                  pay() [Abstract]
+                                          │
+                                ┌─────────┴─────────┐
+                                │                   │
+                               UPI                Card
+                                │                   │
+                            pay()               pay()
+
+   Encapsulation                  Abstraction         
+Protect Data                  | Hide Complexity     
+Focus on Security & Integrity | Focus on Simplicity 
+Controls Access               | Controls Visibility 
+Example: Balance              | Example: Withdraw() 
+-> Abstraction in Python is implemented using abstract classes and abstract methods to define a common contract that child classes must follow while hiding implementation details
