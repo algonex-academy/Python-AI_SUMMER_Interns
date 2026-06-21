@@ -295,16 +295,6 @@ Email
 Phone -> again and again? -> No
 
 Real World Example chudhama:
-Parent:Vehicle
-Has:
-- Start()
-- Stop()
-
-Children:
-- Car
-- Bike
-- Truck -> inherit them
-
 Example for Inheritance:
 class Person:
     def __init__(self,name):
@@ -368,10 +358,7 @@ That violates:
 Don't Repeat Yourself
 
 Step 2: Find The Common Things
-
-A good developer asks:
-What is common among all these classes?
-
+A good developer asks: What is common among all these classes?
 Answer:
 Name
 Email
@@ -410,8 +397,6 @@ s1 = Student(
 ) # Student inherited it from User
 s1.login()
 s1.submit_assignment()
-
-
 
 # Parent Clas
 class Person:
@@ -530,3 +515,169 @@ s1 = Student(
     "rahul@gmail.com"
 )
 
+### Constructor Inheritance - Students get confused here
+# Parent:
+class User:
+    def __init__(self,name,email):
+        self.name = name
+        self.email = email
+
+# Child:
+class Student(User):
+    pass
+
+# Object:
+s1 = Student(
+    "Yallamarajugari",
+    "bhuvana@gmail.com"
+) # Student inherited it
+
+What If Student Needs More Data?
+Student also needs: CGPA
+
+class Student(User):
+    def __init__(
+        self,
+        name,
+        email,
+        cgpa
+    ):
+        super().__init__(
+            name,
+            email
+        )
+        self.cgpa = cgpa
+### Super() - Go to Parent Class
+# When Student object is created:
+
+Student(
+    "harshitha",
+    "cheruku@gmail.com",
+    8.5
+)
+
+Student Constructor
+        ↓
+    super()
+        ↓
+User Constructor
+        ↓
+name assigned
+email assigned
+        ↓
+back to Student
+        ↓
+cgpa assigned
+
+### Inheritance allows us to create a common parent class containing shared functionality and
+let specialized child classes reuse and extend that functionality without rewriting code
+
+### METHOD OVERLOADING - (Multiple methods having the same name but different parameters)
+-> Method overloading is the ability to define multiple methods with the same name but different parameters
+-> Python achieves similar behavior using default arguments or *args
+
+Imagine you have a function called: add()
+Sometimes you want: add(10,20)
+Sometimes: add(10,20,30)
+Sometimes: add(10,20,30,40) - Same operation -> Different inputs => Method Overloading
+
+But Here's The Important Part -> Python DOES NOT SUPPORT TRUE METHOD OVERLOADING
+class Demo:
+    def add(self,a,b):
+        print(a+b)
+    def add(self,a,b,c):
+        print(a+b+c)
+# Create object:
+d = Demo()
+d.add(10,20) # Error
+
+# Because Python keeps only: def add(self,a,b,c) -> The second function overwrites the first
+Python Alternative
+
+### Use Default Arguments
+class Calculator:
+    def add(self,a,b,c=0):
+        print(a+b+c)
+obj = Calculator()
+obj.add(10,20) # 30
+obj.add(10,20,30) # 60
+
+### Another Python Alternative -> Using *args
+class Calculator:
+    def add(self,*numbers):
+        print(sum(numbers))
+obj = Calculator()
+obj.add(10,20) # 30
+obj.add(10,20,30) #60
+obj.add(10,20,30,40) # 100 -> This is Python's way of achieving overloading-like behavior
+
+### METHOD OVERRIDING: (Same method, different behavior in child classes)
+Method overriding occurs when a child class provides its own implementation of a method already defined in the parent class
+
+Suppose Parent Class says:
+login() # But different child classes want different implementations
+
+# Parent:
+class User:
+    def dashboard(self):
+        print("User Dashboard")
+
+# Student wants a different dashboard
+class Student(User):
+    def dashboard(self):
+        print("Student Dashboard")
+# Trainer:
+class Trainer(User):
+    def dashboard(self):
+        print("Trainer Dashboard")
+
+s1 = Student("Abdhul","abdhul@gmail.com")
+s1.dashboard() # Student Dashboard - Student replaced parent's version -> Method Overriding
+
+t = Trainer()
+t.dashboard() # Trainer Dashboard
+
+# Parent already had:
+dashboard()
+
+Child created another:
+dashboard() # with same name -> Python uses child version -> Method Overriding
+
+   Feature                 Overloading                Overriding               
+ Class Required?       | No                      | Yes                      
+ Inheritance Required? | No                      | Yes                      
+ Method Name           | Same                    | Same                     
+ Parameters            | Different               | Usually Same             
+ Purpose               | Handle Different Inputs | Change Existing Behavior 
+ Python Support        | Not True Native Support | Fully Supported          
+
+### Real Industry Example
+# Parent:
+class Payment:
+    def pay(self):
+        print("Payment Processing")
+# UPI:
+class UPI(Payment):
+    def pay(self):
+        print("UPI Payment")
+# Card:
+class Card(Payment):
+    def pay(self):
+        print("Card Payment")
+
+UPI().pay() # UPI Payment
+Card().pay() # Card Payment -> Same method, Different behavior
+
+# Parent Method Access (Suppose you want both)
+Parent:
+class User:
+    def login(self):
+        print("User Login")
+# Child:
+class Student(User):
+    def login(self):
+        super().login()
+        print("Student Login")
+
+s = Student() # User Login
+s.login() # Student Login
