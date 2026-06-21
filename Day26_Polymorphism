@@ -1,0 +1,83 @@
+Polymorphism in Python - Polymorphism means many forms
+
+Why Was Polymorphism Invented?
+Imagine you're building a payment application
+
+Users can pay using:
+-UPI
+-Credit Card
+-Debit Card
+-Net Banking
+-Wallet
+
+Should the application call:
+-upi_payment()
+-card_payment()
+-wallet_payment()
+-netbanking_payment()
+
+Instead software engineers want: payment.pay()
+One interface -> Multiple behaviors
+
+Poly = Many
+Morphism = Forms
+
+Real Life Example
+You tell: Human → Speak
+Teacher speaks differently
+Doctor speaks differently
+Lawyer speaks differently
+Student speaks differently
+
+Same action: Speak()  # Different behavior -> Polymorphism
+
+## Example
+class Dog:
+    def sound(self):
+        print("Bark")
+class Cat:
+    def sound(self):
+        print("Meow")
+class Cow:
+    def sound(self):
+        print("Moo")
+animals = [Dog(),Cat(),Cow()]
+
+for animal in animals:
+    animal.sound()
+
+### sound() - Same method, Different behavior -> That's Polymorphism
+
+=> Polymorphism allows different objects to respond differently to the same method call, enabling flexible, scalable, and maintainable software design
+                Payment
+                   │
+             pay()
+                   │
+     ┌────────┬────────┬────────┐
+     │        │        │        │
+    UPI      Card    Wallet   NetBanking
+     │        │        │        │
+   pay()    pay()    pay()    pay()
+
+### Real Industry Example - Payment Gateway
+#Parent:
+class Payment:
+    def pay(self):
+        pass
+# UPI:
+class UPI(Payment):
+    def pay(self):
+        print("UPI Payment")
+#Card:
+class Card(Payment):
+    def pay(self):
+        print("Card Payment")
+
+payments = [UPI(),Card(),Wallet()]
+
+for payment in payments:
+    payment.pay()
+
+payment.pay()
+If object is: UPI()
+run: UPI.pay() -> This dynamic behavior is Polymorphism
