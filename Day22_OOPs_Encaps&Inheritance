@@ -582,19 +582,19 @@ Sometimes: add(10,20,30)
 Sometimes: add(10,20,30,40) - Same operation -> Different inputs => Method Overloading
 
 But Here's The Important Part -> Python DOES NOT SUPPORT TRUE METHOD OVERLOADING
+# Method Overloading(adding parameter for same method/function)
 class Demo:
-    def add(self,a,b):
-        print(a+b)
     def add(self,a,b,c):
         print(a+b+c)
-# Create object:
-d = Demo()
-d.add(10,20) # Error
+    def add(self,a,b):
+        print(a+b)
+    
+D = Demo()
+D.add(10,20,30) # TypeError  
 
-# Because Python keeps only: def add(self,a,b,c) -> The second function overwrites the first
-Python Alternative
-
-### Use Default Arguments
+# Because Python keeps only: def add(self,a,b) -> The second function overwrites the first
+Python Alternative for Overloading
+### 1. Use Default Arguments
 class Calculator:
     def add(self,a,b,c=0):
         print(a+b+c)
@@ -602,7 +602,7 @@ obj = Calculator()
 obj.add(10,20) # 30
 obj.add(10,20,30) # 60
 
-### Another Python Alternative -> Using *args
+### 2. Another Python Alternative -> Using *args
 class Calculator:
     def add(self,*numbers):
         print(sum(numbers))
@@ -615,7 +615,7 @@ obj.add(10,20,30,40) # 100 -> This is Python's way of achieving overloading-like
 Method overriding occurs when a child class provides its own implementation of a method already defined in the parent class
 
 Suppose Parent Class says:
-login() # But different child classes want different implementations
+login() # But different child classes want different implementations with login()
 
 # Parent:
 class User:
@@ -626,12 +626,12 @@ class User:
 class Student(User):
     def dashboard(self):
         print("Student Dashboard")
-# Trainer:
+# Trainer
 class Trainer(User):
     def dashboard(self):
         print("Trainer Dashboard")
 
-s1 = Student("Abdhul","abdhul@gmail.com")
+s1 = Student()
 s1.dashboard() # Student Dashboard - Student replaced parent's version -> Method Overriding
 
 t = Trainer()
@@ -651,7 +651,7 @@ dashboard() # with same name -> Python uses child version -> Method Overriding
  Purpose               | Handle Different Inputs | Change Existing Behavior 
  Python Support        | Not True Native Support | Fully Supported          
 
-### Real Industry Example
+### Real-time payment example scenario
 # Parent:
 class Payment:
     def pay(self):
