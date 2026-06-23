@@ -1,0 +1,209 @@
+1. What is OOP and why do modern software applications use it?
+Object-Oriented Programming
+Real-world modeling
+Better code organization
+Reusability
+Scalability
+
+2. What is the difference between a Class and an Object?
+class Student:
+    pass
+s1 = Student()
+
+- Which is Class?
+-> Which is Object?
+- Why do we need Objects?
+
+3. What is a Constructor?
+class Student:
+    def __init__(self,name):
+        self.name = name
+- When does constructor execute?
+- Can a class have multiple constructors in Python?
+-> Why is constructor useful?
+
+4. What is the purpose of self?
+class Student:
+    def display(self):
+        print("Hello")
+
+- What does self represent?
+- Is self a keyword?
+- Can we rename self?
+
+5. Explain Encapsulation using a Banking Application.
+Expected Points:
+- Data protection
+- Controlled access
+- Validation
+- Private attributes
+
+Follow-up: self.__balance -> Why use double underscore?
+
+6. Explain Inheritance with a Student Management System.
+Example:
+User
+ ↓
+Student
+ ↓
+Trainer
+
+- Why inheritance?
+-> What problem does it solve?
+- What is an IS-A relationship?
+
+7. What is the difference between Inheritance and Encapsulation?
+Encapsulation	   Inheritance
+Protect Data   |	Reuse Code
+Control Access |	Extend Functionality
+
+8. Explain Method Overloading and Method Overriding.
+class Student:
+    def login(self):
+
+class Trainer(Student):
+    def login(self):
+
+Which method executes?
+Does Python support true method overloading?
+
+9. Explain Polymorphism with a Payment Gateway Example.
+UPI.pay()
+Card.pay()
+Wallet.pay()
+
+Question: Why can we call: payment.pay() -> for all payment types?
+
+10. Explain Abstraction using an ATM or Mobile App.
+- Hide complexity
+- Show only essential functionality
+
+What is the difference between: Encapsulation and Abstraction
+
+Rapid Fire Round (1 Mark Each) - Try without seeing answers
+1. What are the 4 pillars of OOP?
+2. Can we create an object without a class?
+3. What is super()?
+4. What is method overriding?
+5. What is an abstract class?
+6. Can abstract classes have normal methods?
+7.What is the difference between is-a and has-a relationship?
+8. What is polymorphism in one sentence?
+9. Why is encapsulation important?
+10. What happens if a child class does not implement an abstract method?
+
+1. What are the 4 pillars of OOP?
+ Encapsulation – Protect Data
+ Inheritance – Reuse Code
+ Polymorphism – Same Interface, Different Behavior
+ Abstraction – Hide Complexity
+
+2. Can we create an object without a class? -- No
+Every object in Python is created from a class
+Example:
+class Student:
+    pass
+s1 = Student() # Here s1 is an object of Student
+
+3. What is super()?
+super() is used to access the parent class methods and constructor.
+Example:
+class User:
+    def __init__(self,name):
+        self.name = name
+class Student(User):
+    def __init__(self,name,cgpa):
+        super().__init__(name)
+        self.cgpa = cgpa
+
+4. What is Method Overriding?
+When a child class provides its own implementation of a method already present in the parent class
+Example:
+class User:
+    def dashboard(self):
+        print("User Dashboard")
+
+class Student(User):
+    def dashboard(self):
+        print("Student Dashboard")
+
+5. What is an Abstract Class?
+A class that cannot be instantiated and is used as a blueprint for other classes.
+Example:
+from abc import ABC
+class Payment(ABC):
+    pass
+
+6. Can abstract classes have normal methods? -- Yes
+They can contain:
+Abstract methods
+Normal methods
+Constructors
+
+Example:
+from abc import ABC, abstractmethod
+class User(ABC):
+    def welcome(self):
+        print("Welcome User")
+    @abstractmethod
+    def login(self):
+        pass
+
+7. What is the difference between IS-A and HAS-A relationship?
+IS-A	                HAS-A
+Inheritance	        Composition
+Student IS-A User	  Student HAS-A Laptop
+Car IS-A Vehicle	  Car HAS-A Engine
+Examples:
+class Student(User):
+    pass # IS-A
+
+class Student:
+    def __init__(self):
+        self.laptop = Laptop() # HAS-A
+
+8. What is Polymorphism in one sentence?
+Polymorphism allows the same method to perform different actions depending on the object calling it.
+
+Example: payment.pay()
+Can perform:
+UPI Payment
+Card Payment
+Wallet Payment
+
+9. Why is Encapsulation important?
+Encapsulation protects data from unauthorized modification and ensures business rules are followed through controlled access methods
+Example: account.withdraw(1000)
+instead of
+account.balance = account.balance - 1000
+
+10. What happens if a child class does not implement an abstract method?
+-> Python raises a TypeError and does not allow object creation
+
+Example:
+from abc import ABC, abstractmethod
+class Payment(ABC):
+    @abstractmethod
+    def pay(self):
+        pass
+class UPI(Payment):
+    pass
+u = UPI()
+
+# Output:
+TypeError:
+Can't instantiate abstract class UPI
+with abstract method pay
+
+    Question                                         Answer                                                
+ 4 Pillars                      | Encapsulation, Inheritance, Polymorphism, Abstraction 
+ Object without Class?          | No                                                    
+ super()                        | Calls parent class methods/constructor                
+ Overriding                     | Child replaces parent method                          
+ Abstract Class                 | Blueprint class that cannot be instantiated           
+ Abstract Class Normal Methods? | Yes                                                   
+ IS-A                           | Inheritance                                           
+ HAS-A                          | Composition                                           
+ Polymorphism                   | Same method, different behavior                       
+ Encapsulation                  | Protects and controls data                            
+Child misses abstract method?  | TypeError on object creation                          |
