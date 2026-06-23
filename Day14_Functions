@@ -478,21 +478,29 @@ Lambda Functions add = lambda a, b: a + b print(add(5, 3))
 
  
 Types of Arguments:
-Positional Arguments: Passed in the order of parameters.
-Keyword Arguments: Passed by explicitly naming the parameter
-Default Arguments: Passed at defining of the function
-VARIABLE-LENGTH arguments
-# Positional Arguments
+1. Positional Arguments: Passed in the order of parameters.
+2. Keyword Arguments: Passed by explicitly naming the parameter
+3. Default Arguments: Passing  at defining of the function
+4. VARIABLE-LENGTH arguments/Orbitary args: *args and **kwargs
+
+#1. Positional Arguments
 def sub(q, r):
           return q-r
-sub(10,5)
-          
-5
+sub(10,5) # 5
+
 # Keyword Arguments
-def sub(q,r):
+keyword to define func
+ |
+def Aish(q,r):
           return q-r
-sub(r= 100,q = 5)
--95
+sub(r= 100,q = 5) # -95
+
+def sub(q,r,s):
+          return q-r
+sub(q=100, r=5, s=3) # 95
+sub(r=5, s=3,q=100) # 95
+sub(r= 100, q =5, s=3) # -95
+
 def introduce(name, age):
     return f"{name} is {age} years old."
 
@@ -549,6 +557,31 @@ print(describe_person("Alice", 25))  # Output: Alice, 25 years old, lives in Unk
 print(describe_person(name="Bob", age=30, city="New York"))  # Output: Bob, 30 years old, lives in New York.
 Key Points:
 Default arguments must come after non-default arguments in the function definition. Keyword arguments allow you to pass arguments in any order.
+
+# Default args
+# def sub(q,r,s):
+#           return q,r,s
+# sub(q=100,r =10,s=20)
+
+# Passing default args at function definition
+def sub(q,r=40,s=50):
+          return q,r,s
+sub(q=100) # (100,40,50) - Takes r,s values defaultely
+
+def sub(q,r=40,s=50):
+          return q,r,s
+sub(q=100, r=20,s=5) # (100,20,5) - r,s values will get updated
+
+def Python_Interns(l,k,j):
+          return j,k,l
+Python_Interns(10,20,30) # (10,30,20) - No issue as all are positional
+# Python_Interns(10,k=20,30) # Error-positional argument follows keyword argument
+Python_Interns(10,k=20,l=30) # Fix 1
+# Python_Interns(10,30,k=3) # Error - func got multiple values for argument 'k'
+
+Python_Interns(l=10,k=30,j=10) # (10, 30, 20)
+
+# Python_Interns(j=20,k=100,l=200)
 
 Idi chey ippude:
 Write a function calculate_area(length, width=10) that calculates the area of a rectangle. Test it with and without the width argument.
