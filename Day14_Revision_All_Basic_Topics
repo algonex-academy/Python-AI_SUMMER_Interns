@@ -1,0 +1,292 @@
+Before Interview Ques Let's revise::
+
+### 𝗣𝘆𝘁𝗵𝗼𝗻 𝗙𝗼𝘂𝗻𝗱𝗮𝘁𝗶𝗼𝗻𝘀 𝗥𝗼𝗮𝗱𝗺𝗮𝗽 (𝗕𝗲𝗳𝗼𝗿𝗲 𝗙𝘂𝗻𝗰𝘁𝗶𝗼𝗻𝘀 & 𝗢𝗢𝗣)
+𝑴𝒐𝒅𝒖𝒍𝒆 𝟏: 𝑰𝒏𝒕𝒓𝒐𝒅𝒖𝒄𝒕𝒊𝒐𝒏 𝒕𝒐 𝑷𝒚𝒕𝒉𝒐𝒏
+𝑾𝒉𝒚 𝑷𝒚𝒕𝒉𝒐𝒏?
+- Easy Syntax
+- Readability  
+- AI & Machine Learning             Applications
+- Data Science                       - Netflix
+- Automation                         - Instagram
+- Backend Development                - YouTube
+- Cyber Security                     -  OpenAI
+- Cloud Computing                    - Google
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟮: 𝗗𝗲𝘃𝗲𝗹𝗼𝗽𝗺𝗲𝗻𝘁 𝗘𝗻𝘃𝗶𝗿𝗼𝗻𝗺𝗲𝗻𝘁
+𝐶𝐿𝐼 (𝐶𝑜𝑚𝑚𝑎𝑛𝑑 𝐿𝑖𝑛𝑒 𝐼𝑛𝑡𝑒𝑟𝑓𝑎𝑐𝑒)
+python --version
+python app.py
+pip install pandas
+mkdir project
+cd project
+
+𝗩𝗦 𝗖𝗼𝗱𝗲 𝗜𝗺𝗽𝗼𝗿𝘁𝗮𝗻𝘁 𝗦𝗵𝗼𝗿𝘁𝗰𝘂𝘁𝘀:   
+ Ctrl + S           | Save            
+ Ctrl + /           | Comment         
+ Ctrl + D           | Multi Select    
+ Ctrl + Shift + P   | Command Palette 
+ Ctrl + `           | Terminal        
+ Alt + Up/Down      | Move Line       
+Shift + Alt + Down | Duplicate Line  
+ F5                 | Run Debug       
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟯: 𝗣𝘆𝘁𝗵𝗼𝗻 𝗕𝗮𝘀𝗶𝗰𝘀
+print("Hello World")
+
+Various Print Statements:
+print("Hello")
+print("Python", "AI")
+print("Algonex IT Solution's") # Corrext
+print('Algonex IT Solutions"s ') # Correct
+print('Algonex IT Solutions's') # InCorrect -> print('Algonex IT Solutions/'s') # Try this coorected version
+print('Algonex IT Solutions//'s ') # Correct
+ 
+print("Python", "AI", sep="-") # Python-AI
+
+print("Hello", end=" ")
+print("World") # Hello World
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟰: 𝗞𝗲𝘆𝘄𝗼𝗿𝗱𝘀
+if
+else
+for
+while
+class
+def
+return
+True
+False
+
+# To check
+import keyword
+print(keyword.kwlist)
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟱: 𝗜𝗱𝗲𝗻𝘁𝗶𝗳𝗶𝗲𝗿𝘀
+# Valid:
+student_name
+cgpa
+salary                       Rules:
+# Invalid:        Cannot start with number
+1name             Cannot use keywords
+class             Case Sensitive
+for
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟲: 𝗩𝗮𝗿𝗶𝗮𝗯𝗹𝗲𝘀
+name = "Rahul"
+cgpa = 8.5
+Variables store data
+
+𝗖𝗼𝗻𝘀𝘁𝗮𝗻𝘁𝘀: Python doesn't enforce constants
+PI = 3.14
+MAX_USERS = 100
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟳: 𝗟𝗶𝘁𝗲𝗿𝗮𝗹𝘀
+Integer # 10
+Float # 10.5
+String # "Python"
+Boolean # True, False
+List[], Tuple(), set{}, Dict{'key':'value'}
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟴: 𝗗𝗮𝘁𝗮 𝗧𝘆𝗽𝗲𝘀
+# Numeric: int, float, complex
+# Sequence: str, list, tuple
+# Set - set
+# Mapping: dict
+# Boolean: bool
+
+Check Type: type(100)
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟵: 𝗧𝘆𝗽𝗲 𝗖𝗮𝘀𝘁𝗶𝗻𝗴
+# Implicit
+a = 10
+b = 5.5
+print(a+b)
+
+# Explicit
+int("10")
+float("10")
+str(100)
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟬: 𝗜𝗻𝗽𝘂𝘁𝘀
+name = input("Enter Name: ") # str
+age = int(input("Age: "))
+rating = flaot(input()) # this also possible but to give more clarity to the user we will write like  rating = flaot(input("Enter rating")) 
+all_sem_marks= [95,93,91,90] # list(input("Enter sem_marks")) - ilaa rastham
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟭: 𝗘𝘀𝗰𝗮𝗽𝗲 𝗖𝗵𝗮𝗿𝗮𝗰𝘁𝗲𝗿𝘀
+\n # New Line
+\t # Tab
+\\ # Backslash
+\" # Double Quote
+Example: print("Python\nAI")
+# Output
+Python
+AI
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟮: 𝗢𝗽𝗲𝗿𝗮𝘁𝗼𝗿𝘀
+# Arithmetic
++
+-
+*
+/
+%
+**
+//
+
+# Comparison
+==
+!=
+>
+<
+>=
+<=
+
+# Assignment
+=
++=
+-=
+*=
+
+# Logical
+and
+or
+not
+
+# Membership
+in
+not in
+# Identity
+is
+is not
+
+# Bitwise
+&
+|
+^
+~
+<<
+>>
+
+𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟯: 𝗦𝘁𝗿𝗶𝗻𝗴𝘀
+# Access
+name[0]
+# Slicing
+name[0:4]
+
+# Methods
+upper()
+lower()
+title()
+strip()
+replace()
+split()
+join()
+find()
+count()
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟰: 𝗟𝗶𝘀𝘁𝘀
+# Create
+skills = ["Python","SQL"]
+
+# Operations
+append()
+extend()
+insert()
+remove()
+pop()
+sort()
+reverse()
+copy()
+clear()
+
+# Module 15: Tuples
+data = ("Rahul", 8.5)
+Features:
+Ordered
+Immutable
+
+Methods:
+count()
+index()
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟲: 𝗦𝗲𝘁𝘀
+skills = {"Python", "SQL"}
+# Operations
+add()
+remove()
+discard()
+update()
+
+# Mathematical Operations
+union()
+intersection()
+difference()
+symmetric_difference()
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟳: 𝗗𝗶𝗰𝘁𝗶𝗼𝗻𝗮𝗿𝗶𝗲𝘀
+# Create
+student = {"name":"Rahul","cgpa":8.5}
+
+# Operations
+get()
+keys()
+values()
+items()
+update()
+pop()
+clear()
+copy()
+
+# Nested Dictionaries
+students = {
+    "S101": {
+        "name":"Rahul",
+        "cgpa":8.5
+    }
+}
+
+# 𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟴: 𝗖𝗼𝗻𝗱𝗶𝘁𝗶𝗼𝗻𝗮𝗹 𝗦𝘁𝗮𝘁𝗲𝗺𝗲𝗻𝘁𝘀
+# if
+if cgpa >= 7:
+    print("Eligible")
+
+# if-else
+if cgpa >= 7:
+    print("Eligible")
+else:
+    print("Not Eligible")
+
+# if-elif-else
+if marks >= 90:
+    print("A")
+elif marks >= 75:
+    print("B")
+else:
+    print("C")
+
+# Nested Conditions
+if cgpa >= 7:
+    if skill == "Python":
+        print("Eligible")
+
+## 𝗠𝗼𝗱𝘂𝗹𝗲 𝟭𝟵: 𝗟𝗼𝗼𝗽𝘀
+# For Loop
+for i in range(5):
+    print(i)
+
+# While Loop
+count = 1
+while count <= 5:
+    print(count)
+    count += 1
+
+# Loop Control Statements
+# Break
+break - Exit Loop
+
+# Continue 
+continue - Skip Iteration
+
+# Pass
+pass - Placeholder
+
