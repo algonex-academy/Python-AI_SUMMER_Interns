@@ -81,6 +81,15 @@ class Card:
         print("Card Payment")
 # But there is no guarantee that every future payment class will have a pay() method
 
+Parent says:
+Every Payment -> must have pay()
+Parent does NOT say: How to pay
+Children decide: How to pay
+
+UPI: UPI Logic
+Card: Card Logic
+Wallet: Wallet Logic -> This is abstraction
+
 ### Real Python Example
 # Without Abstraction
 marks = [90,95,80,85]
