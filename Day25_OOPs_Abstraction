@@ -5,7 +5,7 @@ Inheritance -> Reuse Code
 Polymorphism -> One Interface, Multiple Behaviors
 
 Abstraction means hiding implementation details -> But Why do we want to hide implementation details?
-
+Example Scenario:
 When you drive a bike: Do you know how:
 - Fuel Injection Works?
 - Piston Moves?
@@ -16,13 +16,13 @@ Because the bike gives you only:
 - Accelerator
 - Brake
 - Clutch
-- Gear and hides everything else
+- Gear and hides everything else -> this is abstraction
 
 Abstraction says:
 Show only what the user needs
 Hide unnecessary complexity
 
-Real Life Example 1: ATM working chudaama abstraction chudhamaa
+Real Life Example 1: ATM working abstraction chudhamaa
 You see:
 -Withdraw Money
 -Deposit Money
@@ -35,8 +35,7 @@ You don't see:
 -Transaction Tables -> All hidden
 
 As a user:
-I don't want complexity -> I want functionality
-That's exactly why abstraction exists
+I don't want complexity/implementation details -> I just want functionality -> That's exactly why abstraction exists
 
 Encapsulation asks: How do I protect data?
 Inheritance asks: How do I reuse code?
@@ -58,7 +57,7 @@ You don't see:
 
 ### Abstraction is the process of exposing only essential functionality while hiding implementation complexity
 -> Abstraction is the process of hiding implementation complexity and exposing only the essential functionality required by the user
-Abstraction = Define WHAT should happen, not HOW it should happe
+Abstraction -> Define WHAT should happen, not HOW it should happe
 
 Python implements abstraction using: from abc import ABC, abstractmethod
 Where:
@@ -71,7 +70,6 @@ Without abstraction meeru:
 -Signal Routing
 -Network Protocols
 -Battery Algorithms
-
 You would need a telecom engineering degree just to make a call -> Impossible
 
 Step 1: Without Abstraction -> Imagine a payment system
@@ -101,7 +99,7 @@ class Payment(ABC):
     @abstractmethod
     def pay(self):
         pass
-class Payment(ABC) # Payment is abstract -> Cannot create its object
+# class Payment(ABC) # Payment is abstract -> Cannot create its object
 
 Step 3: Implement Child Classes
 # With Abstraction
@@ -136,8 +134,8 @@ u.pay() # UPI Payment Successful
 c = Card()
 c.pay() # Card Payment Successful
  
-Abstraction = Define the rules        Payment
-Child Classes = Implement the rules     │
+Abstraction -> Define the rules        Payment
+Child Classes -> Implement the rules     │
                                   pay() [Abstract]
                                           │
                                 ┌─────────┴─────────┐
