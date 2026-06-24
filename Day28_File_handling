@@ -1,0 +1,123 @@
+Exception Handling in Python
+
+Why Exception Handling Exists:
+Imagine this program:
+num = int(input("Enter Number: "))
+print(100 / num) # 10, 0, BBC
+
+## Should a real application crash because the user entered the wrong value?
+Imagine:
+- Google Pay crashes
+- Instagram crashes
+- Banking App crashes -> Not acceptable
+
+=> An exception is An unexpected event that interrupts normal program execution
+# Examples:
+- Division by Zero
+- Wrong Input Type
+- File Not Found
+- Database Connection Failure
+- API Failure
+
+## Without handling:
+num = int(input("Enter Number: "))
+print(100 / num) # Program may crash
+
+## With handling:
+try:
+    num = int(input("Enter Number: "))
+    print(100 / num)
+except:
+    print("Something Went Wrong")
+
+Try Block
+      ↓
+No Error ?
+      ↓
+Run Normally
+
+Error ?
+      ↓
+Jump to Except Block
+
+## Handling Specific Errors
+try:
+    num = int(input("Enter Number: "))
+    print(100 / num)
+except ZeroDivisionError:
+    print("Cannot Divide By Zero")
+except ValueError:
+    print("Please Enter Numbers Only")
+
+## else Block - Runs only when no exception occurs
+try:
+    num = int(input())
+    print(100/num)
+except:
+    print("Error")
+else:
+    print("Program Executed Successfully")
+
+## finally Block - Always executes
+try:
+    num = int(input())
+except:
+    print("Error")
+finally:
+    print("Program Ended")
+
+## Real-Time Example 1: ATM Withdrawal
+balance = 5000
+try:
+    amount = int(input("Enter Amount: "))
+    if amount > balance:
+        raise Exception("Insufficient Balance")
+    balance -= amount
+    print("Withdraw Successful")
+except Exception as e:
+    print(e)
+
+## Real-Time Example 2 chudhama: Student Login
+try:
+    username = input("Username: ")
+    password = input("Password: ")
+    if username != "admin":
+        raise Exception(
+            "Invalid Username"
+        )
+    print("Login Successful")
+except Exception as e:
+    print(e)
+
+## Custom Exceptions (Companies create their own exceptions)
+class InvalidAgeError(Exception):
+    pass
+
+age = int(input())
+if age < 18:
+    raise InvalidAgeError(
+        "Age Must Be Above 18"
+    )
+
+    Exception            Meaning                
+ ValueError          | Wrong Value Type       
+ ZeroDivisionError   | Divide By Zero         
+ IndexError          | Invalid Index          
+ KeyError            | Missing Dictionary Key 
+ TypeError           | Wrong Data Type        
+ FileNotFoundError   | File Missing           
+ ModuleNotFoundError | Module Missing         
+
+## Interview Questions
+- What is an exception?
+- Difference between syntax error and exception?
+- What is try-except?
+- Difference between except and finally?
+- What is raise keyword?
+- What are custom exceptions?
+- Why is exception handling important in production applications?
+- What happens if exception is not handled?
+- Can a try block have multiple except blocks?
+- Difference between Exception and Error?
+
+File Handling → Modules & Packages → Database Programming → APIs → Automation → FastAPI/Flask → AI Applications
