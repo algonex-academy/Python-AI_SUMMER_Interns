@@ -1,4 +1,7 @@
-Polymorphism in Python - Polymorphism means many forms
+Polymorphism in Python OOPs - Polymorphism means many forms but explain why companies use it??
+
+Poly = Many
+Morphism = Forms
 
 Why Was Polymorphism Invented?
 Imagine you're building a payment application
@@ -19,8 +22,41 @@ Should the application call:
 Instead software engineers want: payment.pay()
 One interface -> Multiple behaviors
 
-Poly = Many
-Morphism = Forms
+# Without Polymorphism:
+if payment_type == "UPI":
+    process_upi()
+
+elif payment_type == "CARD":
+    process_card()
+
+elif payment_type == "WALLET":
+    process_wallet()
+
+As payment methods increase:
+UPI
+Card
+Wallet
+Net Banking
+PayPal
+Crypto
+... ## Code becomes messy
+Instead of:
+process_upi()
+process_card()
+process_wallet()
+
+They want:
+payment.pay()
+One method
+Different behavior -> This is Polymorphism
+
+### Think about a remote control
+You press: Power Button
+TV: Turns ON TV
+AC: Turns ON AC
+Projector: Turns ON Projector
+Same action: Power
+Different behavior -> That's Polymorphism
 
 Real Life Example
 You tell: Human → Speak
@@ -45,6 +81,13 @@ animals = [Dog(),Cat(),Cow()]
 
 for animal in animals:
     animal.sound()
+Ikkada Did Python call:
+dog_sound()
+cat_sound()
+cow_sound() -> No kadaa
+
+It called: sound()
+Same method -> Different behavior
 
 ### sound() - Same method, Different behavior -> That's Polymorphism
 
@@ -61,7 +104,9 @@ for animal in animals:
 
 ### Real Industry Example - Payment Gateway
 #Parent:
-class Payment:
+from abc import ABC, abstractmethod
+class Payment(ABC):
+    @abstractmethod
     def pay(self):
         pass
 # UPI:
@@ -72,12 +117,43 @@ class UPI(Payment):
 class Card(Payment):
     def pay(self):
         print("Card Payment")
+# Wallet:
+class Wallet(Payment):
+    def pay(self):
+        print("Wallet Payment Successful")
 
 payments = [UPI(),Card(),Wallet()]
 
 for payment in payments:
     payment.pay()
+# Output:
+UPI Payment Successful
+Card Payment Successful
+Wallet Payment Successful
 
-payment.pay()
-If object is: UPI()
-run: UPI.pay() -> This dynamic behavior is Polymorphism
+Asalem jarigindi internally??
+Python sees: payment.pay()
+Then asks: What object am I?
+# If object is: UPI()  ->   Run: UPI.pay()
+If object is: Card()    -> Run: Card.pay()
+If object is: Wallet()  -> Run: Wallet.pay()  -> Denne Runtime Polymorphism antaam
+
+Python Special: Duck Typing- Python doesn't care about type -> Python cares about behavior
+class Student:
+    def speak(self):
+        print("Student Speaking")
+
+class Trainer:
+    def speak(self):
+        print("Trainer Speaking")
+# Function:
+def start_talking(person):
+    person.speak()
+
+start_talking(Student()) # Student Speaking
+start_talking(Trainer()) # Trainer Speaking
+
+I don't care what class it is -> If it has speak(), I'll use it anthee -> Duck Typing
+Duck Typing -> If it walks like a duck and quacks like a duck, treat it as a duck
+
+=> Polymorphism is the ability of different objects to respond differently to the same method call
