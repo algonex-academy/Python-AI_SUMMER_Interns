@@ -278,7 +278,7 @@ if True:
 3. NESTED LOOPS (Writing loop iteration in another iteration loop) - The Topic That Separates Beginners from Problem Solvers
 Most students know:
 for i in range(5):
-    print(i) # This is a single loop
+    print(i) # single loop nowhere useful in projects
 
 ### But real software often deals with:
 Multiple Students
@@ -300,7 +300,7 @@ Columns -> Inner Loop
 Syntax:
 for row in range(...):
     for col in range(...):
-
+# Example:
 for i in range(3):
     for j in range(2):
         print(i,j)
@@ -378,14 +378,16 @@ for order,products in orders.items():
     print(order)
     for product in products:
         print("  ",product)
-# Output:
-ORD001
-   Laptop
-   Mouse
 
-ORD002
-   Mobile
-   Headphones
+## Using List
+orders=[
+    ["product A","product B"],
+    ["product C","oduct D"]
+]
+for i in  range(len(orders)):
+    print("order",i+1)
+    for product in orders[i]:
+        print(" ",product)
 
 ### Real-Time Example 3: Employee Management
 Companyloo:
@@ -432,18 +434,18 @@ for student in students:
 
 skills = ["Python", "SQL", "AI"]
 for skill in skills:
-
     if skill == "Python":
         print("AI Eligible")
+        continue
 
-## Most Common Use Case: Matrix
-matrix = [
+## Most Common Use Case: Matrix Pattern Printing
+matrix = [               
     [1,2,3],          1 2 3
     [4,5,6],          4 5 6
     [7,8,9] ]         7 8 9
-# Access every element:
+# Access every element
 for row in matrix:
-    for value in row:
+    for value in row: # row =[1,2,3]
         print(value)
 # output
 1
@@ -451,9 +453,9 @@ for row in matrix:
 ..
 9
 
-# Pattern Programming
-for row in range(5):                               * * * * *
-    for col in range(5):                           * * * * *
+# Python Pattern Programming
+for row in range(5):                             * * * * *
+    for col in range(5):                         * * * * *
           print("*",end=" ")                     * * * * *
     print()                                      * * * * *
 # Outer Loop: Rows                               * * * * *
@@ -467,11 +469,10 @@ for i in range(1,6):                           *
                                                * * * * *
 # Pattern 3: Reverse Triangle
 for row in range(5,0,-1):                      * * * * *
-    for col in range(row):                     * * * * 
-    for col in range(row):                     * * *
-        print("*", end=" ")                    * * 
-    print()                                    *           
-                                               
+    for col in range(row):                     * * * *            
+        print("*", end=" ")                    * * *
+    print()                                    * * 
+                                               *                                                         
 # Pattern 4: Number Triangle                                           
 for row in range(1,6):                        1
     for col in range(1,row+1):                1 2 
