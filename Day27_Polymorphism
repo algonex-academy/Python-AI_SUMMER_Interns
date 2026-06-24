@@ -1,7 +1,7 @@
 Polymorphism in Python OOPs - Polymorphism means many forms but explain why companies use it??
 
-Poly = Many
-Morphism = Forms
+Poly -> Many
+Morphism -> Forms
 
 Why Was Polymorphism Invented?
 Imagine you're building a payment application
@@ -14,13 +14,13 @@ Users can pay using:
 -Wallet
 
 Should the application call:
--upi_payment()
--card_payment()
--wallet_payment()
--netbanking_payment()
+- upi_payment()
+- card_payment()
+- wallet_payment()
+- netbanking_payment()
 
 Instead software engineers want: payment.pay()
-One interface -> Multiple behaviors
+polymorphism = One interface -> Multiple behaviors
 
 # Without Polymorphism:
 if payment_type == "UPI":
@@ -32,31 +32,24 @@ elif payment_type == "CARD":
 elif payment_type == "WALLET":
     process_wallet()
 
-As payment methods increase:
+As payment methods increase:   
 UPI
 Card
 Wallet
 Net Banking
 PayPal
 Crypto
-... ## Code becomes messy
-Instead of:
-process_upi()
-process_card()
-process_wallet()
+... ## Code becomes complex/messy leads to more storage and time complexicity
+Instead of: process_upi(), process_card(), process_wallet()...
 
-They want:
-payment.pay()
-One method
-Different behavior -> This is Polymorphism
+Developers want: payment.pay() # One method -> Different behavior -> This is Polymorphism
 
 ### Think about a remote control
 You press: Power Button
 TV: Turns ON TV
 AC: Turns ON AC
 Projector: Turns ON Projector
-Same action: Power
-Different behavior -> That's Polymorphism
+Same action: Power (Different behavior -> That's Polymorphism)
 
 Real Life Example
 You tell: Human → Speak
@@ -78,9 +71,9 @@ class Cow:
     def sound(self):
         print("Moo")
 animals = [Dog(),Cat(),Cow()]
-
 for animal in animals:
     animal.sound()
+
 Ikkada Did Python call:
 dog_sound()
 cat_sound()
@@ -91,18 +84,17 @@ Same method -> Different behavior
 
 ### sound() - Same method, Different behavior -> That's Polymorphism
 
-=> Polymorphism allows different objects to respond differently to the same method call, enabling flexible, scalable, and maintainable software design
-                Payment
+=> Polymorphism allows different objects to respond differently to the same method/function call, enabling flexible, scalable, and maintainable software design
+                Payment - Parent Class
                    │
-             pay()
+                 pay()  - Main method to use across all classes
                    │
      ┌────────┬────────┬────────┐
-     │        │        │        │
     UPI      Card    Wallet   NetBanking
      │        │        │        │
    pay()    pay()    pay()    pay()
 
-### Real Industry Example - Payment Gateway
+### Real-time Example - Payment Gateway (Abstraction+polymorphism)
 #Parent:
 from abc import ABC, abstractmethod
 class Payment(ABC):
@@ -123,7 +115,6 @@ class Wallet(Payment):
         print("Wallet Payment Successful")
 
 payments = [UPI(),Card(),Wallet()]
-
 for payment in payments:
     payment.pay()
 # Output:
@@ -132,13 +123,12 @@ Card Payment Successful
 Wallet Payment Successful
 
 Asalem jarigindi internally??
-Python sees: payment.pay()
-Then asks: What object am I?
+Python sees: payment.pay() -> Then asks: What object am I?
 # If object is: UPI()  ->   Run: UPI.pay()
 If object is: Card()    -> Run: Card.pay()
 If object is: Wallet()  -> Run: Wallet.pay()  -> Denne Runtime Polymorphism antaam
 
-Python Special: Duck Typing- Python doesn't care about type -> Python cares about behavior
+Python Special Duck Typing - Python doesn't care about type -> It cares about behavior
 class Student:
     def speak(self):
         print("Student Speaking")
