@@ -160,7 +160,7 @@ print("Odd Count:", odd)
 print("Even Sum:", even_sum)
 print("Odd Sum:", odd_sum)
 
-Q8. String Analyzer (5 Marks) - Take a sentence
+Q8. String Analyzer - Take a sentence
 Print:
 Total Characters
 Total Words
