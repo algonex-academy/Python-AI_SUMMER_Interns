@@ -1,0 +1,141 @@
+ALGONEX IT SOLUTIONS
+Python Hiring Assessment – Level 1 - (Python Basics to Functions)
+Duration: 90 Minutes
+Passing Criteria: 70+
+
+Terms and Conditions:
+1. Students should not use AI, Google, notes, or previous code during this assessment
+2. Objective is to measure whether they can solve problems independently, because that's the skill interviewers evaluate in coding rounds
+
+Section A – Python Fundamentals (20 Marks)
+Q1. Explain the difference between List, Tuple, Set, and Dictionary with one real-time use case for each
+
+Q2. What will be the output?
+a = [10, 20, 30]
+b = a
+b.append(40)
+
+print(a)
+print(b)
+
+Q3. Difference between == and is in Python with an example
+Q4. What is the difference between break, continue, and pass? Write one example for each
+Q5. Explain mutable and immutable data types with examples
+
+Section B – Hands-on Coding
+Q6. Student Grade Calculator
+Take:
+Student Name
+5 Subject Marks
+Calculate: Total, Average, Grade
+
+Rules:
+90+ -> A
+75–89 -> B
+60–74 -> C
+Below 60 -> Fail
+
+Q7. Even & Odd Analyzer - Take a list of numbers from the user
+Print:
+Total Even Numbers
+Total Odd Numbers
+Sum of Even Numbers
+Sum of Odd Numbers
+
+Q8. String Analyzer (5 Marks) - Take a sentence
+Print:
+Total Characters
+Total Words
+Total Vowels
+Total Consonants
+
+Q9. Unique Skills Finder
+student1 = {"Python","SQL","Excel"}
+student2 = {"Python","AI","Power BI"}
+Print:
+Common Skills
+Unique Skills
+All Skills
+
+Q10. Dictionary Search
+Create:
+students = {
+    101:"Rahul",
+    102:"Anu",
+    103:"Kiran"
+}
+Ask user for Roll Number
+If found: Student Found
+Else: Student Not Found
+
+Section C – Loops & Logic
+Q11. Print Prime Numbers between 1 and 100
+Q12. Multiplication Table Generator
+
+Generate tables from: 1 to 10
+# using nested loops
+
+Q13. Student Attendance Report
+Students:
+students = [
+    "Rahul",
+    "Anu",
+    "Kiran"
+]
+Ask Present/Absent
+Print:
+Attendance Report
+Present
+Absent
+Total Present
+Total Absent
+
+Section D – Functions
+Q14. Create a function to calculate EMI
+Formula:EMI = Loan Amount / Months
+Parameters: loan, months, Return EMI
+
+Q15. Create a function to validate email
+Rules:
+Must contain: @
+Return: Valid /Invalid
+
+Q16. Build a Mini Calculator using Functions
+Operations:
+Addition
+Subtraction
+Multiplication
+Division
+## Use separate functions
+
+Q17. Employee Salary Calculator 
+Create a function:
+calculate_salary()
+Inputs: Basic Salary
+
+Calculate:
+HRA = 20%
+DA = 10%
+Gross Salary ## Return Gross Salary
+
+18. Print Inverted Triangle pattern with *
+
+Bonus Challenge: Mini Student Management System
+Menu:
+1 Add Student
+2 View Students
+3 Search Student
+4 Exit
+
+Use:
+Lists
+Dictionaries
+Loops
+Functions
+
+Score                         Performance                                           
+ 90–100   | Ready for internships and coding interviews           
+ 80–89    | Strong foundation; minor improvements needed          
+ 70–79    | Good understanding but needs more coding practice     
+ 50–69    | Knows concepts but struggles with implementation      
+ Below 50 | Must strengthen Python fundamentals before interviews 
