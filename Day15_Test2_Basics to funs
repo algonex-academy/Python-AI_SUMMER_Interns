@@ -9,18 +9,88 @@ Terms and Conditions:
 
 Section A – Python Fundamentals (20 Marks)
 Q1. Explain the difference between List, Tuple, Set, and Dictionary with one real-time use case for each
+ Data Type    Ordered                Mutable     Duplicates         Real-Time Example 
+ List       |  Yes               |  Yes   |  Yes           | Shopping Cart     
+ Tuple      |  Yes               |  No    |  Yes           | GPS Coordinates   
+ Set        |  No                |  Yes   |  No            | Unique Skills     
+ Dictionary |  Yes (Python 3.7+) |  Yes   | Keys  Values  | Student Database  
+
 
 Q2. What will be the output?
 a = [10, 20, 30]
 b = a
 b.append(40)
 
-print(a)
-print(b)
+print(a) # [10, 20, 30, 40]
+print(b) # [10, 20, 30, 40] ->  Reason: a and b reference the same list object
 
 Q3. Difference between == and is in Python with an example
+a = [1,2,3]
+b = [1,2,3]
+print(a == b) # True
+print(a is b) # False
+
+== → Compares values.
+is → Compares memory locations (object identity)
+
 Q4. What is the difference between break, continue, and pass? Write one example for each
+break
+for i in range(5):
+    if i == 3:
+        break
+    print(i)
+# Output
+0
+1
+2
+
+# continue
+for i in range(5):
+    if i == 3:
+        continue
+    print(i)
+
+# Output
+0
+1
+2
+4
+
+# pass
+for i in range(5):
+    if i == 3:
+        pass
+    print(i)
+# Output
+0
+1
+2
+3
+4
+
 Q5. Explain mutable and immutable data types with examples
+# Mutable
+nums = [10,20]
+nums.append(30)
+print(nums) # [10,20,30]
+
+Examples:
+List
+Set
+Dictionary
+
+# Immutable
+name = "Python"
+
+name = name + " AI"
+
+print(name) # Python AI
+
+Examples:
+int
+float
+string
+tuple
 
 Section B – Hands-on Coding
 Q6. Student Grade Calculator
@@ -35,12 +105,60 @@ Rules:
 60–74 -> C
 Below 60 -> Fail
 
+# Code will be
+name = input("Enter Student Name: ")
+
+marks = []
+
+for i in range(5):
+    mark = int(input(f"Enter Subject {i+1} Marks: "))
+    marks.append(mark)
+
+total = sum(marks)
+average = total / 5
+
+if average >= 90:
+    grade = "A"
+elif average >= 75:
+    grade = "B"
+elif average >= 60:
+    grade = "C"
+else:
+    grade = "Fail"
+
+print("\nStudent:", name)
+print("Total:", total)
+print("Average:", average)
+print("Grade:", grade)
+
 Q7. Even & Odd Analyzer - Take a list of numbers from the user
 Print:
 Total Even Numbers
 Total Odd Numbers
 Sum of Even Numbers
 Sum of Odd Numbers
+
+# code will be
+nums = list(map(int, input("Enter Numbers: ").split()))
+
+even = 0
+odd = 0
+even_sum = 0
+odd_sum = 0
+
+for num in nums:
+
+    if num % 2 == 0:
+        even += 1
+        even_sum += num
+    else:
+        odd += 1
+        odd_sum += num
+
+print("Even Count:", even)
+print("Odd Count:", odd)
+print("Even Sum:", even_sum)
+print("Odd Sum:", odd_sum)
 
 Q8. String Analyzer (5 Marks) - Take a sentence
 Print:
@@ -49,6 +167,22 @@ Total Words
 Total Vowels
 Total Consonants
 
+# Your code will be
+sentence = input("Enter Sentence: ")
+vowels = "aeiouAEIOU"
+vowel_count = 0
+consonant_count = 0
+for ch in sentence:
+    if ch.isalpha():
+        if ch in vowels:
+            vowel_count += 1
+        else:
+            consonant_count += 1
+print("Characters:", len(sentence))
+print("Words:", len(sentence.split()))
+print("Vowels:", vowel_count)
+print("Consonants:", consonant_count)
+
 Q9. Unique Skills Finder
 student1 = {"Python","SQL","Excel"}
 student2 = {"Python","AI","Power BI"}
@@ -56,6 +190,12 @@ Print:
 Common Skills
 Unique Skills
 All Skills
+
+# student1 = {"Python","SQL","Excel"}
+student2 = {"Python","AI","Power BI"}
+print("Common Skills:", student1 & student2)
+print("Unique Skills:", student1 ^ student2)
+print("All Skills:", student1 | student2)
 
 Q10. Dictionary Search
 Create:
@@ -68,12 +208,41 @@ Ask user for Roll Number
 If found: Student Found
 Else: Student Not Found
 
+# Your code will be
+students = {
+    101:"Rahul",
+    102:"Anu",
+    103:"Kiran"
+}
+roll = int(input("Enter Roll Number: "))
+if roll in students:
+    print("Student Found:", students[roll])
+else:
+    print("Student Not Found")
+
 Section C – Loops & Logic
 Q11. Print Prime Numbers between 1 and 100
+
+# Your code will be
+for num in range(2,101):
+    prime = True
+    for i in range(2,num):
+        if num % i == 0:
+            prime = False
+            break
+    if prime:
+        print(num,end=" ")
+
 Q12. Multiplication Table Generator
 
 Generate tables from: 1 to 10
 # using nested loops
+
+# Your code will be
+for table in range(1,11):
+    print(f"\nTable of {table}")
+    for i in range(1,11):
+        print(f"{table} x {i} = {table*i}")
 
 Q13. Student Attendance Report
 Students:
@@ -90,15 +259,53 @@ Absent
 Total Present
 Total Absent
 
+# students = [
+
+    "Rahul",
+    "Anu",
+    "Kiran"
+
+]
+
+present = []
+absent = []
+
+for student in students:
+    status = input(f"{student} (P/A): ").upper()
+    if status == "P":
+        present.append(student)
+    else:
+        absent.append(student)
+print("\nAttendance Report")
+print("Present:",present)
+print("Absent:",absent)
+print("Total Present:",len(present))
+print("Total Absent:",len(absent))
+
 Section D – Functions
 Q14. Create a function to calculate EMI
 Formula:EMI = Loan Amount / Months
 Parameters: loan, months, Return EMI
 
+# Code is 
+def calculate_emi(loan, months):
+    return loan / months
+loan = float(input("Loan Amount: "))
+months = int(input("Months: "))
+print("EMI:", calculate_emi(loan, months))
+
 Q15. Create a function to validate email
 Rules:
 Must contain: @
 Return: Valid /Invalid
+
+# Your code is 
+def validate_email(email):
+    if "@" in email and "." in email:
+        return "Valid"
+    return "Invalid"
+email = input("Enter Email: ")
+print(validate_email(email))
 
 Q16. Build a Mini Calculator using Functions
 Operations:
@@ -107,6 +314,27 @@ Subtraction
 Multiplication
 Division
 ## Use separate functions
+
+# Your code is 
+def add(a,b):
+    return a+b
+
+def sub(a,b):
+    return a-b
+
+def mul(a,b):
+    return a*b
+
+def div(a,b):
+    return a/b
+
+a = int(input("First Number: "))
+b = int(input("Second Number: "))
+
+print("Addition:", add(a,b))
+print("Subtraction:", sub(a,b))
+print("Multiplication:", mul(a,b))
+print("Division:", div(a,b))
 
 Q17. Employee Salary Calculator 
 Create a function:
@@ -117,6 +345,15 @@ Calculate:
 HRA = 20%
 DA = 10%
 Gross Salary ## Return Gross Salary
+
+# Your code is 
+def calculate_salary(basic):
+    hra = basic * 0.20
+    da = basic * 0.10
+    gross = basic + hra + da
+    return gross
+salary = float(input("Basic Salary: "))
+print("Gross Salary:", calculate_salary(salary))
 
 18. Print Inverted Triangle pattern with *
 
@@ -132,6 +369,45 @@ Lists
 Dictionaries
 Loops
 Functions
+
+# Your code is 
+students = []
+
+def add_student():
+    name = input("Enter Student Name: ")
+    students.append(name)
+
+def view_students():
+    if students:
+        print("\nStudent List")
+        for student in students:
+            print(student)
+    else:
+        print("No Students Available")
+
+def search_student():
+    name = input("Enter Name to Search: ")
+    if name in students:
+        print("Student Found")
+    else:
+        print("Student Not Found")
+while True:
+    print("\n1.Add Student")
+    print("2.View Students")
+    print("3.Search Student")
+    print("4.Exit")
+    choice = input("Enter Choice: ")
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        view_students()
+    elif choice == "3":
+        search_student()
+    elif choice == "4":
+        print("Thank You")
+        break
+    else:
+        print("Invalid Choice")
 
 Score                         Performance                                           
  90–100   | Ready for internships and coding interviews           
