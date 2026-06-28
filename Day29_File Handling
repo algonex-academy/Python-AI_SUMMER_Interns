@@ -1,10 +1,10 @@
 File Handling in Python
 
 Why File Handling?
-Until now: name = "Rahul" # Data lives in RAM
+Until now: name = "BalajiNBKR" # Data lives in RAM
 Malli When program closes: Data Lost
 
-## Real applications need:
+## Real applications need: (CRUD)
 - Store Data
 - Read Data
 - Update Data
@@ -22,24 +22,71 @@ Real Life Example
 Imagine Instagram -> User creates a post
 
 If data stays only in variables: post = "Hello World"
-After closing application: Post Gone
+After closing application: Post Gone # Because variables are stored in RAM (temporary memory)
 Not acceptable -> Need permanent storage
 
+The Problem: Imagine you're building a Student Management System
+A student registers
+Name : Jaya Krishna
+Age  : 22
+Course : Python
+
+You store it like this:
+student = {
+    "name": "Jaya Krishna",
+    "age": 22,
+    "course": "Python"
+}
+
+Everything works, But when you close the program... -> Student Record Lost 
+Is that acceptable? -> Comapnylu user data loss cheskovu kadaa
+
+
+
 ## File antee enti?
-A file is simply: A container for storing data permanently
+A file is simply a container for storing data/information permanently
 
 Examples:
 students.txt
 data.csv
 marks.json
 resume.pdf
+sales.xlsx
 
-## Opening a File
-file = open(
-    "students.txt",
-    "r"
-)
+### Imagine WhatsApp
+You send: Hello
+If WhatsApp stores it only in variables: message = "Hello"
+The moment the server restarts:
+All Messages Lost -> Impossible
+Instead, WhatsApp stores messages inside databases/files -> That's file handling
 
+Memory vs File
+## Variables
+name = "Sumanth"
+Stored in: RAM: Temporary
+
+## File: students.txt
+Stored in: Hard Disk / SSD # Permanent
+
+Variables                            File
+    |                                 |
+Temporary Memory (RAM)       Permanent Storage (Disk)
+
+Python File Lifecycle: Every file operation has 4 steps
+Open File
+      |
+Read / Write
+      |
+Save Changes
+      |
+Close File
+
+Imagine Intern_students.txt fileloo mee names anni unnay:
+## Step-1: Opening a File
+file = open("Intern_students.txt","r")
+-> open(): Open a file
+-> Intern_students.txt: Which file?
+-> "r": Open for reading
 
 ## File Modes
  Mode       Meaning         
@@ -51,15 +98,13 @@ file = open(
  a+   | Append + Read   
 
 ## Writing Data
-file = open(
-    "students.txt",
-    "w"
-)
+file = open("Intern_students.txt","w")
 
 file.write(                  Output:
-    "Shaik Abdul"                  students.txt
+    "Shaik Abdul"                  Intern_students.txt
 )                                  Shaik Abdul
-file.close()
+file.close() 
+# Shaik Abdul is output Because: Write Mode-overwrites existing content
 
 ## Reading Data
 file = open(
@@ -75,10 +120,10 @@ file = open(
     "students.txt",
     "a"
 )
-file.write(
-    "\nAnu"
-)
+file.write("\nAnu")
 file.close()
+# Nothing removed
+Append means: Add New Data
 
 ## Pynavi normal kaani ippudu Best Practice: with Statement`tho chudham
 # Aviod of writing like this
@@ -89,13 +134,22 @@ file = open(
 data = file.read()
 file.close()
 
-# Company Projectsloo ivee vadtham
-with open(
-    "data.txt",
-    "r"
-) as file:
+## Students forget: file.close()
+If file isn't closed: Data may not be written properly and ikkada Resources remain occupied
+
+# Andukee Company Projectsloo ivee vadtham
+# Old method
+file = open("students.txt","r")
+data = file.read()
+file.close()
+
+# Optimized amd company's using method
+with open("data.txt","r") as file:
     data = file.read()
     print(data) # Automatically closes file
+
+### Python automatically closes the file, this is called a "Context Manager"
+This is how professionals write file-handling code
 
 # Reading Line by Line
 with open(
@@ -105,3 +159,180 @@ with open(
     for line in file:
         print(line)
 
+### Reading Methods
+with open("skills.txt","r") as file:
+    print(file.read())
+# Output
+Python
+SQL
+AI # Reads everything
+
+# readline()
+with open("skills.txt","r") as file:
+    print(file.readline())
+
+# Output
+Python
+Only one line
+
+# readlines()
+with open("skills.txt","r") as file:
+    print(file.readlines())
+
+# Output
+[
+    "Python\n",
+    "SQL\n",
+    "AI"
+] # Returns a list
+
+## Interview Questions chudnadi
+1. What is file handling?
+2. Why do we need file handling
+3. Difference between RAM and file storage
+4. Difference between r, w, and a modes?
+5. Why is with open() preferred over open()?
+6. Difference between read(), readline(), and readlines()?
+7. What happens if you open a non-existent file in r mode?
+8. Why should files be closed?
+9. What exception is raised when a file is not found?
+10. What is a context manager in Python?
+
+### Mini Project: Student Record Management System (Last time chesina projectki advancement)
+Build a console application with the following features:
+1. Add a student
+2. View all students
+3. Search a student by name
+4. Count the total number of students
+5. Save all records to students.txt
+6. Handle file-not-found errors gracefully
+7. Use with open() for all file operations
+
+# This project combines:
+- Variables
+- Input/Output
+- Conditions
+- Loops
+- Functions
+- Exception Handling
+- File Handling
+
+## Project Structure
+Student Management System
+│
+├── students.txt
+└── main.py
+
+## Step 1: Add Student ( Logic anamaata 28 June Localhost eventloo Azar Voice agent created kadaa aa flow)
+User enters
+   |
+Name
+ |
+Course
+ |
+CGPA
+ |
+Save into students.txt
+
+def add_student():
+    name = input("Enter Student Name : ")
+    course = input("Enter Course : ")
+    cgpa = input("Enter CGPA : ")
+    with open("students.txt", "a") as file:
+        file.write(f"{name},{course},{cgpa}\n")
+    print("\nStudent Added Successfully.\n")
+
+## Step 2: View Students chedhaama
+Open File
+    |
+Read every line
+    |
+Display nicely
+
+def view_students():
+    try:
+        with open("students.txt", "r") as file:
+            data = file.readlines()
+            if len(data) == 0:
+                print("\nNo Student Records Dorakaledhu.\n")
+                return
+            print("\n------ STUDENT RECORDS chudhama fokls ------")
+            
+for student in data:
+                name, course, cgpa = student.strip().split(",")
+                print(f"Name   : {name}")
+                print(f"Course : {course}")
+                print(f"CgPA   : {cgpa}")
+                print("-"*30)
+    except FileNotFoundError:
+        print("\nstudents.txt does not exis\n")
+
+## Step 3: Search Student
+Take Name
+   |
+Read Every Record
+  |
+Compare
+  |
+Display if Found
+
+def search_student():
+    search = input("Enter Student Name : ")
+    found = False
+    try:
+        with open("students.txt", "r") as file:
+            for student in file:
+                name, course, cgpa = student.strip().split(",")
+                if name.lower() == search.lower():
+                    print("\nStudent Found")
+                    print(f"Name   : {name}")
+                    print(f"Course : {course}")
+                    print(f"CGPA   : {cgpa}")
+                    found = True
+                    break
+
+            if not found:
+                print("\nStudent Kanipiyaledhu")
+
+    except FileNotFoundError:
+        print("\nFile kanipiyaledhu")
+
+## Step 4: Count Students
+Open File
+|
+Read Lines
+  | 
+Count Lines
+
+def count_students():
+    try:
+        with open("students.txt", "r") as file:
+            students = file.readlines()
+            print("\nTotal Students :", len(students))
+
+    except FileNotFoundError:
+        print("\nFile Not found mann")
+
+## Step 5: Main Menu
+while True:
+    print("\n==STUDENT MANAGEMENT SYSTEM Build cheyandi Intern/SPARK folkss ====")
+    print("1. Add Student")
+    print("2. View Students")
+    print("3. Search Student")
+    print("4. Count Students")
+    print("5. Exit")
+
+    choice = input("\nEnter Choice : ")
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        view_students()
+    elif choice == "3":
+        search_student()
+    elif choice == "4":
+        count_students()
+    elif choice == "5":
+        print("\nThank You")
+        break
+    else:
+        print("\nInvalid Choice")
