@@ -56,12 +56,12 @@ return
 
 LCDG Track
 L -> Lambda
-C ->? Comprehensions
-D ->? Decorators
+C -> Comprehensions
+D -> Decorators
 G -> Generators
 
 ROADMAP YOU SHOULD FOLLOW Algonex Python learners:
-1. Lambda
+1. Lambda(map(), filter(), reduce())
        ↓
 2. List Comprehension
        ↓
@@ -71,25 +71,35 @@ ROADMAP YOU SHOULD FOLLOW Algonex Python learners:
        ↓
 5. Generator Expressions
        ↓
-6. Generators
+6. Generators (yield)
        ↓
-7. Constructors
+7. Constructors( __init__)
        ↓
-8. Decorators
+8. Decorators (@)
 
-1. LAMBDA FUNCTIONS:
+1. LAMBDA FUNCTIONS
+Syntax:
 lambda parameters : expression
+Example:
 square = lambda x: x*x
 print(square(5))
 
 add = lambda a,b:a+b
 print(add(10,20))
+# Lambda - It is a quick, small and ananymous(Unknown means not defined like def) function to deal to sequence of values
 
 Mostly used with chusam kadaa notesloo:
 map()
 filter()
-sort()
-data pipelines
+sort()/reduce()
+
+1.map() - Function which relates the expression to the sequence of values using lambda
+O = [10,50,40,5,6,20]
+# print(O+10) # TypeError
+print(O+[10,30]) # [10, 50, 40, 5, 6, 20, 10, 30]
+print(list(map(lambda z:z+10, O))) # [20, 60, 50, 15, 16, 30]
+
+2. filter() - 
 
 2. LIST COMPREHENSION - 
 Syntax raskondi: [expression for item in iterable]
