@@ -93,16 +93,11 @@ numbers = [1,2,3,4]
 result = list(map(lambda x: x*x, numbers))
 print(result) # [1,4,9,16]
 
-LEVEL 6 — FILTER FUNCTION: Keep only matching data
+LEVEL 6 — FILTER FUNCTION: where function Keep only matching data
 numbers = [1,2,3,4,5,6]
-
-result = list(
-    filter(
-        lambda x: x % 2 == 0,
-        numbers
-    )
-)
+result = list(filter(lambda x: x % 2 == 0,numbers))
 print(result)
+
 # General way of writing Fucntions:
 Ex1: emails = ["user1@algonex.com", "invalid",1,343434, "user2@domain.com","Nelamalli@algonex.com", "no_at_sign"]
 if '@' in 'Prathi@bha':
@@ -128,10 +123,7 @@ for i in emails:
 LEVEL 7 — REDUCE: Combining values
 from functools import reduce
 numbers = [1,2,3,4]
-result = reduce(
-    lambda a,b: a+b,
-    numbers
-)
+result = reduce(lambda a,b: a+b,numbers)
 print(result)
 
 1. Arbitrary Arguments (*args) - Suppose company sends variable employee count
