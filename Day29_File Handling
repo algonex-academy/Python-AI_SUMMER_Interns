@@ -1,16 +1,16 @@
 File Handling in Python
 
 Why File Handling?
-Until now: name = "BalajiNBKR" # Data lives in RAM
-Malli When program closes: Data Lost
+Until now: name = "BalajiNBKR" # Data lives in RAM for temparory purpose
+# Malli When program closes: Data Lost
 
-## Real applications need: (CRUD)
-- Store Data
+## Real applications uses (CRUD-Create, read, update, delete)
+- Store Data(create)
 - Read Data
 - Update Data
 - Delete Data
 
-# Examples:
+# Realtime Examples:
 Student Records
 Resume Data
 Attendance Reports
@@ -21,13 +21,13 @@ Bank Transactions
 Real Life Example
 Imagine Instagram -> User creates a post
 
-If data stays only in variables: post = "Hello World"
+If data stays only in variables: post = "Hello my Insta Family"
 After closing application: Post Gone # Because variables are stored in RAM (temporary memory)
 Not acceptable -> Need permanent storage
 
 The Problem: Imagine you're building a Student Management System
 A student registers
-Name : Jaya Krishna
+Name : 'Jaya Krishna'
 Age  : 22
 Course : Python
 
@@ -39,13 +39,12 @@ student = {
 }
 
 Everything works, But when you close the program... -> Student Record Lost 
-Is that acceptable? -> Comapnylu user data loss cheskovu kadaa
+Is that acceptable? -> Comapanylu user data loss cheskovu kadaa
 
 
 
 ## File antee enti?
-A file is simply a container for storing data/information permanently
-
+A file is simple container for storing data/information permanently
 Examples:
 students.txt
 data.csv
@@ -62,24 +61,23 @@ Instead, WhatsApp stores messages inside databases/files -> That's file handling
 
 Memory vs File
 ## Variables
-name = "Sumanth"
-Stored in: RAM: Temporary
+name = "Sumanth" # Stored in RAM-Temporary
 
-## File: students.txt
-Stored in: Hard Disk / SSD # Permanent
+## File: SPARK.txt
+Stored in: Hard Disk/SSD # Permanent
 
 Variables                            File
     |                                 |
 Temporary Memory (RAM)       Permanent Storage (Disk)
 
 Python File Lifecycle: Every file operation has 4 steps
-Open File
+1. Open File
       |
-Read / Write
+2. Read / Write
       |
-Save Changes
+3. Save Changes
       |
-Close File
+4. Close File
 
 Imagine Intern_students.txt fileloo mee names anni unnay:
 ## Step-1: Opening a File
