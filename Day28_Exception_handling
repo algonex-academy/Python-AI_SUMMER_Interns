@@ -1,4 +1,4 @@
-Exception Handling in Python
+Exception/Error Handling in Python
 
 Why Exception Handling Exists:
 Imagine this program:
@@ -95,21 +95,20 @@ except Exception:
 ## Custom Exceptions (Companies create their own exceptions)
 class InvalidAgeError(Exception):
     pass
-
-age = int(input())
-if age < 18:
-    raise InvalidAgeError(
-        "Age Must Be Above 18"
-    )
+    age = int(input())
+    if age < 18:
+        raise InvalidAgeError(
+            "Age Must Be Above 18")
 
     Exception            Meaning                
- ValueError          | Wrong Value Type       
+ ValueError          | Wrong Value Type   
+ NameError           | Variable not defined 
  ZeroDivisionError   | Divide By Zero         
  IndexError          | Invalid Index          
  KeyError            | Missing Dictionary Key 
  TypeError           | Wrong Data Type        
  FileNotFoundError   | File Missing           
- ModuleNotFoundError | Module Missing         
+ ModuleNotFoundError | Module Missing....       
 
 ## Interview Questions
 - What is an exception?
