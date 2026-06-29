@@ -86,7 +86,7 @@ print(square(5))
 
 add = lambda a,b:a+b
 print(add(10,20))
-# Lambda - It is a quick, small and ananymous(Unknown means not defined like def) function to deal to sequence of values
+# Lambda - It is a quick, small and anonymous (Unknown means not defined like def) function to deal to sequence of values
 
 Mostly used with chusam kadaa notesloo:
 map()
