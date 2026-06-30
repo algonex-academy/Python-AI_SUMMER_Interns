@@ -1,0 +1,184 @@
+Python Modules & Packages
+
+Suppose You Write Everything in One File
+Imagine you're building a Student Management System -Your file looks like this
+student.py
+--------------------------
+Login Code
+Attendance Code
+Fee Management
+Certificate Generation
+Email Code
+SMS Code
+Reports
+Database
+Result Analysis
+Payment
+Resume Generator
+Interview Module
+Placement Module -> 10,000+ ,Can you manage this?
+
+The Real Problem - Imagine 10 developers working together.
+Developer-1 edits Login
+Developer-2 edits Attendance
+Developer-3 edits Payment
+Everyone edits the same file -> Result?(Conflicts, Errors, Merge Problems, Impossible Maintenance)
+
+Algonex Solution: Break software into small pieces
+main.py - 10000 lines
+## Create
+login.py
+attendance.py
+payment.py
+student.py
+reports.py
+database.py
+utils.py # Every file performs one responsibility denne Modular Programming
+
+#### Module - A Python file (.py)
+containing variables,
+functions,
+or classes # .py file is a module (Manam yee .py file crreate chesinaa adi moduleyee)
+
+# calculator.py - Module
+def add(a,b):
+    return a+b
+def sub(a,b):
+    return a-b
+
+# Another file - main.py
+import calculator
+print(calculator.add(10,20)) # Ikkada Did we copy functions? Kadhu -We imported them
+
+calculator.py
+↓
+Contains
+↓
+add()
+sub()
+↓
+main.py
+↓
+import calculator
+
+### Different Ways to Import
+# Method 1
+import calculator
+Call: calculator.add()
+
+# Method 2
+from calculator import add
+print(add(10,20)) # No module name needed
+
+## Method 3
+# Import Multiple
+from calculator import add,sub
+
+## Method 4
+#Import Everything
+from calculator import * # Now all functions become available
+Industry recommendation: Avoid this because it can cause naming conflicts
+
+# Method 5
+# Alias
+import calculator as cal
+cal.add(10,20) # Cleaner
+
+# With Modules
+career_os
+│
+├── login.py
+├── student.py
+├── trainer.py
+├── placement.py
+├── interview.py
+├── resume.py
+├── attendance.py
+├── database.py
+├── email.py
+└── main.py  -> Every developer gets one file cool man
+
+### Built-in Modules- Python already provides modules
+
+# Example
+import math
+print(math.sqrt(25)) # 5
+
+# Random
+import random
+print(random.randint(1,100))
+
+# OS
+import os
+print(os.getcwd()
+
+# Datetime
+from datetime import datetime
+print(datetime.now())
+
+# User Defined Module - Which is created by user anthee
+# Create - employee.py
+def display():
+    print("Employee Module")
+
+# Main
+import employee
+employee.display() #Employee Module
+
+### Package?
+Module -> Single Python File
+Package -> Collection of Modules
+
+utilities # Ee foldernee (package)
+├── calculator.py
+├── validation.py
+├── email.py
+├── sms.py
+
+# Import From Package
+from utilities import calculator
+print(calculator.add(10,20))
+
+# Oka Imagine Banking Software gurinchi chudham
+banking
+├── accounts
+│      ├── savings.py
+│      ├── current.py
+├── loans
+│      ├── home.py
+│      ├── vehicle.py
+├── payments
+│      ├── upi.py
+│      ├── card.py
+└── main.py
+
+Ikkada Every folder -Package
+Every file ->Module
+
+ Module                                           Package                               
+ Single .py file                        | Folder containing modules             
+ Contains functions, classes, variables | Contains multiple related modules     
+ Example: calculator.py                 | Example: utilities/                 
+ Imported directly                      | Modules are imported from the package 
+
+## Interview Questions chudhama
+1.What is a module in Python?
+2. What is a package?
+3. Difference between a module and a package?
+4.What are built-in modules?
+5.What are user-defined modules
+6.Explain different ways to import a module
+7.Why do companies use modular programming?
+8.What is the purpose of as in imports
+9. Why is from module import * generally discouraged?
+10. Name five built-in Python modules
+
+Book folks
+ ├── Chapter 1
+ ├── Chapter 2
+ ├── Chapter 3
+Book - Package
+Chapter -> Module
+Paragraphs -> Functions/Classes
+=> Just as a book is easier to read when divided into chapters, large software projects are easier to build and maintain when divided into packages and modules
+-> That's why every Algonex professional Python project—whether it's built ithDjango, Flask,FastAPI, AI frameworksor automation scripts—is organized using modules and packages
