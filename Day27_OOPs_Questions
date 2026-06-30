@@ -1,0 +1,102 @@
+ALGONEX IT SOLUTIONS - Python OOP Assessment
+
+Section A- OOP Fundamentals meedha cheyandi
+Q1. What is Object-Oriented Programming (OOP)? Why do companies prefer OOP over Procedural Programming?
+Q2. Differentiate between Class and Object with one real-world exampl?
+Q3. What is a Constructor? Explain the role of __init__() with an example
+Q4. What is the purpose of the self keyword? Can it be renamed? Explain
+
+Section B– The Four Pillars of OOP
+Q5. Explain Encapsulation using a Banking System. Why shouldn't users directly modify the account balance?
+Q6. Explain Inheritance with a Student Management System. What is an "IS-A" relationship?
+Q7. Explain Abstraction using an ATM or Payment System. Why are Abstract Classes useful?
+Q8. Explain Polymorphism with a Payment Gateway example. How does Method Overriding help achieve polymorphism?
+
+Section C– Code Analysis
+Q9. Predict the Output
+class Student:
+    def __init__(self, name):
+        self.name = name
+
+s1 = Student("Prathibha")
+print(s1.name)
+
+#Q10:Output?
+class Parent:
+    def show(self):
+        print("Parent")
+
+class Child(Parent):
+    def show(self):
+        print("Child")
+obj = Child()
+obj.show()
+
+# Q11: Which OOP concept is used?
+Can Student call login()? Why?
+class User:
+    def login(self):
+        print("Login")
+class Student(User):
+    pass
+
+# Q12. Identify the Error
+1.Will this code execute?
+2.If not, why?
+
+from abc import ABC, abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+class Dog(Animal):
+    pass
+d = Dog()
+
+Section D– Hands-on Coding
+Create a Student class with:
+- Constructor
+- Name
+- Roll Number
+- CGPA
+Create two student objects and display their details using a method
+
+# Q14. Inheritance
+Create:
+Person
+Student
+
+# Student should inherit from Person
+Person contains:
+name
+age
+Student contains: course
+# Display all information
+
+# Q15. Polymorphism
+Create three classes:
+UPI
+Card
+Wallet
+Each class should implement: pay()
+-> Create a list of payment objects and call pay() using a loop
+
+Q16. Abstraction
+Create an abstract class: Vehicle
+Abstract Method: start()
+Create:
+Car
+Bike
+-> Implement the start() method and create objects
+
+Other Questions (Ask yourself after the Test)
+1. Why do we need OOP in real-world applications?
+2. Can we create an object without a class?
+3.What is the difference between a class variable and an instance variable?
+4. Why do we use constructors?
+5.What is the difference between method overloading and method overriding?
+6.Can Python achieve method overloading? If yes, how?
+7.Why can't we create an object of an abstract class?
+8.What is the difference between encapsulation and abstraction?
+9.When would you choose inheritance over composition?
+10. Give one real-world example for each of the four OOP pillars
