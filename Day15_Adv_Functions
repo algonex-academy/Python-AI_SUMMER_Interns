@@ -102,7 +102,8 @@ print(list(map(lambda z:z+10, O))) # [20, 60, 50, 15, 16, 30]
 2. filter() - 
 
 2. LIST COMPREHENSION - 
-Syntax raskondi: [expression for item in iterable]
+Syntax: [expression for item in iterable]
+# Example
 squares = []
 for i in range(5):
     squares.append(i*i)
@@ -112,17 +113,29 @@ squares = [i*i for i in range(5)] # [0,1,4,9,16]
 Filtering:
 evens = [x for x in range(10) if x%2==0] # [0,2,4,6,8]
 
-3. DICTIONARY COMPREHENSION
-Normalga: squares = {}
+# Running through Sets 
+squares = set()
+for i in range(5):
+    squares.add(i*i)
+print(squares) # {0, 1, 4, 9, 16}
 
+# Running through Dict 
+squares = {}
+for i in range(5):
+    squares[i] = i*i
+print(squares) # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# List comprehesion with dict {}
+print({i:i*i for i in range(5)}) # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+## DICTIONARY COMPREHENSION
+Normalga: 
+squares = {}
 for i in range(5):
     squares[i] = i*i
 
 # Comprehension
-squares = {
-    i:i*i
-    for i in range(5)
-}
+squares = {i:i*i for i in range(5)}
 
 # ouputloo:
 {
@@ -137,11 +150,29 @@ Real Use:
 - lookup tables
 - mappings
 
-4. SET COMPREHENSION
-unique = {
-    x*x
-    for x in [1,2,2,3]
-} # {1,4,9} - Duplicates removed
+### SET COMPREHENSION
+unique = {x*x for x in [1,2,2,3]} 
+# {1,4,9} - Duplicates removed
+
+# Running through Sets 
+squares = set()
+for i in range(5):
+    squares.add(i*i)
+print(squares) # {0, 1, 4, 9, 16}
+
+# Running through Dict 
+squares = {}
+for i in range(5):
+    squares[i] = i*i
+print(squares) # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# List comprehesion with dict {}
+print({i:i*i for i in range(5)}) # {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# Set Comprehesion
+print({x*x for x in [1,2,2,3]}) # {1, 4, 9}
+Y = [1,2,2,2,3,24,23,4,2,3,2,33]
+print({x*x for x in Y}) # {576, 1, 1089, 4, 9, 16, 529}
 
 5. GENERATOR EXPRESSIONS
 nums = [x*x for x in range(1000000)] # Creates huge list, Consumes memory
