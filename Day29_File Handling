@@ -50,7 +50,7 @@ students.txt
 data.csv
 marks.json
 resume.pdf
-sales.xlsx
+sales.xlsx 
 
 ### Imagine WhatsApp
 You send: Hello
@@ -59,18 +59,20 @@ The moment the server restarts:
 All Messages Lost -> Impossible
 Instead, WhatsApp stores messages inside databases/files -> That's file handling
 
-Memory vs File
-## Variables
+Memory(Variale) vs File
+## Variables - Temporary, Fast, Stored in RAM
 name = "Sumanth" # Stored in RAM-Temporary
 
-## File: SPARK.txt
+## File: SPARK.txt - Permanent Stored in Hard Disk / SSD
 Stored in: Hard Disk/SSD # Permanent
 
 Variables                            File
     |                                 |
 Temporary Memory (RAM)       Permanent Storage (Disk)
+    |                                 | 
+ Program Ends - Data Lost        Hard Disk - Data Saved Permanently
 
-Python File Lifecycle: Every file operation has 4 steps
+Python File Lifecycle: Every file operation has 4 steps(CRUD)
 1. Open File
       |
 2. Read / Write
@@ -83,7 +85,7 @@ Imagine Intern_students.txt fileloo mee names anni unnay:
 ## Step-1: Opening a File
 file = open("Intern_students.txt","r")
 -> open(): Open a file
--> Intern_students.txt: Which file?
+-> Intern_students.txt: Which file? anii
 -> "r": Open for reading
 
 ## File Modes
@@ -95,29 +97,28 @@ file = open("Intern_students.txt","r")
  r+   | Read + Write    
  a+   | Append + Read   
 
-## Writing Data
-file = open("Intern_students.txt","w")
-
-file.write(                  Output:
-    "Shaik Abdul"                  Intern_students.txt
-)                                  Shaik Abdul
-file.close() 
-# Shaik Abdul is output Because: Write Mode-overwrites existing content
-
-## Reading Data
-file = open(
-    "students.txt",
-    "r"
-)
-data = file.read()
-print(data)
+# Read Mode
+Suppose Algo_students.txt has Jay, Sumanth, Dilli, Priya, Harshitha...
+file = open("Algo_students.txt","r")
+print(file.read())
 file.close()
 
+## readline()
+file = open("skills.txt","r")
+print(file.readline()) # Only one line
+
+## readlines()
+file = open("skills.txt","r")
+print(file.readlines()) # ['Python\n','SQL\n','AI'] - List return avuthundi
+
+
+## Writing Data
+file = open("Algo_students.txt","w")
+file.write("Ganesh")
+file.close() # Overwrites
+
 ## Append Data
-file = open(
-    "students.txt",
-    "a"
-)
+file = open("Algo_students.txt","a")
 file.write("\nAnu")
 file.close()
 # Nothing removed
@@ -150,12 +151,9 @@ with open("data.txt","r") as file:
 This is how professionals write file-handling code
 
 # Reading Line by Line
-with open(
-    "students.txt",
-    "r"
-) as file:
+with open("students.txt","r") as file:
     for line in file:
-        print(line)
+        print(line) # strip() removes leading/trailing whitespace, including the newline
 
 ### Reading Methods
 with open("skills.txt","r") as file:
@@ -165,24 +163,6 @@ Python
 SQL
 AI # Reads everything
 
-# readline()
-with open("skills.txt","r") as file:
-    print(file.readline())
-
-# Output
-Python
-Only one line
-
-# readlines()
-with open("skills.txt","r") as file:
-    print(file.readlines())
-
-# Output
-[
-    "Python\n",
-    "SQL\n",
-    "AI"
-] # Returns a list
 
 ## Interview Questions chudnadi
 1. What is file handling?
@@ -195,6 +175,15 @@ with open("skills.txt","r") as file:
 8. Why should files be closed?
 9. What exception is raised when a file is not found?
 10. What is a context manager in Python?
+
+ Industry                         File Usage                              
+Education         | Student records, attendance, marks      
+Banking           | Transaction logs, statements            
+Healthcare        | Patient reports                         
+E-Commerce        | Orders, invoices, inventory             
+AI & Data Science | CSV datasets, JSON files, model outputs 
+Cybersecurity     | System and audit logs                   
+
 
 ### Mini Project: Student Record Management System (Last time chesina projectki advancement)
 Build a console application with the following features:
@@ -283,7 +272,7 @@ def search_student():
                 name, course, cgpa = student.strip().split(",")
                 if name.lower() == search.lower():
                     print("\nStudent Found")
-                    print(f"Name   : {name}")
+                    print(f"SweetName : {name}")
                     print(f"Course : {course}")
                     print(f"CGPA   : {cgpa}")
                     found = True
