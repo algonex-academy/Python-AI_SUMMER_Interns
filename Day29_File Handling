@@ -97,44 +97,40 @@ file = open("Intern_students.txt","r")
  r+   | Read + Write    
  a+   | Append + Read   
 
-# Read Mode
-Suppose Algo_students.txt has Jay, Sumanth, Dilli, Priya, Harshitha...
+# Read Mode('r')
+Suppose 'Algo_students.txt' has Jay, Sumanth, Dilli, Priya, Harshitha...
 file = open("Algo_students.txt","r")
 print(file.read())
 file.close()
 
-## readline()
-file = open("skills.txt","r")
+## readline() - To get only one line
+file = open("Algo_students.txt","r")
 print(file.readline()) # Only one line
 
-## readlines()
-file = open("skills.txt","r")
+## readlines() - To run multiple lines
+file = open("Algo_students.txt","r")
 print(file.readlines()) # ['Python\n','SQL\n','AI'] - List return avuthundi
 
 
-## Writing Data
+## Writing Data('w')
 file = open("Algo_students.txt","w")
-file.write("Ganesh")
-file.close() # Overwrites
+file.write("Ganesh Pasala")
+file.close() # It Overwrites the entire 'Algo_students.txt' with 'Ganesh Pasala'
 
-## Append Data
+## Append Data('a')
 file = open("Algo_students.txt","a")
 file.write("\nAnu")
-file.close()
-# Nothing removed
+file.close() # Nothing removed
 Append means: Add New Data
 
-## Pynavi normal kaani ippudu Best Practice: with Statement`tho chudham
-# Aviod of writing like this
-file = open(
-    "data.txt",
-    "r"
-)
+## Pynavi normal kaani ippudu Best Practice: 'with' Statement tho chudham
+# Aviod of writing like this which won't close file without file.close()
+file = open("data.txt","r")
 data = file.read()
 file.close()
 
 ## Students forget: file.close()
-If file isn't closed: Data may not be written properly and ikkada Resources remain occupied
+If file isn't closed: Data may not be written properly and ikkada Resources/files remain occupied with modifications
 
 # Andukee Company Projectsloo ivee vadtham
 # Old method
@@ -143,17 +139,25 @@ data = file.read()
 file.close()
 
 # Optimized amd company's using method
-with open("data.txt","r") as file:
+with open("Algo_students.txt","r") as file:
     data = file.read()
-    print(data) # Automatically closes file
+    print(Algo_students.txt) # Automatically closes file
 
 ### Python automatically closes the file, this is called a "Context Manager"
 This is how professionals write file-handling code
 
 # Reading Line by Line
-with open("students.txt","r") as file:
+with open("Algo_students.txt","r") as file:
     for line in file:
-        print(line) # strip() removes leading/trailing whitespace, including the newline
+        print(line.strip()) # strip() removes leading/trailing whitespace, including the newline
+
+# Reading Line by Line with exception
+try:
+          with open("Algo_student.txt","r") as file:
+                    for line in file:
+                              print(line)
+except:
+          print("File name sari chuskondi")
 
 ### Reading Methods
 with open("skills.txt","r") as file:
@@ -162,6 +166,7 @@ with open("skills.txt","r") as file:
 Python
 SQL
 AI # Reads everything
+
 
 
 ## Interview Questions chudnadi
@@ -193,7 +198,7 @@ Build a console application with the following features:
 4. Count the total number of students
 5. Save all records to students.txt
 6. Handle file-not-found errors gracefully
-7. Use with open() for all file operations
+Hint: Use with open() for all file operations
 
 # This project combines:
 - Variables
@@ -206,7 +211,6 @@ Build a console application with the following features:
 
 ## Project Structure
 Student Management System
-│
 ├── students.txt
 └── main.py
 
@@ -227,7 +231,7 @@ def add_student():
     cgpa = input("Enter CGPA : ")
     with open("students.txt", "a") as file:
         file.write(f"{name},{course},{cgpa}\n")
-    print("\nStudent Added Successfully.\n")
+    print("\nStudent Added Successfully\n")
 
 ## Step 2: View Students chedhaama
 Open File
@@ -241,7 +245,7 @@ def view_students():
         with open("students.txt", "r") as file:
             data = file.readlines()
             if len(data) == 0:
-                print("\nNo Student Records Dorakaledhu.\n")
+                print("\nNo Student Records Dorakaledhu\n")
                 return
             print("\n------ STUDENT RECORDS chudhama fokls ------")
             
