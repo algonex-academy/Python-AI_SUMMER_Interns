@@ -195,16 +195,18 @@ nums = (
     for x in range(1000000)
 ) # Memory efficient
 
-6. GENERATORS:
+6. GENERATORS('yield')
+=> Unlike return printing all the values at once, Generator's "yield"(keyword) will produce value by value when it is called
+# Example of return  
 def numbers():
-    return [1,2,3] # Returns everything together
+    return [1,2,3] # Returns everything together like [1,2,3]
+numbers()
 
-# Generator:
+# Generator Example to produce one value at a time:
 def numbers():
     yield 1
     yield 2
     yield 3
-
 for n in numbers():
     print(n)
 # Output:
@@ -213,8 +215,16 @@ for n in numbers():
 3
 
 Difference chudandi Return and Yieldki:
-Return: Give everything now
-Yield: Give one item at a time
+Return: Gives everything at once
+Yield: Gives one item at a time
+# Generators example to produce one value at a time
+def numbers():
+          print("Algonex")
+          yield "Yashu reddy"
+          yield 2
+          yield 3
+          return "Kariyappa"
+next(numbers())
 
 Ilaa you can Imagine:
 10 Million Student Records unnay:
