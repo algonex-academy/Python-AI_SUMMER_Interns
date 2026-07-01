@@ -77,6 +77,36 @@ del skills[0]
 13. CLEAR ENTIRE LIST
 skills.clear()
 
+O = [1,2,2,32,23,2,3,2]
+    # 0 1 2 3 4 5 6 7
+        #  -5-4 -3-2 -1
+# Operations on list -> Knowing aboout Dtype - Adding - Deleting
+# print(O)
+
+# print(O[0]) # 1
+# print(O[-2]) # 3
+print(O.index(32)) # 3
+# # print(O[start:stop:step]) # end=end-1
+# print(O[1:5]) # 2,2,32,23
+print(O[2:10:2]) # 2,32
+print(O[::2]) # 1,2,23,3
+print(O[2:])
+print(O[:5]) # 1,2,2,32,23
+
+print(sum(O), max(O), min(O), len(O))
+# Adding
+O.append(20)
+O.extend([30, 20])
+O.insert(2, 100)
+
+# Deleting
+O.remove(100) # removes first occurence of 2
+O.pop() # removes last element
+O.pop(3) # removes partcular index
+del O[0] # removes first element
+O.clear() # removes all elements
+print(O)
+
 14. FIND LENGTH
 print(len(skills))
 15. CHECK EXISTENCE
