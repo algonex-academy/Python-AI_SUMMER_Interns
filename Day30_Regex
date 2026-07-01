@@ -1,0 +1,214 @@
+Regular Expressions (Regex)
+Regex is a language used to search, match, validate, and extract text using patterns
+
+Why Do We Need Regex?
+Let's say you ask the user to enter an email
+
+# Without Regex:
+email = input("Enter Email: ")
+if "@" in email and "." in email:
+    print("Valid")
+else:
+    print("Invalid")
+
+Question: Is this email valid?
+abc@.com
+Your program says: Valid
+But in reality
+
+Real World Examples
+Whenever you register on:
+-Instagram
+-LinkedIn
+-Gmail
+-Amazon
+-Flipkart -> The application validates your input before saving it
+
+Examples:
+- Email Validation
+- Phone Number Validation
+- Password Validation
+- PAN Card Validation
+- Aadhaar Validation
+- URL Validation
+- Date Validation -> Almost all of these use Regex
+
+Pattern? - Regex works by matching patterns
+Example: Python, Python3, Python_AI
+
+Regex can search every word beginning with: Python (without knowing the complete word)
+
+## Python Regex Module
+import re   (re stands for Regular Expression)
+
+# Example Search a word
+import re
+text = "I am learning Python"
+result = re.search("Python", text)
+print(result) # <re.Match object ...>
+
+# If Pattern Doesn't Exist
+import re
+text = "I love Algonex"
+result = re.search("Python", text)
+print(result) # None
+
+## Match vs Search
+# search(): Looks everywhere
+import re
+text = "Welcome to Python"
+print(re.search("Python", text)) # Found
+
+# match(): Checks only from beginning
+import re
+text = "Welcome to Python"
+print(re.match("Python", text)) # None
+
+# Find All Matches
+import re
+text = "Python SQL Python AI Python"
+result = re.findall("Python", text)
+print(result) # ['Python', 'Python', 'Python']
+
+# Replace Text
+import re
+text = "I love Java"
+new = re.sub("Java", "Python", text)
+print(new) # I love Python
+
+# Split Text
+import re
+text = "Python,SQL,AI"
+print(re.split(",", text)) # ['Python', 'SQL', 'AI']
+
+## The 5 Most Important Functions
+Function         Purpose                     Memory Trick      
+ search()   | Find first match anywhere | Search Everywhere 
+match()     | Match only at beginning   | Match Start       
+fullmatch() | Entire string must match  | Full Validation   
+findall()   | Return all matches        | Find All          
+sub()       | Replace text              | Substitute        
+
+## Important Regex Symbols
+## Anchors (Beginning & End)
+# . Matches any one character (Match for Python, Pathon, P9thon)
+# ^ Beginning of string
+^Python (Must start with Python)
+# $ End of string                                ^-----------$ (Beginning to End)
+Python$ - Must end with Python
+
+## Quantifiers (How Many?)
+# * Zero or more occurrences (ab*)
+Matches: a, ab, abb, abbb...
+# + One or more occurrences (ab+)
+Matches: ab, abb, abbb..
+# ? Zero or one occurrence (colou?r)
+Matches: color, colour
+# {n} Exactly n times 
+\d{10} - 10 Digits
+# [] Character set [abc] Matches a b c
+# {min,max} 
+[A-Z]{3,5} - Between 3 to 5 Uppercase Letters
+
+## Character Sets
+[abc] 
+Matches: a b c
+# [0-9] Matches digits
+# [A-Z] Uppercase letters
+# [a-z] Lowercase letters
+# [A-Za-z] Any alphabet
+# [A-Za-z0-9] Letters + Digits
+# \d Digit Equivalent to: [0-9] (Ex: r"\d")
+# \D Non-digit (Ex: A, #,@,%)
+# \w Letters + Numbers + Underscore (A-Z, a-z, 0-9)
+# \W Special characters (@, #, $,%,&)
+# \s Whitespace (Space, Tab, Newline)
+# \S Everything except whitespace
+
+## Difference Between Important Functions
+# search()
+re.search() - Looks everywhere
+# match()
+re.match() - Only beginning
+# fullmatch()
+re.fullmatch() - Whole string (Best for Email, Phone, Password)
+# findall() - Returns List
+Ex: re.findall(r"\d", "A1B2C3") # ['1', '2', '3']
+# sub() - Replace
+re.sub("Java","Python",text)
+
+# Ex: Email Validation
+import re
+email = input("Enter Email: ")
+pattern = r'^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
+if re.fullmatch(pattern, email):
+    print("Valid Email")
+else:
+    print("Invalid Email")
+
+# Mobile Number Validation
+import re
+mobile = input("Enter Mobile Number: ")
+pattern = r'^[6-9]\d{9}$'
+if re.fullmatch(pattern, mobile):
+    print("Valid Number")
+else:
+    print("Invalid Number")
+
+# Password Validation
+Conditions (Minimum 8 Characters, One Uppercase, One Lowercase, One Digit, One Special Character)
+pattern = r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$%^&+=!]).{8,}$'
+
+# PAN Card Validation (India) - ABCDE1234F
+pattern = r'^[A-Z]{5}[0-9]{4}[A-Z]$'  # Regex
+
+# Aadhaar Validation - 12 Digits
+pattern = r'^\d{12}$'
+
+# Date Validation - DD/MM/YYYY
+pattern = r'^\d{2}/\d{2}/\d{4}$'
+
+### Interview Questions
+1.What is Regex?
+2.Why is Regex used?
+3. Difference between search() and match()?
+4. What does findall() return?
+5.Difference between match() and fullmatch()?
+6.What is the purpose of re.sub()?
+7.What does \d represent?
+8.Difference between * and +?
+9.Write a regex for a 10-digit Indian mobile number.
+10. Give three real-world applications of Regex
+
+## 10 Regex Patterns Every Fresher Should Know
+ Task           Pattern    
+Digit        | \d      
+Non-digit    | \D       
+Letter       | [A-Za-z]
+Word         | \w       
+Space        | \s      
+Start        | ^        
+End          | $        
+One or More  | +        
+Zero or More | *        
+Exact Count  | {n}     
+
+# Memory Formula
+^ - Start
+$ - End
+\d - Digit
+\w - Word
+\s - Space
++ - At Least One
+* - Any Number
+? - Optional
+[] - Choose One
+{} - Count
+
+## 5-Step Formula to Build Any Regex
+Step 1: What should the input start with? - ^
+Step 2: What characters are allowed? - [A-Za-z], [0-9], [A-Za-z0-9] )
+Step 3: How many characters are allowed? - +, *, ?, {10},{5,8}
+Step 4: What special symbols are required? - @, . , -, _
+Step 5: Where should the input end? - $
+
