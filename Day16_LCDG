@@ -129,40 +129,53 @@ print(result)
 1. Arbitrary Arguments (*args) - Suppose company sends variable employee count
 Ex:
 def total_salary(*args):
-    print(args)
-    print(sum(args))
-    print(max(args))
-Calling: total_salary(10000,20000,30000) # (10000,20000,30000) - Observe Tuple vachinda?
+    print(args) # (10000,20000,30000) - Observe Tuple vachinda?
+    print(sum(args)) # 60000
+    print(max(args)) # 30000
+Calling: total_salary(10000,20000,30000) 
 
 def total_salary(*args):
     return sum(args)
 print(total_salary(1000,2000,3000)) # 6000
 
+def func(*args):
+          return sum(*args) 
+# Don't write *args in return statement, it will give error. It is used only in function definition
+func(10,5,43,7)
+=> This *args result will be a 'Tuple' value
+
 2. Arbitrary Keyword Arguments (**kwargs) - Dynamic data
+Example: 
 def employee(**kwargs):
     print(kwargs)
+employee(name="John",salary=50000)
 
-Calling: employee(name="John",salary=50000)
-# Output idee:
+# Output in Dict format:
 {
 'name':'John',
 'salary':50000
-} # Dictionary generated
+} 
 
-Nested Functions - Function inside function
-Syntax: 
+### Nested Functions (Function inside an another function)
+# Syntax: 
 def outer():
     def inner():
         print("Inside")
     inner()
 outer()
+Example:
+#Example of nested functions
+def fun1():
+          print("ALgonex in Marathahalli")
+          def fun3():
+                    print("Paytm Collaboration")
+          fun3()
+          return "Welcome Jyoshna"
+fun1()
+# Used heavily in: Decorators, Frameworks, APIs
 
-Used heavily in:
-- Decorators
-- Frameworks
-- APIs
-
-# Recursion - Function calling itself
+## Recursion(Function calling by itself)
+#Example:
 def countdown(n):
     if n==0:
         return
@@ -175,6 +188,14 @@ countdown(5)
 3
 2
 1
+
+# Recursion
+def countdown(n):
+    if n==0:
+        return "completed"
+    print(n) # 5 initially then 4, 3, 2, 1 but when it is 0 condition return nothing
+    countdown(n-1) # 5-1=4, now n is 4
+countdown(5)
 
 # Decorators - Very important in modern Python
 Used in:
