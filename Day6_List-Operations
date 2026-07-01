@@ -10,6 +10,7 @@ skill3 = "AI"
 numbers = [1, 2, 3]
 names = ["Rahul", "Anu"]
 mixed = [1, "Python",[3, 4324.2], True]
+O = [1,3.4,"Indu",True,3+4j,[23,2],(3,2),{"name":"Indu","age":20},{32,23}]
 
 2. ACCESSING ELEMENTS
 # Positive Index
