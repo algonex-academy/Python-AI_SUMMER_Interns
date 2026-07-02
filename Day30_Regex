@@ -1,5 +1,5 @@
 Regular Expressions (Regex)
-Regex is a language used to search, match, validate, and extract text using patterns
+Regex is a language used to search, match, validate, and extract text using pattern matches
 
 Why Do We Need Regex?
 Let's say you ask the user to enter an email
@@ -24,7 +24,7 @@ Whenever you register on:
 -Amazon
 -Flipkart -> The application validates your input before saving it
 
-Examples:
+Realtime Examples:
 - Email Validation
 - Phone Number Validation
 - Password Validation
@@ -34,18 +34,16 @@ Examples:
 - Date Validation -> Almost all of these use Regex
 
 Pattern? - Regex works by matching patterns
-Example: Python, Python3, Python_AI
-
-Regex can search every word beginning with: Python (without knowing the complete word)
+Example: Python, Python3, Python_AI (Regex can search every word beginning with 'Python' (without knowing the complete word))
 
 ## Python Regex Module
-import re   (re stands for Regular Expression)
+import re   #(re stands for Regular Expression)
 
-# Example Search a word
+# Example Search for a word
 import re
 text = "I am learning Python"
 result = re.search("Python", text)
-print(result) # <re.Match object ...>
+print(result) # <re.Match object; span=(14, 20), match='Python'>
 
 # If Pattern Doesn't Exist
 import re
@@ -64,7 +62,7 @@ import re
 text = "Welcome to Python"
 print(re.match("Python", text)) # None
 
-# Find All Matches
+# Find All Matches (findall() result in list)
 import re
 text = "Python SQL Python AI Python"
 result = re.findall("Python", text)
