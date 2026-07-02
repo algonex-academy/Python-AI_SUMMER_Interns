@@ -231,7 +231,7 @@ Ilaa you can Imagine:
 Don't load all
 Stream them -> Generators solve this one by one
 
-7. CONSTRUCTORS - Special method that runs automatically when object is created
+7. CONSTRUCTORS(__init__) - Special method that runs automatically when a new object is created
 class Student:
     def __init__(self):
         print("Student Created")
@@ -252,7 +252,18 @@ s = Student(
     8.5
 )
 
-8. DECORATORS - Denne Advanced Engineering antaam
+#Example:
+class Algonex:
+          def add(a,b):
+                    return a+b+23
+          add(a=1,b=2)
+          def hat():
+                    return "Welcome to Internship"
+T = Algonex
+print(T.add(10, 20))
+print(T.hat())
+
+8. DECORATORS(@) - Denne Advanced Engineering antaam
  def login():
     print("Start")
     print("Login")
@@ -273,6 +284,28 @@ def login():
 Start
 Login
 End
+
+# Decorator function example with constructor function
+def logger(paytm):
+    def wrapper():
+        if paytm.__name__ == "login":
+            print("Start avuthundi")
+        elif paytm.__name__ == "logout":
+            print("Logout avuthundi")
+        else:
+            print("Try Again")
+            
+        paytm()
+        
+        print("End avuthundi")
+        return "Indumathi from kingston" # Why not printing this line?
+    wrapper()
+
+@logger
+# def login():
+#     print("Give Login access")
+def logout():
+    print("Give Logout access")
 
  Dsicussed Topic             Real Purpose teslkondi     
  Lambda                   | Quick function        
