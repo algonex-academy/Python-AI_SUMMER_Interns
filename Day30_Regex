@@ -88,14 +88,14 @@ findall()   | Return all matches        | Find All
 sub()       | Replace text              | Substitute        
 
 ## Important Regex Symbols
-## Anchors (Beginning & End)
+1. Anchors (Beginning & End)
 # . Matches any one character (Match for Python, Pathon, P9thon)
 # ^ Beginning of string
 ^Python (Must start with Python)
 # $ End of string                                ^-----------$ (Beginning to End)
 Python$ - Must end with Python
 
-## Quantifiers (How Many?)
+2. Quantifiers (How Many?)
 # * Zero or more occurrences (ab*)
 Matches: a, ab, abb, abbb...
 # + One or more occurrences (ab+)
@@ -104,11 +104,10 @@ Matches: ab, abb, abbb..
 Matches: color, colour
 # {n} Exactly n times 
 \d{10} - 10 Digits
-# [] Character set [abc] Matches a b c
 # {min,max} 
 [A-Z]{3,5} - Between 3 to 5 Uppercase Letters
 
-## Character Sets
+3. Character Sets []
 [abc] 
 Matches: a b c
 # [0-9] Matches digits
