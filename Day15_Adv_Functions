@@ -263,6 +263,76 @@ T = Algonex
 print(T.add(10, 20))
 print(T.hat())
 
+class Welcome:
+          def __init__(self,a):
+                    print(f"Welcome {a} to ALgonex",a)
+          def Algonex(self):
+                    print("Hey buddies")
+D = Welcome("Jay")
+D.Algonex()
+
+# Syntax
+def function_name( p1, p2):
+          return "-------"
+function_name(20, 30)
+function_name(p1=20, p2=30)
+
+# 1. basic fun without params
+def Algonex():
+          return "Intern"
+Algonex()
+
+# 2. fun wit params
+def Algonex(i,j):
+          return "Intern"
+Algonex(100, 200) 
+
+# 3. func with arguments
+''' 1.postional args (Only values in func call)
+    2. keyword args  (parameters with values in func call)
+    3. Default args  (Defaultly assigning in func definition/craetion)
+Note: After writing keyword args you can't write positional args in func call
+First write all positional args then keyword args in func call '''
+
+def Algonex(i,j, x,z=10):
+          return i+j+x+z
+
+Algonex(100, 200,40) # positional args while z=10 by default
+Algonex(100, 200, 40, 1) # 341 postional while z=1 got updated
+Algonex(100, 300, 4,z=3)
+#Algonex(100, 300,z=3, x) # Error postional won't follow keyword args
+Algonex(100, 300,z=3, x=4) # 407 once keyword args, rest should also be keyword args
+
+#4. func in a class
+class Algonex:
+          def SPARK():
+                    return "SPARK is special team"
+          def Interns():
+                    return "Special for 2026"
+T = Algonex
+print(T.SPARK()) # SPARK is special team
+print(T.Interns()) # Special for 2026
+print(T.SPARK(), T.Interns()) # SPARK is special team Special for 2026
+
+# 5. writing a constructor function(__init__)
+class Algonex:
+    def __init__(self):
+        print("Paytm Event")
+        print(2312+2+23+1)
+        #return "Hello Buddies" # TypeError: __init__() should return None, not 'str'
+
+T = Algonex()
+# Note: In constructor func we don't have return as return will react for last func caller only, 
+# but in constructor func we don't have return as it is used to initialize the class object
+
+# Print and return in func
+def fub():
+        print("Paytm Event")
+        print(2312+2+23+1)
+        return "Hello Buddies" # Return will react for last func caller only 
+fub()
+fub()
+
 8. DECORATORS(@) - Denne Advanced Engineering antaam
  def login():
     print("Start")
