@@ -1,0 +1,199 @@
+Today manaki very basic Python Interview Questions with registration and certificates, mee profile, projects chudhamu
+
+
+#### Basic Theory Questions chudandi mundhu::
+1. What is Python?
+Why is Python called a high-level programming language?
+Is Python compiled or interpreted?
+What are the main advantages of Python?
+What is a variable?
+How do you create a variable in Python?
+What are the basic data types in Python?
+What is the difference between int and float?
+What is a string?
+What is a Boolean value?
+What is the purpose of the type() function?
+What is type conversion?
+What is the difference between = and ==?
+What is the purpose of the input() function?
+What does the print() function do?
+What is indentation in Python?
+Why is indentation important in Python?
+What is a comment?
+How do you write a single-line comment?
+What is the difference between a syntax error and a runtime error?
+
+##### Operators
+What are arithmetic operators?
+What is the difference between / and //?
+What does the % operator do?
+What does the ** operator do?
+What are comparison operators?
+What are logical operators?
+Explain and, or, and not.
+What is the output? print(10 / 2)
+What is the output? print(10 // 3)
+What is the output? print(10 % 3)
+
+##### Conditions
+What is an if statement?
+What is the purpose of elif?
+What is the purpose of else?
+Write a program to check whether a number is positive or negative.
+Write a program to check whether a number is even or odd.
+Write a program to find the largest of two numbers.
+Write a program to find the largest of three numbers.
+Write a program to check whether a person is eligible to vote.
+What is the output?
+age = 20
+if age >= 18:
+    print("Eligible")
+else:
+    print("Not eligible")
+
+40. Find the error:
+age = 18
+
+if age >= 18
+    print("Eligible")
+
+########## Loops
+41. What is a loop?
+What is the difference between a for loop and a while loop?
+What does the range() function do?
+Write a program to print numbers from 1 to 10.
+Write a program to print numbers from 10 to 1.
+47. Write a program to print all even numbers from 1 to 20.
+Write a program to print the multiplication table of a given number.
+Write a program to calculate the sum of numbers from 1 to 10.
+What does break do?
+What does continue do?
+What does pass do?
+52. What is the output?
+for number in range(1, 5):
+    print(number)
+What is the output?
+for number in range(5):
+    print(number)
+54. Find the issue:
+number = 1
+
+while number <= 5:
+    print(number)
+
+##### Strings
+How do you create a string?
+How do you find the length of a string?
+What is string indexing?
+What is string slicing?
+What is the output?
+text = "Python"
+print(text[0])
+
+60. What is the output?
+text = "Python"
+print(text[-1])
+What is the output?
+text = "Python"
+print(text[0:3])
+Write a program to reverse a string.
+Write a program to check whether a string is a palindrome.
+Write a program to count the number of characters in a string.
+Write a program to count vowels in a string.
+How do you convert a string to uppercase?
+How do you convert a string to lowercase?
+What is the difference between strip() and replace()?
+69. What is the output?
+name = "Afreen"
+print(name.upper())
+
+70. Find the error:
+name = "Python"
+name[0] = "J"
+
+########## Lists
+What is a list?
+How do you create a list?
+Are lists mutable or immutable?
+How do you access an element from a list?
+How do you add an element to a list?
+What is the difference between append() and insert()?
+How do you remove an element from a list?
+What is the difference between remove() and pop()?
+How do you find the length of a list?
+Write a program to find the largest number in a list.
+Write a program to find the smallest number in a list.
+Write a program to calculate the sum of list elements.
+Write a program to remove duplicates from a list.
+84. What is the output?
+numbers = [10, 20, 30]
+print(numbers[1])
+
+85. What is the output?
+numbers = [1, 2, 3]
+numbers.append(4)
+print(numbers)
+
+####### Tuples, Sets and Dictionaries
+What is a tuple?
+What is the difference between a list and a tuple?
+Are tuples mutable or immutable?
+What is a set?
+Why are duplicate elements not allowed in a set?
+What is a dictionary?
+What is a key-value pair?
+How do you access a value from a dictionary?
+How do you add a new key-value pair to a dictionary?
+student = {
+    "name": "Asha",
+    "age": 21
+}
+
+print(student["name"])
+Find the error:
+student = {
+    "name": "Asha"
+}
+
+print(student["age"])
+97. How can you safely access a missing dictionary key?
+98. What is the output?
+values = {1, 2, 2, 3}
+print(values)
+
+###### Functions
+What is a function?
+Why do we use functions?
+How do you define a function in Python?
+What is a parameter?
+What is an argument?
+What is the difference between print and return?
+Write a function to add two numbers.
+Write a function to check whether a number is even.
+Write a function to find the square of a number.
+What is the output?
+def greet():
+    print("Hello")
+greet()
+
+109. What is the output?
+def add(a, b):
+    return a + b
+
+result = add(5, 3)
+print(result)
+110. Find the error:
+def add(a, b):
+return a + b
+
+##### Basic Hands-On Test - Ippudee raayali folks
+1. Print "Hello, Algonex!"
+2. Accept a student’s name and age and print them
+3. Add two numbers entered by the user
+4. Check whether a number is even or odd
+5. Find the largest of three numbers
+6. Print numbers from 1 to 20
+7. Print the multiplication table of a number
+8. Reverse a string
+9. Find the largest number in a list
+10. Create a dictionary containing a student’s name, course and marks, and print each value
