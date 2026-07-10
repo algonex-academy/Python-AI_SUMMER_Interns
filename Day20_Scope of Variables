@@ -1,10 +1,10 @@
-####Scope of Variables in Python - "From which part of the program can this variable be accessed?"
+####Scope of Variables in Python - It defines "From which part of the program can this variable be accessed?"
 
-A variable is not always available everywhere, its availability depends on where it was created
+A variable result is not always available everywhere, its availability depends on where it was created
 
-Python mainly follows the LEGB rule:
+Python's scope mainly follows the LEGB rule:
 L -> Local
-E -> Enclosing
+E -> Enclosing(Non Local)
 G -> Global
 B -> Built-in
 
@@ -14,8 +14,8 @@ It can be used only inside that function
 def show_student():
     name = "Asha"
     print(name)
-show_student()
-Output: Asha
+show_student() # Asha
+print(name) # Error: V is not defined as it is local
 
 ## But this will fail:
 def show_student():
@@ -26,7 +26,7 @@ print(name)
 # Error: NameError: name 'name' is not defined
 Enduku(Why?): Because name was created inside show_student(). It exists only inside that function.
 
-### Visual picture
+### Visual understanding:
 Outside function
 │
 ├── Cannot access name
@@ -35,24 +35,19 @@ Outside function
       └── name = "Asha"
           Local variable
 
-2. Global Scope - A variable created outside all functions is called a global variable
-It can usually be accessed from anywhere in the file
+2. Global Scope - [A variable created outside all functions is called a global variable]
+-> It can usually be accessed from anywhere in the code file/program
 
-company = "Algonex IT Solutions"
-def show_company():
-    print(company)
-show_company()
+company = "Algonex IT Solutions"                 
+def show_company():                      Output:
+    print(company)                       Algonex IT Solutions
+show_company()                           Algonex IT Solutions
 print(company)
-
-Output:
-Algonex IT Solutions
-Algonex IT Solutions
 
 Here, company is global because it was created outside the function
 
-## Visual picture
+## Visual understanding
 company = "Algonex IT Solutions"   <- Global
-
 show_company()
     └── Can read company
 Outside function
@@ -65,7 +60,7 @@ def student_details():
     print(course)
     print(name)
 student_details()
-print(course)
+print(course) 
 
 Ikkada:
 course -> Global variable
@@ -81,7 +76,6 @@ print(name)    # Error
 
 #### What Happens When Local and Global Variables Have the Same Name?
 name = "Global Asha"
-
 def display():
     name = "Local Rahul"            Output:
     print(name)                        Local Rahul
@@ -89,42 +83,47 @@ def display():
 display()
 print(name)
 
+Example-2:
+name = "Aish"
+def Interns():
+          name="Yash"
+          print(name)
+          print(name)
+Interns()
+print(name)
+
 -> The local variable does not change the global variable
 Python first checks whether the variable exists inside the current function
 
-### Visual picture
-Global scope:
+### Visual understanding
+# Global scope:
 name = "Global Asha"
-
-display() local scope:
+# display() local scope:
 name = "Local Rahul"
 => They are two separate variables even though their names are the same
 
 #### Reading a Global Variable Inside a Function (A function can read a global variable without using the global keyword)
 salary = 50000
-
 def display_salary():
     print(salary)                  Output:
                                        50000
 display_salary()
 => This works because the function is only reading the variable
 
-####Modifying a Global Variable Inside a Function
+####Modifying a Global Variable Inside a Function(USE 'global' keyword)
 #This code does not work:
 count = 0
-
 def increase():
     count = count + 1
     print(count)
-
 increase() # Error: UnboundLocalError
 
 # Python sees this as: count = count + 1
-Since count is assigned inside the function, Python assumes it is a local variable
+-> Since count is assigned inside the function, Python assumes it is a local variable
+=> But the local variable has not yet received a value -> 
 
-But the local variable has not yet received a value -> To modify the global variable, use "global"
+##To modify the global variable -> use "global"
 count = 0
-
 def increase():
     global count
     count = count + 1         Output:
@@ -132,10 +131,50 @@ def increase():
                                1
 increase()
 print(count)
-
 ## Meaning of global
     global count
-Antee: Do not create a new local variable. Use the variable named count from the global scope
+Antee: Do not create a new local variable, Use the variable named count from the global scope
+
+# Example-2:
+c= 10
+def Interns():
+          global c # Do not.......
+          c=c+200
+          print(c) #210
+Interns() 
+print(c) # 210
+
+
+# Enclosing
+T= 10
+def Interns():
+          c=200
+          print(c) # 200
+          def SubInterns():
+                    print(c) #200
+          SubInterns()
+Interns() 
+print(T) # 10
+
+# Use the nonlocal keyword to modify a variable in the enclosing scope(outer function)
+T= 10
+def Interns():
+          c=200
+          print(c) # 200
+          def SubInterns():
+                    nonlocal c
+                    c=300
+                    print(c) # 300
+          SubInterns()
+          print(c) # 300
+Interns() 
+print(T)
+
+
+print(True)
+# This alone will print True, but if you assign a value to True, it will override the built-in boolean value of True. In this case, you have assigned 5600 to True, so when you print(True), it will output 5600 instead of the boolean value True.
+True = 5600
+print(True) # SyntaxError: cannot assign to True as it is built-in keyword
 
 ####The LEGB Rule
 When Python sees a variable name, it searches in this order:
