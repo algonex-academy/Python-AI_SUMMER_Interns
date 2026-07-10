@@ -41,4 +41,4 @@ employee2 = Employee("Rahul", 70000)
 employee1.show_details()
 employee2.show_details()
 
-
+Variables → data types → conditions → loops → collections → functions → scope → error handling → modules → OOP
