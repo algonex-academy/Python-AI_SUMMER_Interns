@@ -1,0 +1,186 @@
+####Scope of Variables in Python - "From which part of the program can this variable be accessed?"
+
+A variable is not always available everywhere, its availability depends on where it was created
+
+Python mainly follows the LEGB rule:
+L -> Local
+E -> Enclosing
+G -> Global
+B -> Built-in
+
+1. Local Scope: A variable created inside a function is called a local variable
+It can be used only inside that function
+
+def show_student():
+    name = "Asha"
+    print(name)
+show_student()
+Output: Asha
+
+## But this will fail:
+def show_student():
+    name = "Asha"
+show_student()
+print(name)
+
+# Error: NameError: name 'name' is not defined
+Enduku(Why?): Because name was created inside show_student(). It exists only inside that function.
+
+### Visual picture
+Outside function
+│
+├── Cannot access name
+│
+└── show_student()
+      └── name = "Asha"
+          Local variable
+
+2. Global Scope - A variable created outside all functions is called a global variable
+It can usually be accessed from anywhere in the file
+
+company = "Algonex IT Solutions"
+def show_company():
+    print(company)
+show_company()
+print(company)
+
+Output:
+Algonex IT Solutions
+Algonex IT Solutions
+
+Here, company is global because it was created outside the function
+
+## Visual picture
+company = "Algonex IT Solutions"   <- Global
+
+show_company()
+    └── Can read company
+Outside function
+    └── Can also read company
+
+## Local and Global Variables Together
+course = "Python"
+def student_details():
+    name = "Rahul"
+    print(course)
+    print(name)
+student_details()
+print(course)
+
+Ikkada:
+course -> Global variable
+name   -> Local variable
+
+##The function can access both:
+print(course)
+print(name) 
+
+-> But outside the function, only course is available
+print(course)  # Works
+print(name)    # Error
+
+#### What Happens When Local and Global Variables Have the Same Name?
+name = "Global Asha"
+
+def display():
+    name = "Local Rahul"            Output:
+    print(name)                        Local Rahul
+                                       Global Asha
+display()
+print(name)
+
+-> The local variable does not change the global variable
+Python first checks whether the variable exists inside the current function
+
+### Visual picture
+Global scope:
+name = "Global Asha"
+
+display() local scope:
+name = "Local Rahul"
+=> They are two separate variables even though their names are the same
+
+#### Reading a Global Variable Inside a Function (A function can read a global variable without using the global keyword)
+salary = 50000
+
+def display_salary():
+    print(salary)                  Output:
+                                       50000
+display_salary()
+=> This works because the function is only reading the variable
+
+####Modifying a Global Variable Inside a Function
+#This code does not work:
+count = 0
+
+def increase():
+    count = count + 1
+    print(count)
+
+increase() # Error: UnboundLocalError
+
+# Python sees this as: count = count + 1
+Since count is assigned inside the function, Python assumes it is a local variable
+
+But the local variable has not yet received a value -> To modify the global variable, use "global"
+count = 0
+
+def increase():
+    global count
+    count = count + 1         Output:
+    print(count)               1
+                               1
+increase()
+print(count)
+
+## Meaning of global
+    global count
+Antee: Do not create a new local variable. Use the variable named count from the global scope
+
+####The LEGB Rule
+When Python sees a variable name, it searches in this order:
+1. Local
+2. Enclosing
+3. Global
+4. Built-in
+
+Example:
+name = "Global"
+def outer():
+    name = "Enclosing"
+    def inner():
+        name = "Local"
+        print(name)
+    inner()
+outer()
+
+Output: Local
+Python finds name in the local scope first, so it stops searching
+
+
+#####Scope Using a Real Student Example
+institute = "Algonex IT Solutions"
+def register_student(student_name):
+    course = "Python"
+    def display():
+        batch = "Morning Batch"
+        print("Institute:", institute)
+        print("Student:", student_name)
+        print("Course:", course)
+        print("Batch:", batch)
+    display()
+register_student("Asha")
+
+Scope details chudandi:
+institute     -> Global
+student_name  -> Local to register_student
+course        -> Local to register_student
+                Enclosing for display
+batch         -> Local to display
+print         -> Built-in
+
+Scope         Created where?              Accessible where?     Keyword used to modify
+ Local      Inside a function         Inside that function      No keyword             
+ Enclosing | Inside an outer function | Inner function       | nonlocal             
+ Global    | Outside all functions      Across the module    | global               
+ Built-in     Provided by Python       | Almost everywhere      Usually not modified   
