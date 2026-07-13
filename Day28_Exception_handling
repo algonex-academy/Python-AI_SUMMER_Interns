@@ -14,15 +14,15 @@ Imagine:
 - Instagram crashes
 - Banking App crashes -> Not acceptable
 
-=> An exception is an unexpected event that interrupts normal program execution
-# Examples:
+=> An exception is an unexpected event/errors that interrupts normal program execution 
+# Exception Examples:
 - Division by Zero
 - Wrong Input Type
 - File Not Found
 - Database Connection Failure
 - API Failure....
 
-## Without handling:
+## Without error handling:
 num = int(input("Enter Number: "))
 print(100 / num) # Program may crash
 
@@ -35,13 +35,9 @@ except:
 
 Try Block
       ↓
-No Error ?
-      ↓
-Run Normally
+No Error ? -> Run Normally
 
-Error ?
-      ↓
-Jump to Except Block
+Error ? -> Jump to Except Block
 
 ## Handling Specific Errors
 try:
@@ -61,9 +57,10 @@ except:
 else:
     print("Program Executed Successfully")
 
-## finally Block - Always executes
+## finally Block - Always executes with or without errors
 try:
     num = int(input())
+    print(num) # 1.2
 except:
     print("Error")
 finally:
