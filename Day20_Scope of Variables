@@ -189,11 +189,11 @@ def outer():
     name = "Enclosing"
     def inner():
         name = "Local"
-        print(name)
+        print(name) # Local
     inner()
 outer()
+print(name) # Global
 
-Output: Local
 Python finds name in the local scope first, so it stops searching
 
 
