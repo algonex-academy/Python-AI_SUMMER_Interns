@@ -58,7 +58,7 @@ if age >= 18
     print("Eligible")
 
 ########## Loops
-41. What is a loop?
+41. What is a loop? (Loop is an iterator which iterates/repeates/calls all elements over a range of elements, sequence of elements)
 What is the difference between a for loop and a while loop?
 What does the range() function do?
 Write a program to print numbers from 1 to 10.
