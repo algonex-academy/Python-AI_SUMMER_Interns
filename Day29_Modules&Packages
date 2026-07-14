@@ -1,38 +1,31 @@
 Python Modules & Packages
 
 Suppose You Write Everything in One File
-Imagine you're building a Student Management System -Your file looks like this
-### student.py(single backend file)
-Login Code
-Attendance Code
-Fee Management
-Certificate Generation
-Email Code
-SMS Code
-Reports
-Database
-Result Analysis
+Scenario: Imagine you're building a Student Management System -Your file looks like this
+### student.py(single backend file) consists
+Login Code, Attendance Code, Fee Management, Certificate Generation
+Email Code, SMS Code
+Reports, Database, Result Analysis
 Payment
-Resume Generator
-Interview Module
-Placement Module -> 10,000+ ,Can you manage this?
+Resume Generator, Interview Module, Placement Module -> 10,000+ ,Can you manage this?
 
-The Real Problem - Imagine 10 developers working together
+The Real Problem - Imagine 10 developers working together at a time like:
 Dev-1 edits Login
 Developer-2 edits Attendance
-Developer-3 edits Payment...
+Dev-3 edits Payment...
 But everyone edits the same file -> Result?(Conflicts, Errors, Merge Problems, Impossible Maintenance)
 
 Algonex Solution: Break software into small pieces
 main.py - 10000 lines
 ## Now the software looks like
-login.py
-attendance.py
-payment.py
-student.py
-reports.py
-database.py
-utils.py # Every single file performs one responsibility called 'Modular Programming'
+Student_Mang_System/ -> Folder/Package
+    login.py
+    attendance.py
+    payment.py
+    student.py       -> Files/Modules
+    reports.py
+    database.py
+    utils.py # Now every single file performs one responsibility called 'Modular Programming'
 
 #### Module - A Python file (.py) containing variables,functions or classes
 # .py file is a module (Manam yee .py file create chesinaa adi moduleyee)
@@ -47,6 +40,8 @@ def sub(a,b):
 import calculator
 print(calculator.add(10,20)) # Ikkada Did we copy functions? Kadhu -We imported them
 
+Casio_Project/ (Folder/Package)
+    | 
 calculator.py(module/file)
     |
 Contains
@@ -57,6 +52,10 @@ Contains
 main.py (Another module/.py file)
    |
 import calculator (To use particular func result in main.py)
+
+from calculator import add
+from Casio_Project import calculator
+print(add())
 
 ### Different Ways to Import
 # Method 1
