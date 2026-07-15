@@ -57,7 +57,7 @@ from calculator import add
 from Casio_Project import calculator
 print(add())
 
-### Different Ways to Import
+### Different Ways to Importing from modules/packages
 # Method 1
 import calculator
 calculator.add()
@@ -90,50 +90,53 @@ career_os
 ├── email.py
 └── main.py  -> Now every developer gets one file for work cool man
 
-### Built-in Modules- Existed modules in Python
-# Example
+### Built-in Modules- Which are already existed modules in Python 
 import math
-print(math.sqrt(25)) # 5
+print(math.sqrt(25)) # 5.0
+print(math.pow(2,5)) # 32.0
 
 # Random
 import random
 print(random.randint(1,100))
 import random
-print(random.randint(1000,9999)) #4-digit OTP System
+print(random.randint(1000,9999)) # 4-digit OTP System
 
 # OS
 import os
-print(os.getcwd()) #Current Working Directory gives working folder path
+print(os.getcwd()) # c:\Users\pasal\OneDrive\Documents\Desktop\Frontend_Classes
+#Current Working Directory gives working folder path
 
 # Datetime
 from datetime import datetime
 print(datetime.now()) # 2026-07-01 10:49:05.813888
+print(datetime.now().date()) # 2026-07-01
+print(datetime.now().time()) # 12:57:55.081796
 
 # User Defined Module (Which is created by a user)
-# Create - employee.py(module)
+# Create - employee.py(module 1)
 def display():
     print("Employee Module")
 
-# Main.py(Another module)
+# Main.py(Another module 2)
 import employee
 employee.display() #Employee Module
 
-### Packages 
+### Packages/Directory
 Module -> Single Python File
 Package(Folder) -> Collection of Modules(.py files)
 
-utilities # folder(package)
+utilities #folder(package)
 ├── calculator.py
 ├── validation.py
 ├── email.py
 ├── sms.py
 
-#Import From Package
+#Importing From Package
 from utilities import calculator
 print(calculator.add(10,20))
 
 # Oka Imagine a Banking Software System gurinchi chudham
-banking(main package)
+banking(main package/folder)
 ├── accounts(sub packages)
 │      ├── savings.py
 │      ├── current.py
