@@ -1,4 +1,5 @@
 File Handling in Python
+File handling means creating, opening, reading, writing, updating, and deleting files using Python
 
 Why File Handling?
 Until now: name = "BalajiNBKR" # Data lives in RAM for temparory purpose
@@ -10,13 +11,17 @@ Until now: name = "BalajiNBKR" # Data lives in RAM for temparory purpose
 - Update Data
 - Delete Data
 
-# Realtime Examples:
-Student Records
-Resume Data
-Attendance Reports
-Logs
-Chat Messages
-Bank Transactions
+Applications use files to store information permanently, such as:
+- Application logs
+-> Customer records
+- Configuration settings
+-> CSV reports
+-> JSON API responses
+- Images and PDF documents
+-> Error reports
+- >Transaction details
+
+=> Unlike variables, file data remains available even after the program stops
 
 Real Life Example
 Imagine Instagram -> User creates a post
@@ -72,14 +77,19 @@ Temporary Memory (RAM)       Permanent Storage (Disk)
     |                                 | 
  Program Ends - Data Lost        Hard Disk - Data Saved Permanently
 
-Python File Lifecycle: Every file operation has 4 steps(CRUD)
-1. Open File
+Python File Lifecycle: Every file operation has few steps(CRUD) [Basic File-Handling Process]
+Identify the file path
+     |
+ Open File
       |
-2. Read / Write
+ Read / Write
       |
-3. Save Changes
+Save Changes
       |
-4. Close File
+ Close File
+
+=> Python provides the built-in open() function
+file = open("employees.txt", "r")
 
 Imagine Intern_students.txt fileloo mee names anni unnay:
 ## Step-1: Opening a File
@@ -88,26 +98,58 @@ file = open("Intern_students.txt","r")
 -> Intern_students.txt: Which file? anii
 -> "r": Open for reading
 
-## File Modes
- Mode       Meaning         
- r    | Read            
- w    | Write           
- a    | Append          
- x    | Create New File 
- r+   | Read + Write    
- a+   | Append + Read   
+After completing the operation: file.close()
+However, manually closing files is not considered the best approach. Industry applications normally use the with statement
 
-# Read Mode('r')
+##File Opening Modes
+ Mode     Means                    Use case                             
+ 'r'  | Read             Read an existing file                
+ `w`  | Write             Create or overwrite a file           
+ 'a'  | Append           Add data to the end                  
+ `x`  | Create             Create a new file; fail if it exists 
+ 'r+' | Read and write   Read and modify a file               
+ `w+` | Write and read   Overwrite, then read                 
+ 'a+' | Append and read  Add data and read                    
+ 'rb' | Read binary      Images, PDFs, videos                 
+ 'wb' | Write binary         Save images, PDFs, downloads         
+
+3. Opening and Closing a File
+### mana Traditional method
+file = open("employees.txt", "r")
+content = file.read()
+print(content)
+file.close()
+-> The disadvantage is that the file might remain open when an error occurs before close().
+
+## Recommended industry method
+with open("employees.txt", "r") as file:
+    content = file.read()
+    print(content)
+
+-> The with statement automatically closes the file
+This is the preferred approach because it:
+- Prevents resource leaks
+- Automatically closes the file
+- Makes the code cleaner
+- Handles unexpected errors more safely
+
+4. Reading Data from a File
+Suppose employees.txt contains:
+101,Afreen,Software Engineer
+102,Rahul,QA Engineer
+103,Sana,Data Analyst
+
+# method-1: Read Mode('r'): Reads the complete file as one string.
 Suppose 'Algo_students.txt' has Jay, Sumanth, Dilli, Priya, Harshitha...
 file = open("Algo_students.txt","r")
 print(file.read())
 file.close()
 
-## readline() - To get only one line
+## method-2: readline() - To get only one line
 file = open("Algo_students.txt","r")
 print(file.readline()) # Only one line
 
-## readlines() - To run multiple lines
+## readlines() - To run multiple lines /Reads all lines and returns a list
 file = open("Algo_students.txt","r")
 print(file.readlines()) # ['Python\n','SQL\n','AI'] - List return avuthundi
 
