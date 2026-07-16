@@ -5,23 +5,20 @@ Why File Handling?
 Until now: name = "BalajiNBKR" # Data lives in RAM for temparory purpose
 # Malli When program closes: Data Lost
 
-## Real applications uses (CRUD-Create, read, update, delete)
+## Real applications uses (CRUD-Create, read, update, delete) to deal with files
 - Store Data(create)
-- Read Data
+- Read/call Data with filename
 - Update Data
 - Delete Data
 
-Applications use files to store information permanently, such as:
-- Application logs
--> Customer records
-- Configuration settings
--> CSV reports
+Applications use files to store information permanently such as:
+-> Application logs/Customer records
+-> Configuration settings/CSV reports
 -> JSON API responses
-- Images and PDF documents
--> Error reports
-- >Transaction details
+-> Images and PDF documents
+-> Error reports/Transaction details
 
-=> Unlike variables, file data remains available even after the program stops
+=> Unlike variables, file data remains available permanently even after the program close/stops
 
 Real Life Example
 Imagine Instagram -> User creates a post
@@ -34,10 +31,10 @@ The Problem: Imagine you're building a Student Management System
 A student registers
 Name : 'Jaya Krishna'
 Age  : 22
-Course : Python
+Course : 'Python'
 
 You store it like this:
-student = {
+student1 = {
     "name": "Jaya Krishna",
     "age": 22,
     "course": "Python"
@@ -45,8 +42,6 @@ student = {
 
 Everything works, But when you close the program... -> Student Record Lost 
 Is that acceptable? -> Comapanylu user data loss cheskovu kadaa
-
-
 
 ## File antee enti?
 A file is simple container for storing data/information permanently
@@ -57,11 +52,10 @@ marks.json
 resume.pdf
 sales.xlsx 
 
-### Imagine WhatsApp
+### Imagine WhatsApp App
 You send: Hello
 If WhatsApp stores it only in variables: message = "Hello"
-The moment the server restarts:
-All Messages Lost -> Impossible
+The moment the server restarts: All Messages Lost -> Impossible
 Instead, WhatsApp stores messages inside databases/files -> That's file handling
 
 Memory(Variale) vs File
@@ -77,19 +71,19 @@ Temporary Memory (RAM)       Permanent Storage (Disk)
     |                                 | 
  Program Ends - Data Lost        Hard Disk - Data Saved Permanently
 
-Python File Lifecycle: Every file operation has few steps(CRUD) [Basic File-Handling Process]
+Python's File Lifecycle: Every file operation has few steps(CRUD) [Basic File-Handling Process]
 Identify the file path
      |
  Open File
       |
- Read / Write
+ Read /Write
       |
 Save Changes
       |
  Close File
 
-=> Python provides the built-in open() function
-file = open("employees.txt", "r")
+=> Python provides the built-in open() function to open a file
+file = open("employees.txt", "r") 
 
 Imagine Intern_students.txt fileloo mee names anni unnay:
 ## Step-1: Opening a File
@@ -103,30 +97,29 @@ However, manually closing files is not considered the best approach. Industry ap
 
 ##File Opening Modes
  Mode     Means                    Use case                             
- 'r'  | Read             Read an existing file                
- `w`  | Write             Create or overwrite a file           
- 'a'  | Append           Add data to the end                  
- 'x'  | Create             Create a new file; fail if it exists 
- 'r+' | Read and write   Read and modify a file               
- `w+` | Write and read   Overwrite, then read                 
- 'a+' | Append and read  Add data and read                    
- 'rb' | Read binary      Images, PDFs, videos                 
- 'wb' | Write binary         Save images, PDFs, downloads         
+ 'r'  | Read             -> Read an existing file                
+ 'w'  | Write            -> Create or overwrite a file           
+ 'a'  | Append           -> Add data to the end                  
+ 'x'  | Create           -> Create a new file; fail if it exists 
+ 'r+' | Read and write   -> Read and modify a file               
+ 'w+' | Write and read   -> Overwrite, then read                 
+ 'a+' | Append and read  -> Add data and read                    
+ 'rb' | Read binary      -> Images, PDFs, videos                 
+ 'wb' | Write binary     -> Save images, PDFs, downloads         
 
-3. Opening and Closing a File
-### mana Traditional method
+1. Opening and Closing a File
+### mana Traditional method 
 file = open("employees.txt", "r")
 content = file.read()
 print(content)
 file.close()
--> The disadvantage is that the file might remain open when an error occurs before close().
+-> The disadvantage is that the file might remain open when an error occurs before close()
 
 ## Recommended industry method
 with open("employees.txt", "r") as file:
     content = file.read()
-    print(content)
+    print(content) -> The with statement automatically closes the file
 
--> The with statement automatically closes the file
 This is the preferred approach because it:
 - Prevents resource leaks
 - Automatically closes the file
