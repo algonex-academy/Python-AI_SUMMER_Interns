@@ -106,7 +106,7 @@ However, manually closing files is not considered the best approach. Industry ap
  'r'  | Read             Read an existing file                
  `w`  | Write             Create or overwrite a file           
  'a'  | Append           Add data to the end                  
- `x`  | Create             Create a new file; fail if it exists 
+ 'x'  | Create             Create a new file; fail if it exists 
  'r+' | Read and write   Read and modify a file               
  `w+` | Write and read   Overwrite, then read                 
  'a+' | Append and read  Add data and read                    
@@ -145,25 +145,88 @@ file = open("Algo_students.txt","r")
 print(file.read())
 file.close()
 
-## method-2: readline() - To get only one line
+-> If a file contains millions of records, read() loads everything into memory which can cause high memory consumption
+## method-2: readline() - To get only one line at a time
 file = open("Algo_students.txt","r")
 print(file.readline()) # Only one line
 
-## readlines() - To run multiple lines /Reads all lines and returns a list
+with open("employees.txt", "r") as file:
+    first_employee = file.readline()
+    second_employee = file.readline()
+
+print(first_employee)
+print(second_employee)
+
+## 3. readlines() - To run multiple lines /Reads all lines and returns a list
 file = open("Algo_students.txt","r")
 print(file.readlines()) # ['Python\n','SQL\n','AI'] - List return avuthundi
 
+with open("employees.txt", "r") as file:
+    employees = file.readlines()
 
+for employee in employees:
+    print(employee.strip())
+# The strip() method removes spaces and newline characters
+
+Method 4: Direct iteration - This is the best method for large files
+with open("employees.txt", "r") as file:
+    for line in file:
+        print(line.strip())
+# Python reads one line at a time instead of loading the complete file into memory
+
+
+### 5 Part - Writing Data to a File (The "w" mode creates a new file or overwrites an existing file)
 ## Writing Data('w')
 file = open("Algo_students.txt","w")
 file.write("Ganesh Pasala")
 file.close() # It Overwrites the entire 'Algo_students.txt' with 'Ganesh Pasala'
 
-## Append Data('a')
+with open("report.txt", "w") as file:
+    file.write("Daily Application Report\n")
+    file.write("Successful requests: 950\n")
+    file.write("Failed requests: 12\n")
+
+### Important warnin - The "w" mode removes all existing content
+For example, suppose report.txt already contains data 
+Running this:
+with open("report.txt", "w", encoding="utf-8") as file:
+    file.write("New report") # will replace the entire existing file
+
+6. Writing Multiple Lines - Use writelines() to write multiple strings
+employees = [
+    "101,Afreen,Software Engineer\n",
+    "102,Rahul,QA Engineer\n",
+    "103,Sana,Data Analyst\n",
+]
+
+with open("employees.txt", "w") as file:
+    file.writelines(employees)
+# writelines() does not automatically add newline characters. You must include \n.
+
+A cleaner alternative entantee:
+employees = [
+    "101,Afreen,Software Engineer",
+    "102,Rahul,QA Engineer",
+    "103,Sana,Data Analyst",
+]
+
+with open("employees.txt", "w") as file:
+    file.write("\n".join(employees))
+
+## 7. Append Data('a') - The "a" mode adds data without deleting existing content
 file = open("Algo_students.txt","a")
 file.write("\nAnu")
 file.close() # Nothing removed
 Append means: Add New Data
+
+with open("employees.txt", "a") as file:
+    file.write("\n104,John,DevOps Engineer")
+### This is commonly used for:
+- Application logs
+- Audit history
+-User activity records
+- Transaction history
+- Daily attendance records
 
 ## Pynavi normal kaani ippudu Best Practice: 'with' Statement tho chudham
 # Aviod of writing like this which won't close file without file.close()
@@ -209,7 +272,86 @@ Python
 SQL
 AI # Reads everything
 
+######## Real-Time Example: Application Log File
+[ Suppose a backend application needs to record every user login ]
 
+from datetime import datetime
+def record_login(username: str, status: str) -> None:
+    timestamp = datetime.now().isoformat(timespec="seconds")
+
+    log_message = (
+        f"{timestamp} | username={username} | status={status}\n"
+    )
+
+    with open("login_activity.log", "a", encoding="utf-8") as file:
+        file.write(log_message)
+record_login("afreen", "SUCCESS")
+record_login("rahul", "FAILED")
+
+# Generated file:
+2026-07-16T09:30:20 | username=afreen | status=SUCCESS
+2026-07-16T09:31:05 | username=rahul | status=FAILED
+
+
+### 9. Checking Whether a File Exists - Opening a missing file in "r" mode causes a FileNotFoundError
+
+Using pathlib:
+from pathlib import Path
+file_path = Path("employees.txt")
+
+if file_path.exists():
+    print("File exists")
+else:
+    print("File does not exist")
+
+## Check whether it is actually a file:
+if file_path.is_file():
+    print("This is a valid file")
+
+## Check whether a folder exists:
+folder_path = Path("reports")
+if folder_path.is_dir():
+    print("Reports folder exists")
+
+10. Handling File Errors - Never assume that a file will always exist or be accessible
+try:
+    with open("employees.txt", "r", encoding="utf-8") as file:
+        content = file.read()
+        print(content)
+
+except FileNotFoundError:
+    print("The requested file was not found.")
+
+except PermissionError:
+    print("You do not have permission to access this file.")
+
+except UnicodeDecodeError:
+    print("The file encoding is not supported.")
+
+except OSError as error:
+    print(f"Operating system error: {error}")
+
+#### 10.Renaming and Moving Files
+# Rename
+from pathlib import Path
+old_path = Path("report.txt")
+new_path = Path("daily_report.txt")
+
+old_path.rename(new_path)
+
+#Move
+import shutil
+shutil.move(
+    "daily_report.txt",
+    "archive/daily_report.txt",
+)
+#Copy
+import shutil
+shutil.copy2(
+    "daily_report.txt",
+    "backup/daily_report.txt",
+)
+## copy2() attempts to preserve file metadata such as modification time
 
 ## Interview Questions chudnadi
 1. What is file handling?
