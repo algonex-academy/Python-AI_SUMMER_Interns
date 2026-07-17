@@ -126,19 +126,21 @@ This is the preferred approach because it:
 - Makes the code cleaner
 - Handles unexpected errors more safely
 
-4. Reading Data from a File
+2. Reading Data from a File
 Suppose employees.txt contains:
-101,Afreen,Software Engineer
+101,Afreen,Software Engineer     
 102,Rahul,QA Engineer
 103,Sana,Data Analyst
 
-# method-1: Read Mode('r'): Reads the complete file as one string.
-Suppose 'Algo_students.txt' has Jay, Sumanth, Dilli, Priya, Harshitha...
-file = open("Algo_students.txt","r")
+# method-1: Read Mode('r'): Reads the complete file as one string
+file = open("employees.txt","r")
 print(file.read())
 file.close()
 
+with open("employees.txt", "r") as e:
+       print(e.read())
 -> If a file contains millions of records, read() loads everything into memory which can cause high memory consumption
+
 ## method-2: readline() - To get only one line at a time
 file = open("Algo_students.txt","r")
 print(file.readline()) # Only one line
@@ -156,7 +158,6 @@ print(file.readlines()) # ['Python\n','SQL\n','AI'] - List return avuthundi
 
 with open("employees.txt", "r") as file:
     employees = file.readlines()
-
 for employee in employees:
     print(employee.strip())
 # The strip() method removes spaces and newline characters
@@ -169,7 +170,7 @@ with open("employees.txt", "r") as file:
 # Python reads one line at a time instead of loading the complete file into memory
 
 
-### 5 Part - Writing Data to a File (The "w" mode creates a new file or overwrites an existing file)
+###Part-3 - Writing Data to a File (The "w" mode creates a new file or overwrites an existing file)
 ## Writing Data('w')
 file = open("Algo_students.txt","w")
 file.write("Ganesh Pasala")
