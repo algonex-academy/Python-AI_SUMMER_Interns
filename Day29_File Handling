@@ -164,6 +164,7 @@ for employee in employees:
 Method 4: Direct iteration - This is the best method for large files
 with open("employees.txt", "r") as file:
     for line in file:
+        employee = line.strip()
         print(line.strip())
 # Python reads one line at a time instead of loading the complete file into memory
 
@@ -179,7 +180,7 @@ with open("report.txt", "w") as file:
     file.write("Successful requests: 950\n")
     file.write("Failed requests: 12\n")
 
-### Important warnin - The "w" mode removes all existing content
+### Important warnin entantee- The "w" mode removes all existing content
 For example, suppose report.txt already contains data 
 Running this:
 with open("report.txt", "w", encoding="utf-8") as file:
@@ -287,8 +288,7 @@ record_login("rahul", "FAILED")
 
 
 ### 9. Checking Whether a File Exists - Opening a missing file in "r" mode causes a FileNotFoundError
-
-Using pathlib:
+#Using pathlib:
 from pathlib import Path
 file_path = Path("employees.txt")
 
