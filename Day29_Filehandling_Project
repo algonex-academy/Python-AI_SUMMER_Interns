@@ -1,0 +1,79 @@
+Real-Time Industry Problem 1: Process a Customer CSV File
+
+---- Business requirement ardam cheskovali mundhu----
+A company receives a daily customer file:
+customer_id,name,email,status
+101,Afreen,afreen@example.com,active
+102,Rahul,rahul@example.com,inactive
+103,Priya,priya@example.com,active
+
+The application must:
+- Read the file
+- Validate each customer
+- Keep only active customers
+- Write them into a new output file
+- Record rejected rows
+
+Step 1: Read the CSV
+import csv
+with open("customers.csv", "r", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+    for row in reader:
+        print(row)
+# Each row becomes a dictionary:
+{
+    "customer_id": "101",
+    "name": "Afreen",
+    "email": "afreen@example.com",
+    "status": "active"
+}
+
+# Step 2: Validate and separate records
+import csv
+
+active_customers = []
+rejected_customers = []
+
+with open("customers.csv", "r", newline="", encoding="utf-8") as file:
+    reader = csv.DictReader(file)
+
+    for row_number, row in enumerate(reader, start=2):
+        customer_id = row["customer_id"].strip()
+        name = row["name"].strip()
+        email = row["email"].strip()
+        status = row["status"].strip().lower()
+
+        if not customer_id or not name or "@" not in email:
+            row["rejection_reason"] = "Invalid customer data"
+            row["row_number"] = row_number
+            rejected_customers.append(row)
+            continue
+
+        if status == "active":
+            active_customers.append(row)
+
+# Step 3: Write active customers
+fieldnames = ["customer_id", "name", "email", "status"]
+with open("active_customers.csv","w",newline="") as file:
+    writer = csv.DictWriter(file, fieldnames=fieldnames)
+
+    writer.writeheader()
+    writer.writerows(active_customers)
+
+##Step 4: Write rejected records
+rejected_fields = [
+    "customer_id",
+    "name",
+    "email",
+    "status",
+    "rejection_reason",
+    "row_number"
+]
+
+with open("rejected_customers.csv","w",newline="",) as file:
+    writer = csv.DictWriter(file, fieldnames=rejected_fields)
+
+    writer.writeheader()
+    writer.writerows(rejected_customers)
+####Never silently ignore invalid data,Keep a rejected-record file so operations teams can investigate it
+
