@@ -346,6 +346,22 @@ shutil.copy2(
 )
 ## copy2() attempts to preserve file metadata such as modification time
 
+# Delete a file
+from pathlib import Path
+file_path = Path("temporary.txt")
+if file_path.exists():
+    file_path.unlink()
+
+# Delete an empty directory
+directory = Path("old_reports")
+if directory.exists():
+    directory.rmdir()
+
+# Delete a directory with contents
+import shutil
+shutil.rmtree("old_reports")
+# Use rmtree() carefully because it permanently deletes the directory tree
+
 ## Interview Questions chudnadi
 1. What is file handling?
 2. Why do we need file handling
