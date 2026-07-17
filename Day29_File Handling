@@ -176,39 +176,29 @@ file = open("Algo_students.txt","w")
 file.write("Ganesh Pasala")
 file.close() # It Overwrites the entire 'Algo_students.txt' with 'Ganesh Pasala'
 
-with open("report.txt", "w") as file:
+with open("employees.txt", "w") as file:
     file.write("Daily Application Report\n")
     file.write("Successful requests: 950\n")
     file.write("Failed requests: 12\n")
+# # This 'w' will remove all old data in employees.txt and write new data
 
-### Important warnin entantee- The "w" mode removes all existing content
+### Important warning entantee- The "w" mode removes all existing content
 For example, suppose report.txt already contains data 
 Running this:
 with open("report.txt", "w", encoding="utf-8") as file:
     file.write("New report") # will replace the entire existing file
 
-6. Writing Multiple Lines - Use writelines() to write multiple strings
-employees = [
-    "101,Afreen,Software Engineer\n",
-    "102,Rahul,QA Engineer\n",
-    "103,Sana,Data Analyst\n",
-]
-
+4. Writing Multiple Lines - Use writelines() to write multiple strings
+employees = ["101,Afreen,Software Engineer\n","102,Rahul,QA Engineer","103,Sana,Data Analyst"]
 with open("employees.txt", "w") as file:
     file.writelines(employees)
-# writelines() does not automatically add newline characters. You must include \n.
+# writelines() does not automatically add newline characters, You must include \n
 
-A cleaner alternative entantee:
-employees = [
-    "101,Afreen,Software Engineer",
-    "102,Rahul,QA Engineer",
-    "103,Sana,Data Analyst",
-]
-
+A cleaner alternative for new lines:
 with open("employees.txt", "w") as file:
     file.write("\n".join(employees))
 
-## 7. Append Data('a') - The "a" mode adds data without deleting existing content
+## 5. Append Data('a') - The "a" mode adds data without deleting existing content
 file = open("Algo_students.txt","a")
 file.write("\nAnu")
 file.close() # Nothing removed
@@ -253,19 +243,11 @@ with open("Algo_students.txt","r") as file:
 
 # Reading Line by Line with exception
 try:
-          with open("Algo_student.txt","r") as file:
+          with open("employee.txt","r") as file:
                     for line in file:
                               print(line)
 except:
           print("File name sari chuskondi")
-
-### Reading Methods
-with open("skills.txt","r") as file:
-    print(file.read())
-# Output
-Python
-SQL
-AI # Reads everything
 
 ######## Real-Time Example: Application Log File
 [ Suppose a backend application needs to record every user login ]
@@ -288,7 +270,7 @@ record_login("rahul", "FAILED")
 2026-07-16T09:31:05 | username=rahul | status=FAILED
 
 
-### 9. Checking Whether a File Exists - Opening a missing file in "r" mode causes a FileNotFoundError
+### 6. Checking Whether a File Exists - Opening a missing file in "r" mode causes a FileNotFoundError
 #Using pathlib:
 from pathlib import Path
 file_path = Path("employees.txt")
@@ -298,7 +280,7 @@ if file_path.exists():
 else:
     print("File does not exist")
 
-## Check whether it is actually a file:
+## Check whether it is actually a file or not:
 if file_path.is_file():
     print("This is a valid file")
 
@@ -325,26 +307,22 @@ except UnicodeDecodeError:
 except OSError as error:
     print(f"Operating system error: {error}")
 
-#### 10.Renaming and Moving Files
+#### 7.Renaming and Moving Files
 # Rename
 from pathlib import Path
-old_path = Path("report.txt")
-new_path = Path("daily_report.txt")
-
-old_path.rename(new_path)
+def rename():
+    old_path = Path("report.txt")
+    new_path = Path("daily_report.txt")
+    return old_path.rename(new_path)
+rename() # Here clicking rename in file folder means calling function which runs and returns a modified file name
 
 #Move
 import shutil
-shutil.move(
-    "daily_report.txt",
-    "archive/daily_report.txt",
-)
+shutil.move("daily_report.txt","archive/daily_report.txt",)
+
 #Copy
 import shutil
-shutil.copy2(
-    "daily_report.txt",
-    "backup/daily_report.txt",
-)
+shutil.copy2("daily_report.txt","backup/daily_report.txt",)
 ## copy2() attempts to preserve file metadata such as modification time
 
 # Delete a file
@@ -441,7 +419,7 @@ def view_students():
             if len(data) == 0:
                 print("\nNo Student Records Dorakaledhu\n")
                 return
-            print("\n------ STUDENT RECORDS chudhama fokls ------")
+            print("\n------ STUDENT RECORDS chudhama folks ------")
             
 for student in data:
                 name, course, cgpa = student.strip().split(",")
