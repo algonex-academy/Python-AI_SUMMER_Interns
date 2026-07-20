@@ -25,7 +25,7 @@ How does a college ERP store thousands of students?
 # Ikkadee Objects use avuthaay
 
 OOP antee?
-Object-Oriented Programming is a programming paradigm that organizes software around objects rather than individual variables and functions
+Object-Oriented Programming is a programming way that organizes software around objects rather than individual variables and functions
 -> OOP is a way of designing software by creating real-world objects with properties and behaviors
 
 Real World Example - Consider a Student
@@ -41,27 +41,121 @@ Attend Class
 Write Exam
 Submit Assignment
 
-In OOP:
-Properties -> Attributes
-Behaviors -> Methods
+In OOP we create objects that contain:
+Data(Properties/Attributres) — information about the object
+Behaviour(Mentods/Functions) — actions the object can perform
 
+Complete Learning Path chudandii
+We will learn OOP in this order:
+->Why OOP is needed
+Classes and objects
+Attributes and methods
+->The self keyword
+-The __init__() constructor
+- Instance variables
+- Class variables
+- Instance, class and static methods
+ -> Encapsulation
+ -> Inheritance
+ -> Method overriding
+ -> Polymorphism
+ -> Abstraction
+ -> Composition
+ -> Magic methods
+Real-time projects
+
+Before OOP, you should understand all this folks: Variables, Data types, Conditions,Loops,Functions, Parameters and return values, Local and global variables
+Step 1: Why Do We Need OOP? chudhama: Suppose we want to store information about three students
+# Without OOPs
+student1_name = "Basappa"
+student1_age = 25
+student1_course = "Python"
+
+student2_name = "Anitha"
+student2_age = 22
+student2_course = "Data Science"
+
+student3_name = "Nanda"
+student3_age = 23
+student3_course = "AI" ## This works, but it becomes difficult when we have 100 or 1,000 students
+
+# We might use dictionaries anochu meeru:
+student1 = {
+    "name": "Nanda",
+    "age": 25,
+    "course": "Python"
+}
+
+student2 = {
+    "name": "Anitha",
+    "age": 22,
+    "course": "Data Science"
+} ## This is better, but we still do not have a proper reusable structure -> OOP allows us to define one common structure called a class
+
+### Step 2: Class and Object
 What is a Class?
 A class is a blueprint or template used to create objects
+Ex: Think about a building blueprint
+The blueprint is not the actual house, It only describes how houses should be created
+class Student:
+    pass
 
 OOP equivalent:
 Class -> Blueprint
 Object -> Real Instance
-
-Example:
-class Student:
-    pass # This creates a class-> othing is stored yet kadaa
-
-What is an Object? - A real instance created from a class
+##What is an object?: An object is an actual item created from the class
 class Student:
     pass
-s1 = Student()
-# student anedi class
-# s1 is object anamaata
+student1 = Student()
+student2 = Student()
+#Student is the class
+#student1 is an object
+#student2 is another object
+Both objects were created using the same class
+
+##Oka Real-World Scenarioloo chudham::
+Consider a class called "Car"
+The class describes that every car can have: Brand, Colour, Speed, Fuel
+The actual objects can be:
+Car 1: Toyota, white, 80 km/h
+Car 2: BMW, black, 120 km/h
+Car 3: Tesla, red, 100 km/h
+The structure is the same, but every object has different data
+
+##Step 3: Attributes: An attribute is a variable that belongs to an object
+class Student:
+    pass
+student1 = Student()
+student1.name = "Afreen"
+student1.age = 25
+student1.course = "Python"
+
+print(student1.name)
+print(student1.age)
+print(student1.course) -> are attributes of the student1 object
+
+##We can create another student:
+student2 = Student()
+student2.name = "Rahul"
+student2.age = 22
+student2.course = "AI"
+print(student2.name) -> Each object keeps its own information
+
+##Step 4: Methods: A method is a function written inside a class
+#A normal function:
+def greet():
+    print("Hello")
+
+#A method inside a class:
+class Student:
+    def greet(self):
+        print("Hello")
+#We call it using an object:
+student1 = Student()
+student1.greet()
+##The main difference is:
+-> A function normally exists independently
+-> A method belongs to a class or object
 
 Class
   |
@@ -76,14 +170,15 @@ class Student:
 s1 = Student() # Create Object
 s1.display() # Call Method
 
-# Understanding self
+Step 5: Understanding self: self represents the current object calling the method
 class Student:
-    def display(self):
-        print("Hello Geethika")
-s1 = Student()
-s1.display()
-
-Student.display(s1) # Python internally does this
+    def introduce(self):
+        print("I am a student")
+student1 = Student()
+student1.introduce()
+##When Python executes: student1.introduce()
+Python internally treats it approximately like: Student.introduce(student1) -> Therefore self refers to student1
+##For another object: student2.introduce() -> self refers to student2
 
 # Constructor (init)
 => Without constructor:
