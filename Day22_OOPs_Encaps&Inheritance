@@ -25,25 +25,25 @@ How does a college ERP store thousands of students?
 # Ikkadee Objects use avuthaay
 
 OOP antee?
-Object-Oriented Programming is a programming way that organizes software around objects rather than individual variables and functions
+Object-Oriented Programming is a programming approach that organizes software around objects rather than depending on individual variables and functions
 -> OOP is a way of designing software by creating real-world objects with properties and behaviors
 
 Real World Example - Consider a Student
-# Every student has: Properties (Data)
+# Every student has: Properties(Data)/Attrbutes/Parameters - information about the object
 Name
 Age
 CGPA
 Branch
 
-# Behaviors (Actions)
+# Behaviors(Actions)/Methods/Functions - actions the object can perform
 Study
 Attend Class
 Write Exam
 Submit Assignment
 
 In OOP we create objects that contain:
-Data(Properties/Attributres) — information about the object
-Behaviour(Mentods/Functions) — actions the object can perform
+Data(Properties/Attributes/Parameters) — information about the object
+Behaviour(Methods/Functions) — actions the object can perform
 
 Complete Learning Path chudandii
 We will learn OOP in this order:
@@ -90,11 +90,10 @@ student2 = {
     "name": "Anitha",
     "age": 22,
     "course": "Data Science"
-} ## This is better, but we still do not have a proper reusable structure -> OOP allows us to define one common structure called a class
+} ## per reusable stThis is better, but we still do not have a proructure -> OOP allows us to define one common structure called a class
 
 ### Step 2: Class and Object
-What is a Class?
-A class is a blueprint or template used to create objects
+What is a Class?: A class is a blueprint or template used to create objects
 Ex: Think about a building blueprint
 The blueprint is not the actual house, It only describes how houses should be created
 class Student:
@@ -103,7 +102,7 @@ class Student:
 OOP equivalent:
 Class -> Blueprint
 Object -> Real Instance
-##What is an object?: An object is an actual item created from the class
+##What is an object?: An object is an actual item/instance created from the class
 class Student:
     pass
 student1 = Student()
@@ -141,6 +140,20 @@ student2.age = 22
 student2.course = "AI"
 print(student2.name) -> Each object keeps its own information
 
+### Understanding Classes and Objects with Poco mobile
+class Poco:
+          def split_screen():
+                    return "kjhsdjg"
+          def calculator():
+                    return "kjahsdkj"
+          def camera():
+                    return "kashdk"
+pocom2pro = Poco
+pocom2pro.gestures = "ahyukfwq"
+pocom3 = Poco
+pocom2pro.camera()
+print(pocom2pro.gestures)
+
 ##Step 4: Methods: A method is a function written inside a class
 #A normal function:
 def greet():
@@ -155,13 +168,15 @@ student1 = Student()
 student1.greet()
 ##The main difference is:
 -> A function normally exists independently
--> A method belongs to a class or object
+-> A method belongs to a class or object (remember Poco mobile example)
 
 Class
   |
 Object 1
 Object 2
 Object 3
+  |
+Object1 = Class
 
 # Ee simple example chudandi
 class Student:
@@ -241,7 +256,6 @@ CGPA : 8.5
 Role : AI Engineer
 
 # Four Pillars of OOP
-
  1. Encapsulation | Protect data    
  2. Inheritance   | Reuse code      
  3. Polymorphism  | Multiple forms  
