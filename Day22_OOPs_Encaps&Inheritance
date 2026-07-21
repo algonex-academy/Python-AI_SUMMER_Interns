@@ -186,19 +186,53 @@ s1 = Student() # Create Object
 s1.display() # Call Method
 
 Step 5: Understanding self: self represents the current object calling the method
-class Student:
-    def introduce(self):
-        print("I am a student")
+class nanda:
+    def __init__(self, name):
+        self.name = name
 student1 = Student()
 student1.introduce()
+
+student1 = Student("Ayesha")
+student2 = Student("Rahul")
+
+For student1:
+self.name = "Ayesha"
+For student2:
+self.name = "Rahul" # Each object stores its own data.
+
+print(student1.name) # Ayyesha
+print(student2.name) # Rahul
+
 ##When Python executes: student1.introduce()
 Python internally treats it approximately like: Student.introduce(student1) -> Therefore self refers to student1
 ##For another object: student2.introduce() -> self refers to student2
 
-# Constructor (init)
+##### Without self, Python would not know which object's data you want to access or modify
+class Student:
+    def __init__(self, name):
+        self.name = name
+#name is the value received by the constructor
+self.name is the value stored inside the object
+
+# Constructor (__init__): __init__() is a special method that runs automatically whenever an object is created
 => Without constructor:
 class Student:
     pass # No data
+
+##Add Methods - A method is a function written inside a class
+class Student:
+    def __init__(self, name, course):
+        self.name = name
+        self.course = course
+    def introduce(self):
+        print("My name is", self.name)
+        print("I am learning", self.course)
+
+#Create an object and call the method:
+student1 = Student("Ayesha", "Python") #My name is Ayesha
+student1.introduce() # I am learning Python
+#-> The object is automatically passed as self
+This: student1.introduce() is internally similar to: Student.introduce(student1)
 
 => With constructor:
 class Student:
@@ -216,6 +250,9 @@ s1 = Student("Rahul",8.5)
 ''' Object stores:
 name -> Rahul
 cgpa -> 8.5 '''
+
+When this executes: Student("Ayesha", 9.4)
+Python automatically calls: __init__(self, "Ayesha", 9.4)
 
 # Accessing Attributes
 print(s1.name) # Rahul
@@ -254,6 +291,54 @@ Student Profile
 Name : Ramya
 CGPA : 8.5
 Role : AI Engineer
+
+##Step 7: Instance Variables: Variables that are different for every object are called instance variables
+class Employee:
+    def __init__(self, name, salary):
+        self.name = name
+        self.salary = salary
+employee1 = Employee("Ayesha", 50000)
+employee2 = Employee("Rahul", 65000)
+
+print(employee1.salary)
+print(employee2.salary)  # Here, name and salary are instance variables
+
+###Step 8: Class Variables: A class variable is shared by all objects of the class
+class Employee:
+    company = "Algonex IT Solutions"
+    def __init__(self, name):
+        self.name = name
+
+employee1 = Employee("Ayesha")
+employee2 = Employee("Rahul")
+
+print(employee1.company) #Algonex IT Solutions
+print(employee2.company) #Algonex IT Solutions
+
+#IKKADA: name is an instance variable
+         company is a class variable
+
+####Step 9: Modify Object Data Using Methods - Instead of modifying data directly, we can use methods
+class BankAccount:
+    def __init__(self, account_holder, balance):
+        self.account_holder = account_holder
+        self.balance = balance
+    def deposit(self, amount):
+        self.balance = self.balance + amount
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance = self.balance - amount
+        else:
+            print("Insufficient balance")
+
+    def check_balance(self):
+        print("Current balance:", self.balance)
+
+account1 = BankAccount("Ayesha", 10000)
+account1.deposit(5000)
+account1.withdraw(3000)
+account1.check_balance() #Current balance: 12000 -> Idee proper OOP design because the data and operations are placed together
 
 # Four Pillars of OOP
  1. Encapsulation | Protect data    
@@ -319,11 +404,12 @@ PILLAR 1 — ENCAPSULATION
 => Encapsulation is the process of bundling data(Attributes) and methods(Functions) together 
 while restricting direct access to sensitive information
 -> Encapsulation is the practice of protecting and controlling data by allowing access only through well-defined methods instead of direct manipulation
-
+-> Encapsulation means keeping data and methods together inside a class and controlling how data is accessed
 -> Also Protecting data from unauthorized access
+
 # Example: Bank Account
 For Suppose: 
-account.balance = 100000 # Anyone can modify it
+account.balance = - 100000 # Anyone can modify it
 
 # Without Encapsulation
 class BankAccount:
@@ -331,22 +417,53 @@ class BankAccount:
         self.balance = 10000
 acc = BankAccount()
 acc.balance = -999999 # Dangerous as anyone can change
+# We should not allow anyone to set the balance directly
 
-# With Encapsulation
+# With Encapsulation - We can protect it using a private-like variable
 class BankAccount:
     def __init__(self):
         self.__balance = 10000 # __balance # Private variable
 
 Example: 
 class BankAccount:
-    def __init__(self):
-        self.__balance = 10000
-    def get_balance(self):
-        return self.__balance
-Now: acc.get_balance() # Allowed aypothadii
-But: acc.__balance # Blocked 
+    def __init__(self, balance):
+        self.__balance = balance
 
-Encapsulation means Protect important data and allow access only through controlled methods.
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+    def check_balance(self):
+        return self.__balance
+
+account = BankAccount(10000)
+account.deposit(5000)
+print(account.check_balance()) #15000
+
+The double underscore: __balance indicates that the variable should not be accessed directly from outside the class
+This will not work normally: print(account.__balance)
+It produces an AttributeError
+
+### Getter and Setter Methods
+A getter reads data
+A setter updates data
+
+class Employee:
+    def __init__(self, salary):
+        self.__salary = salary
+    def get_salary(self):
+        return self.__salary
+    def set_salary(self, salary):
+        if salary > 0:
+            self.__salary = salary
+        else:
+            print("Salary must be positive")
+
+employee = Employee(50000)
+print(employee.get_salary())
+employee.set_salary(60000)
+print(employee.get_salary())
+
+Encapsulation means Protect important data and allow access only through controlled methods
 Real Industry Examples
 # Banking
 Balance
