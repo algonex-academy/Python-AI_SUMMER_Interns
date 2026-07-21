@@ -186,38 +186,48 @@ s1 = Student() # Create Object
 s1.display() # Call Method
 
 Step 5: Understanding self: self represents the current object calling the method
-class nanda:
-    def __init__(self, name):
-        self.name = name
-student1 = Student()
-student1.introduce()
-
-student1 = Student("Ayesha")
-student2 = Student("Rahul")
-
-For student1:
-self.name = "Ayesha"
-For student2:
-self.name = "Rahul" # Each object stores its own data.
-
-print(student1.name) # Ayyesha
-print(student2.name) # Rahul
-
-##When Python executes: student1.introduce()
-Python internally treats it approximately like: Student.introduce(student1) -> Therefore self refers to student1
-##For another object: student2.introduce() -> self refers to student2
-
-##### Without self, Python would not know which object's data you want to access or modify
 class Student:
     def __init__(self, name):
         self.name = name
+    def introduce(self):
+           print(self.name)
+           
+s = Student("Jyoshna")
+student1.introduce()
+# student1 = Student("Ayesha")
+# student2 = Student("Rahul")
+
+For student1: self.name = "Ayesha"
+For student2:
+self.name = "Rahul" # Each object stores its own data
+
+print(student1.name) # Ayesha
+print(student2.name) # Rahul
+
+##When Python executes: student1.introduce()
+Python internally treats it like: Student.introduce(student1) -> Therefore self refers to student1
+##For another object: student2.introduce() -> self refers to student2
+
+##### Without self - Python would not know which object's data you want to access or modify
+class Student:
+    def __init__(self, name):
+        self.name = name
+        print(name, self.name)
+U = Student("ANitha")
+# Self will provide the paramter value to the current object
 #name is the value received by the constructor
 self.name is the value stored inside the object
 
 # Constructor (__init__): __init__() is a special method that runs automatically whenever an object is created
-=> Without constructor:
-class Student:
-    pass # No data
+class Algonex:
+          def f1():
+                    return "shlu"
+          def f2():
+                    return "aksjglj"
+          def f3():
+                    return "kagsu"
+D = Algonex
+D.f2()
 
 ##Add Methods - A method is a function written inside a class
 class Student:
@@ -229,8 +239,9 @@ class Student:
         print("I am learning", self.course)
 
 #Create an object and call the method:
-student1 = Student("Ayesha", "Python") #My name is Ayesha
-student1.introduce() # I am learning Python
+student1 = Student("Ayesha", "Python") 
+student1.introduce() #My name is Ayesha
+                      I am learning Python
 #-> The object is automatically passed as self
 This: student1.introduce() is internally similar to: Student.introduce(student1)
 
@@ -292,7 +303,28 @@ Name : Ramya
 CGPA : 8.5
 Role : AI Engineer
 
-##Step 7: Instance Variables: Variables that are different for every object are called instance variables
+# Create class with constructor & other methods and call it
+# Create class with constructor & other methods and call it
+class Student:
+          def __init__(self,name,cgpa):
+                    self.name = name
+                    self.cgpa = cgpa
+                    print(name, cgpa)
+          def Py_Interns(self):
+                    print(self.cgpa)
+          def Fellows(self):
+                    print("Dilli from Kaidi") # Dilli from Kaidi
+                    return "Dilli from Kaidi" # 'Dilli from Kaidi'
+                    print("kashdljgal")
+    
+# Create Object:
+s1 = Student("Rahul",8.5)
+# print(s1.name, s1.cgpa) # Accesing attributes
+s1.Py_Interns()
+s1.Fellows()
+s1.name # 'Rahul'
+
+##Step 7: Instance Variables: Variables that are different for every object are called instance/object variables
 class Employee:
     def __init__(self, name, salary):
         self.name = name
@@ -308,7 +340,6 @@ class Employee:
     company = "Algonex IT Solutions"
     def __init__(self, name):
         self.name = name
-
 employee1 = Employee("Ayesha")
 employee2 = Employee("Rahul")
 
@@ -341,10 +372,10 @@ account1.withdraw(3000)
 account1.check_balance() #Current balance: 12000 -> Idee proper OOP design because the data and operations are placed together
 
 # Four Pillars of OOP
- 1. Encapsulation | Protect data    
- 2. Inheritance   | Reuse code      
- 3. Polymorphism  | Multiple forms  
- 4. Abstraction   | Hide complexity 
+ 1. Encapsulation | Protect data(__privatevariable)   
+ 2. Inheritance   | Reuse code  (One class methods+Attributes used in child classes)    
+ 3. Polymorphism  | Multiple forms (One method used across various subclasses)
+ 4. Abstraction   | Hide complexity/logic shows only result 
 
 # Industry Examples
 # Instagram
@@ -400,9 +431,8 @@ cgpa = 0                                                100 Users
 salary = 0 # Ilaa rasthaara?                            1000 Users
                                                         100000 Users # Complexity explodes andukee theze 4 pillars were created to manage that complexity
 
-PILLAR 1 — ENCAPSULATION
-=> Encapsulation is the process of bundling data(Attributes) and methods(Functions) together 
-while restricting direct access to sensitive information
+PILLAR 1 — ENCAPSULATION (__Privatevariable)
+=> Encapsulation is the process of bundling/combining data(Attributes) and methods(Functions) together while restricting direct access to sensitive information
 -> Encapsulation is the practice of protecting and controlling data by allowing access only through well-defined methods instead of direct manipulation
 -> Encapsulation means keeping data and methods together inside a class and controlling how data is accessed
 -> Also Protecting data from unauthorized access
@@ -412,11 +442,13 @@ For Suppose:
 account.balance = - 100000 # Anyone can modify it
 
 # Without Encapsulation
+#Without Encapsulation - Anyone can change data from outside class(NO SECURITY)
 class BankAccount:
     def __init__(self):
         self.balance = 10000
 acc = BankAccount()
 acc.balance = -999999 # Dangerous as anyone can change
+print(acc.balance)
 # We should not allow anyone to set the balance directly
 
 # With Encapsulation - We can protect it using a private-like variable
@@ -425,6 +457,7 @@ class BankAccount:
         self.__balance = 10000 # __balance # Private variable
 
 Example: 
+# With Encapsulation - Use (__variable) to secure and give controlled access to certain methods
 class BankAccount:
     def __init__(self, balance):
         self.__balance = balance
