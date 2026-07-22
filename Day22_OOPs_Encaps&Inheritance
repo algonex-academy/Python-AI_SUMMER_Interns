@@ -591,8 +591,8 @@ All of them have:
 Name
 Email
 Phone
-Login
-Logout
+Login()
+Logout()
 
 Now ask yourself: Should we write these features 3 times?
 class Student:
@@ -683,42 +683,32 @@ Student: Student automatically gets:
 name
 display()
 
-Real College Example
-# Parent:
+Real College Example of Inheritance
+# Real College Example of Inheritance
+# Parent class
 class Person:
-    def __init__(
-        self,
-        name,
-        email
-    ):
+    def __init__(self,name,email, contact):
         self.name = name
         self.email = email
+        self.contact = contact
+        print(name, email, contact)
     def login(self):
         print("Login Successful")
 
-# Student:
+# Student(child class)
 class Student(Person):
     def submit_assignment(self):
-        print("Assignment Submitted")
+        print("Assignment Submitted", self.name)
 
 # Trainer:
 class Trainer(Person):
     def take_class(self):
         print("Class Started")
 
-Ippudu:
-s1 = Student(
-    "Rahul",
-    "rahul@gmail.com"
-)
-
-can do:
-s1.login()
-s1.submit_assignment()
-
-Output:
-Login Successful
-Assignment Submitted
+W = Person("Nanda", "kishore@gmail.com", 9234787362)
+W.login()
+D = Student("Nanda Kishore", "nandakishore@gmail.com", 9234787362)
+D.submit_assignment()
 
 Imagine you're building a Student Management System
 class Student:
@@ -764,8 +754,8 @@ class Trainer(User):                                    User
                                                 ┌─────────┼─────────┐
                                                 │         │         │
                                              Student   Trainer    Admin
-## Admin:                                 Everything common lives at the top
-class Admin(User):                          Everything specific lives below
+## Admin:                                 Everything common lives at the top(Parent class)
+class Admin(User):                          Everything specific lives below (Child/sub classes)
    pass
 
 # Object:
@@ -775,37 +765,27 @@ s1 = Student(
 )
 
 ### Constructor Inheritance - Students get confused here
-# Parent:
+# Constructor Inheritance with super() to add more functionality
+# Parent
 class User:
     def __init__(self,name,email):
         self.name = name
         self.email = email
 
-# Child:
+# Child
 class Student(User):
     pass
 
 # Object:
-s1 = Student(
-    "Yallamarajugari",
-    "bhuvana@gmail.com"
-) # Student inherited it
+s1 = Student("Yallamarajugari", "bhuvana@gmail.com") # Student inherited it
 
-What If Student Needs More Data?
-Student also needs: CGPA
-
+##What If Student Needs More Data? like CGPA
 class Student(User):
-    def __init__(
-        self,
-        name,
-        email,
-        cgpa
-    ):
-        super().__init__(
-            name,
-            email
-        )
+    def __init__(self, name,email,cgpa):
+        super().__init__(name,email)
         self.cgpa = cgpa
+        print(name, cgpa, email)
+Q = Student("Nagendhra", "vpn@gmail.com",99)
 ### Super() - Go to Parent Class
 # When Student object is created:
 
