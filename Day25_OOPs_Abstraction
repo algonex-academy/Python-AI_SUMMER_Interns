@@ -6,21 +6,20 @@ Polymorphism -> One Interface, Multiple Behaviors
 
 Abstraction means hiding implementation details -> But Why do we want to hide implementation details?
 Example Scenario:
-When you drive a bike: Do you know how:
+When you drive a bike, Do you know how:
 - Fuel Injection Works?
 - Piston Moves?
 - Combustion Happens?
-- Engine Timing Works?
+- Engine Timing Works?..
 
 Because the bike gives you only:
 - Accelerator
 - Brake
 - Clutch
-- Gear and hides everything else -> this is abstraction
+- Gear and rest hides everything else -> this is abstraction
 
-Abstraction says:
-Show only what the user needs
-Hide unnecessary complexity
+                      Abstraction says:
+   Show only what the user needs -> Hide unnecessary complexity
 
 Real Life Example 1: ATM working abstraction chudhamaa
 You see:
@@ -45,25 +44,22 @@ Abstraction asks: How do I hide complexity from users?
 When you press: Withdraw ₹1000
 the ATM performs thousands of operations internally - You don't care -> That's abstraction
 
-Real Life Example 2: ChatGPT
-You type: Explain Python -> You get an answer
-
+Real Life Example 2: ChatGPT (You type: Explain Python as prompt -> You get an answer)
 You don't see:
 -Neural Networks
 -Transformers
 -Tokenization
 -Vector Math
--Attention Mechanisms -> Everything hidden
+-Attention Mechanisms -> Everything hidden -> Abstraction
 
 ### Abstraction is the process of exposing only essential functionality while hiding implementation complexity
 -> Abstraction is the process of hiding implementation complexity and exposing only the essential functionality required by the user
 -> Abstraction means hiding the internal implementation details and showing only the necessary features to the user
-Abstraction -> Define WHAT should happen, not HOW it should happen
-               The user knows WHAT to do but doesn't need to know HOW it works
+                          Abstraction -> Define WHAT should happen, not HOW it should happen
+                                      -> The user knows WHAT to do but doesn't need to know HOW it works
 
-Python implements abstraction using: from abc import ABC, abstractmethod
-Where:
-ABC = Abstract Base Class
+### Python implements abstraction using: from abc import ABC, abstractmethod
+Where: ABC = Abstract Base Class
 @abstractmethod = Method that child classes must implement
 
 Why Was Abstraction Invented?: Imagine Jayakrishna using a mobile phone
@@ -134,28 +130,21 @@ You never think about
 - Binary calculations kadaaa
 Python hides everything -> This is abstraction
 
-Step 4: Example without Abstraction )Suppose we create a TV)
-
+Step 4: Example without Abstraction (Suppose we create a TV)
 class TV:
     def power_supply(self):
-        print("Power On")
-    def motherboard(self):
-        print("Motherboard Started")
-    def display(self):
+        print("Power On")                                      # Output
+    def motherboard(self):                                      Power On
+        print("Motherboard Started")                            Motherboard Started
+    def display(self):                                          Display Activated
         print("Display Activated")
 
-tv = TV()
-tv.power_supply()
-tv.motherboard()
-tv.display()
-
-# Output
-Power On
-Motherboard Started
-Display Activated
+t = TV()
+t.power_supply()
+t.motherboard()
+t.display()
 
 Problem: The user should never call all these methods
-
 Instead, the user only wants -> Turn ON TV
 
 Step 5: With Abstraction
