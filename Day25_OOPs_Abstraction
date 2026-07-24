@@ -191,25 +191,24 @@ tv.turn_on() -> Implementation is hidden anthee kadaa
 Step 6: How Python Supports Abstraction
 Python provides abstraction using
 - Abstract Classes
-- Abstract Methods -> These are available in the abc module
-abc -> Abstract Base Class
+- Abstract Methods -> These are available in the abc module(Abstract Base Class)
 
-Step 7: Import abc Module
-from abc import ABC, abstractmethod # ABC -> Abstract Base Class
+Step 1: Import abc Module
+from abc import ABC,abstractmethod # ABC -> Abstract Base Class
 
-Step 8: Creating an Abstract Class
+Step 2: Creating an Abstract Class
 from abc import ABC
 class Vehicle(ABC):
     pass
 
-Step 9: Creating an Abstract Method
-from abc import ABC, abstractmethod
+Step 3: Creating an Abstract Method
+from abc import ABC,abstractmethod
 class Vehicle(ABC):
-    @abstractmethod    #Ikkada @abstractmethod menas Every child class must implement the start() method
+    @abstractmethod    #Ikkada @abstractmethod means Every child class must implement the start() method
     def start(self):
         pass
 
-Step 10: Child Class
+Step 4: Child Class
 from abc import ABC, abstractmethod
 class Vehicle(ABC):
     @abstractmethod
@@ -218,34 +217,17 @@ class Vehicle(ABC):
 class Car(Vehicle):
     def start(self):
         print("Car Started")
-
 car = Car()
 car.start()
 
 
-Step 11: What if Child Doesn't Implement?
-from abc import ABC, abstractmethod
-class Vehicle(ABC):
-    @abstractmethod
-    def start(self):
-        pass
-class Bike(Vehicle):
-    pass
-bike = Bike()
-
-#Output
-TypeError:
-Can't instantiate abstract class Bike
-with abstract method start -> Python forces the developer to implement the abstract method
-
 Step 12: Okayyy Another Real-World Example - Payment Gateway
 Suppose meeru building an e-commerce application
-Users can pay through - Credit Card, UPI, PayPal, Net Banking
+Users can pay through - Credit Card, UPI, PayPal, Net Banking...
 -> Every payment method has a different implementation, but all must support a pay() method
 
 from abc import ABC, abstractmethod
 class Payment(ABC):
-
     @abstractmethod
     def pay(self, amount):
         pass
@@ -253,27 +235,22 @@ class Payment(ABC):
 class CreditCard(Payment):
     def pay(self, amount):
         print(f"Paid ₹{amount} using Credit Card")
-
 class UPI(Payment):
     def pay(self, amount):
         print(f"Paid ₹{amount} using UPI")
-
 class PayPal(Payment):
     def pay(self, amount):
         print(f"Paid ₹{amount} using PayPal")
 
-payments = [
-    CreditCard(),
-    UPI(),
-    PayPal()]
-for payment in payments:
-    payment.pay(500)
+payments = [CreditCard(), UPI(), PayPal()]
+for p in payments:
+    p.pay(500)
 
 ### Ikkada Why use abstraction here?
 The checkout system only needs to call: payment.pay(amount)
 -> It doesn't care whether the payment happens via UPI, Credit Card, or PayPal. Each class hides its own implementation details
 
-Step 17: Advantages of Abstraction
+### Advantages of Abstraction
 -> Reduces code complexity
 -> Hides unnecessary implementation details
 -> Makes code easier to maintain
@@ -282,15 +259,13 @@ Step 17: Advantages of Abstraction
 -> Makes large applications easier to extend and test
 -> Encourages cleaner, modular design
 
-Abstraction -> Define the rules        Payment
-Child Classes -> Implement the rules     │
-                                  pay() [Abstract]
-                                          │
-                                ┌─────────┴─────────┐
-                                │                   │
-                               UPI                Card
-                                │                   │
-                            pay()               pay()
+Abstraction class -> Define the rules        Payment [Abstract class]
+Child Classes -> Implement the rules                    │
+                                              pay() [Abstract method]
+                                              ┌─────────┴─────────┐
+                                             UPI(Child class)    Card(child class)
+                                                │                     │
+                                               pay()                pay()
 
 ###Suppose you're building an Employee Management System at Algonex
 Mana HR person clicks: Add Employee
@@ -304,6 +279,10 @@ Internally, the system:
 - Creates payroll account
 - Logs activity  ==>The HR doesn't know these steps
 #They only know: Employee Added Successfully -> This is Abstraction
+
+Data = ["Ganesh", "Jyoshna", "Anitha","Nagendhra","Jithendhra"]
+if "Ganesh" in Data:
+      print("Your details already exists in databse do sign in")
 
 ####Python Example Without Abstraction
 class Payment:
@@ -350,12 +329,12 @@ payment3.pay() #Processing Net Banking Payment
 ### Notice ikkada main program only calls pay() -> It doesn't need to know the implementation details for each payment method
 
 
-
-   Encapsulation                                                        Abstraction         
-Protect Data/ Hides data by controlling access                                                   | Hide Complexity/ Hides implementation details     
-Focus on Security & Integrity/ ocuses on how an object's data is protected                          | Focus on Simplicity/Focuses on what an object can do
-Controls Access/Implemented using access conventions (public, protected, private) and getters/setters | Controls Visibility/Implemented using abstract classes and methods 
-Example: payment.pay(amount)       |Example: keeping balance private in a BankAccount class
+### Diff btw Encapsulation VS Abstraction
+   Encapsulation                                                                                Abstraction         
+Protect Data/ Hides data by controlling access                                    | Hide Complexity/ implementation details     
+Focus on Security & Integrity/ focuses on how an object's data is protected        | Focus on Simplicity/on what an object can do
+Controls Access/Implemented using access conventions (public, protected(_), private(__)) and getters/setters | Controls Visibility/Implemented using abstract classes and methods 
+Example: payment.pay(amount)                                                                          |Example: keeping balance private in a BankAccount class
 
 -> Abstraction in Python is implemented using abstract classes and abstract methods to define a common contract that child classes must follow while hiding implementation details
 => Abstraction is the OOP principle of exposing only the essential functionalities of an object while hiding its internal implementation details
