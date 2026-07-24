@@ -1,11 +1,11 @@
-===> Garbage Collection in Python is the automatic process of reclaiming memory occupied by objects that are no longer reachable
+===> Garbage Collection in Python is the automatic process of reclaiming/refreshing memory occupied by objects that are no longer reachable/not needed with reference counting
 Python uses reference counting for most objects and a cyclic garbage collector to clean up circular references
 
-Example chudhaaama: Reference Counting
+Example for Reference Counting in garbage collection:
 Step 1: Create an Object
-a = [10, 20, 30]
+a = [10, 20,30]
 Memory:
-a  ->[10, 20, 30]
+a  ->[10, 20,30]
 Reference Count = 1 # The list object is stored in memory, and a points to it
 
 Step 2: Create Another Reference
@@ -25,11 +25,10 @@ The object is not deleted because b is still using it
 Step 4: Delete the Last Reference
 del b
 
-Ikkada Memory:
+#Memory:
 No variables point to the object
 Reference Count = 0
-Python immediately removes the list from memory
-This is automatic garbage collection through reference counting
+Python immediately removes the list from memory -> This is automatic garbage collection through reference counting
 
 #With garbage collection:
 Customer 1 Cart -> Deleted 
