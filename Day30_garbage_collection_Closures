@@ -1,0 +1,76 @@
+===> Garbage Collection in Python is the automatic process of reclaiming memory occupied by objects that are no longer reachable
+Python uses reference counting for most objects and a cyclic garbage collector to clean up circular references
+
+Example chudhaaama: Reference Counting
+Step 1: Create an Object
+a = [10, 20, 30]
+Memory:
+a  ->[10, 20, 30]
+Reference Count = 1 # The list object is stored in memory, and a points to it
+
+Step 2: Create Another Reference
+b = a
+Memory:
+a ──┐
+[10, 20, 30]
+b ──┘   #Reference Count = 2
+Now both a and b refer to the same list
+
+Step 3: Delete One Variable
+del a
+Memory:
+b -> [10, 20, 30] #Reference Count = 1
+The object is not deleted because b is still using it
+
+Step 4: Delete the Last Reference
+del b
+
+Ikkada Memory:
+No variables point to the object
+Reference Count = 0
+Python immediately removes the list from memory
+This is automatic garbage collection through reference counting
+
+#With garbage collection:
+Customer 1 Cart -> Deleted 
+Customer 2 Cart -> Deleted 
+Customer 3 Cart -> Deleted  -> Memory is reused 
+##This is why long-running applications such as web servers rely on Python's automatic memory management
+
+import gc
+print("Garbage Collector Enabled:", gc.isenabled())
+
+class Employee:
+    def __init__(self, name):
+        self.name = name
+        print(f"{self.name} object created")
+    def __del__(self):
+        print(f"{self.name} object destroyed")
+
+emp = Employee("Rahul")
+print("Working with object...")
+del emp
+print("Program Finished")
+
+##When del emp removes the last reference, Python can destroy the object.
+Note: The exact timing of __del__() is not guaranteed in every Python implementation
+-> In CPython it often runs immediately when the reference count reaches zero
+
+
+
+#######Closures in Python
+A closure is a nested function that remembers and can access variables from its outer (enclosing) function even after the outer function has finished executing
+                              A closure "closes over" the variables of its outer function
+
+# Example chudhaama
+def outer():
+    message = "Welcome to Python"
+    def inner():
+        print(message)
+    return inner
+
+greet = outer()
+greet()
+
+--> A closure is simply a function that remembers the environment in which it was created. Even after the outer function ends, the inner function can still access the outer variables it captured
+##This makes closures powerful for creating configurable functions,encapsulating stateand building decorators
