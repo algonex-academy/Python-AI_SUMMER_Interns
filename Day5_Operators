@@ -29,6 +29,9 @@ Operator              Example
 %     Modulus (remainder)       10 % 3  # 1
 **    Power                    print(2**3)   # 8
 
+/ returns the true division result, typically a float
+// performs floor division, rounding down toward negative infinity
+
 2. COMPARISON OPERATORS(Mainly used in conditional statements to compare values -> True, False
 
  Operator  Meaning          
@@ -42,11 +45,14 @@ Operator              Example
 if cgpa = 7:  # = means assignment
 -> if cgpa == 7: # IDI Correct
 
+= assigns a value
+== compares two values
+
 3. LOGICAL OPERATORS-> Used to combine conditions
  Operator  Meaning              
-and    | Both conditions true
-or     | At least one true    
-not    | Reverse result       
+and    | True when both conditions are true
+or     |	True when at least one condition is true  
+not    | Reverses the Boolean result      
 
 Ex: print(True and True) # True
 print(True or False) # True
@@ -58,21 +64,32 @@ skills = "Python"
 if cgpa >= 7 and skills == "Python":
     print("Eligible")
 
+graduation_year = 2025
+python_skill = True
+eligible = graduation_year <= 2026 and python_skill
+print(eligible)
+
 4. ASSIGNMENT OPERATORS -> Used to assign/update values
 Operator          | Example  
-=                 | x = 5  
-+=(Increment)     | x += 2 , x = x+2
--= (Decrement)    | x -= 2 , x = x-2
+=                 | x = 5           Assign 5
++=(Increment)     | x += 2 ,     x = x+2
+-= (Decrement)    | x -= 2 ,     x = x-2
 *=                | x *= 2
-/=, //=           | x /= 5
-%=                | x %= 3
+/=, //=           | x /= 5         x = x / 2
+%=                | x %= 3         x = x % 3
+**=	                x **= 2       	x = x ** 2
 
 Example: 
 count = 5
 count += 1
 print(count) # 6
 
-5. MEMBERSHIP OPERATORS -> Check if value exists       
+EX: balance = 1000
+balance += 500
+balance -= 200
+print(balance)
+
+5. MEMBERSHIP OPERATORS -> Membership operators check whether a value exists in a sequence or collection    
 in     | exists         
 not in | does not exist 
 
@@ -89,14 +106,34 @@ search systems, validation, filtering
 is     | same object      
 is not | different object 
 
-a = 10
-b = 10
-print(a is b)
+a = [10, 20]
+b = a
+c = [10, 20]
+
+print(a == c) # True
+print(a is c) # False
+print(a is b) # True
+
+== compares values for equality
+is checks object identity
 
 7. BITWISE OPERATORS (Advanced) -> Used in low-level operations
+-> Bitwise operators operate on the binary representation of integers
+
 Operator  Meaning 
-    &      | AND     
-    ^      | XOR     
+  &        | AND     
+ |         | Bitwise OR 
+ ^         | Bitwise XOR 
+ ~         | Bitwise NOT 
+ <<        | Left shift 
+ >>        | Right shift 
+
+a = 5
+b = 3
+print(a & b)
+print(a | b)
+print(a ^ b)
+
 5 # 101
 3 # 011
 
@@ -108,7 +145,7 @@ Convert:
 ------------
     001 # Output 1
 
-Rule
+Rule:
 1 & 1 = 1
 Else 0
 
@@ -135,7 +172,7 @@ print(5 << 1)
 
 Binary:
 101
-↓
+ |
 1010
 Output: 10
 
@@ -144,16 +181,14 @@ print(5 >> 1)
 
 Binary:
 101
-↓
+ |
 10
 
 Output: 2
+Bitwise operators are used in areas such as low-level programming, flags, permissions, and binary data processing
 
-Many students see:
-and, or, not
-
-and
-&, |, ^, ~ -> and think they do the same thing, they don't
+Many students see: and, or, not
+and &, |, ^, ~ -> and think they do the same thing, they don't
 
 THE MOST IMPORTANT DIFFERENCE
 1. Logical AND
@@ -170,7 +205,6 @@ Works on: Binary bits
  Used In             | Conditions   | Low-level operations                        
  Backend Usage       | Massive      | Limited              
  AI Usage            | Massive      | Rare                 
-
 
 -> Logical operators help software make decisions
 -> Bitwise operators help software manipulate binary data
@@ -189,4 +223,98 @@ else:
 -> How does Swiggy calculate total?
 -> How does LinkedIn check eligibility?
 -> How does Instagram validate login? -> Then operators become meaningful
+
+Module 5.2 — Expressions and Operator Precedence
+Expression: An expression is a combination of values, variables, operators, and possibly function calls that Python evaluates to produce a result
+Ex: 10 + 20
+price * quantity
+age >= 18
+
+Operator precedence: Python follows precedence rules to determine the order of evaluation
+Priority	Operators
+Highest - ()
+         	**
+         	Unary +, -, ~
+         	*, /, //, %
+         	+, -
+         	Comparisons, in, is
+         	not
+         	and
+Lowest	-  or
+
+result = 10 + 2 * 3
+print(result)# 16- Multiplication occurs before addition
+
+result = (10 + 2) * 3
+print(result) #36
+
+result = 2 ** 3 ** 2
+print(result) # 512 because 2 ** (3 ** 2)
+Note: Some operators at the same precedence level have different associativity rules,Exponentiation is right-associative
+
+You do now: print(10 + 5 * 2 - 3)
+print((10 + 5) * 2 - 3)
+print(20 / 5 + 2 ** 3)
+print(10 > 5 and 5 < 3 or True)
+
+17
+27
+12.0
+True
+Productrequirement: Build a Course Fee Calculator for Algonex IT Solutions
+The application must:
+- Accept a student's name.
+- Accept course fee.
+- Accept number of installments.
+- Calculate a 10% discount if the fee is ₹10,000 or above.
+- Calculate the final fee.
+- Calculate installment amount.
+- Display the result in a formatted manner.
+
+
+# Algonex Course Fee Calculator
+student_name = input("Enter student name: ")
+course_fee = float(input("Enter course fee: "))
+installments = int(input("Enter number of installments: "))
+discount = 0
+if course_fee >= 10000:
+    discount = course_fee * 0.10
+final_fee = course_fee - discount
+
+if installments > 0:
+    installment_amount = final_fee / installments
+    print("\n--- COURSE FEE SUMMARY--")
+    print("Student:", student_name)
+    print("Original Fee:", course_fee)
+    print("Discount:", discount)
+    print("Final Fee:", final_fee)
+    print("Installment Amount:", installment_amount)
+else:
+    print("Installments must be greater than zero")
+
+
+Assessment and interview questions - Technical interview questions
+1. What is an operator? What is an operand?
+2. What is the difference between / and //?
+3. What is the difference between = and ==?
+4. What is the difference between and and or?
+5. Explain operator precedence.
+6. What is implicit type conversion?
+7. What is explicit type conversion?
+8. Why does input() always return a string?
+9. What is the output of bool("False")? Why?
+10. What is the difference between is and ==?
+11. What happens when int("hello") executes?
+12. Why do we need type conversion when collecting numbers from users?
+
+Independent coding challenges
+Challenge 1 — Simple Calculator
+- Accept two numbers and an operator (+, -, *, /) from the user and display the result.
+
+Challenge 2 — Salary Calculator
+- Accept basic salary, HRA, and deductions. Calculate gross salary and net salary.
+
+Advanced Challenge
+Challenge 3 — Placement Eligibility Calculator
+Accept graduation year, coding score, and communication score. Evaluate eligibility using logical operators and comparison operators. Use a clearly stated practice rule rather than presenting it as a real hiring policy
 
