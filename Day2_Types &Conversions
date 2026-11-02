@@ -1,4 +1,19 @@
 # Basic Dtypes and Type Casting-Coversion
+
+type conversion?: Type conversion is the process of converting a value from one data type to another
+1. Implicit type conversion: Python automatically converts a value to another compatible type during an operation
+a = 10
+b = 2.5
+result = a + b
+print(result)
+print(type(result))
+
+2. Explicit type conversion (type casting) - The programmer explicitly requests a conversion
+age = "25"
+age = int(age)
+print(age)
+print(type(age))
+
 T = 10 # int
 #int -str
 type(T)
@@ -35,3 +50,27 @@ type(T)
 # # Mapping
 # T = {'Key1' : "Value1", 2: "Value2"}
 # print(T)
+
+Common type conversion functions::
+int()     	Integer	int("25") - 25
+float()   	Float	float("25.5") - 25.5
+str()	      String	str(100) - "100"
+bool()    	Boolean	bool(1) - True
+list()    	List	list("ABC") - ['A','B','C']
+tuple()   	Tuple	tuple([1,2]) - (1,2)
+set()	      Set	set([1,1,2]) - {1,2}
+
+print(int(10.9)) #10
+print(float(10)) #10.0
+print(str(100))  #100
+print(bool(0))   #False
+print(bool(10))  #True
+print(bool(""))  #False
+print(bool("False")) #True
+
+- Type conversion errors
+age = int("twenty") # ValueError- Python cannot convert the text "twenty" into an integer
+value = int("10.5") # ValueError - 
+
+value = int(float("10.5"))
+print(value) # 10- Correct Approach
