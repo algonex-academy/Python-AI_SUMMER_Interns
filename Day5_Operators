@@ -261,6 +261,7 @@ print(10 > 5 and 5 < 3 or True)
 27
 12.0
 True
+
 Productrequirement: Build a Course Fee Calculator for Algonex IT Solutions
 The application must:
 - Accept a student's name
@@ -309,10 +310,10 @@ Assessment and interview questions - Technical interview questions
 
 Independent coding challenges
 Challenge 1 — Simple Calculator
-- Accept two numbers and an operator (+, -, *, /) from the user and display the result.
+- Accept two numbers and an operator (+, -, *, /,//, in, not in) from the user and display the result
 
 Challenge 2 — Salary Calculator
-- Accept basic salary, HRA, and deductions. Calculate gross salary and net salary.
+- Accept basic salary, HRA, and deductions. Calculate gross salary and net salary
 
 Advanced Challenge
 Challenge 3 — Placement Eligibility Calculator
