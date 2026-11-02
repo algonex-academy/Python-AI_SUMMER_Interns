@@ -263,13 +263,13 @@ print(10 > 5 and 5 < 3 or True)
 True
 Productrequirement: Build a Course Fee Calculator for Algonex IT Solutions
 The application must:
-- Accept a student's name.
-- Accept course fee.
-- Accept number of installments.
-- Calculate a 10% discount if the fee is ₹10,000 or above.
-- Calculate the final fee.
-- Calculate installment amount.
-- Display the result in a formatted manner.
+- Accept a student's name
+- Accept course fee
+- Accept number of installments
+- Calculate a 10% discount if the fee is ₹10,000 or above
+- Calculate the final fee
+- Calculate installment amount
+- Display the result in a formatted manner
 
 
 # Algonex Course Fee Calculator
