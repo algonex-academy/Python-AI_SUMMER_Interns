@@ -1,5 +1,5 @@
-Inputs in Python:
-taking data from the user into the program
+User Input and Its Types in Python:
+Taking data from the user into the program or User input is information supplied to a program by the person interacting with it
 
 Without input aythee: software becomes static (antee fixed values)
 With input: software becomes interactive (you can change for diff user)
