@@ -35,6 +35,21 @@ Action Taken (printing result)
  if-elif-else | multiple conditions          
  nested if    | conditions inside conditions 
 
+Decision-making fundamentals::
+- Why software applications need decisions
+- Boolean conditions: True and False
+- How Python evaluates a condition
+- Indentation and execution flow
+- if
+- if-else
+
+Topic 1 — Why conditional statements exist
+Start with a business scenario: A student wants to enroll in a Python course. The system needs to check the student's age, course fee, discount eligibility, and installment selection
+- Can a program make decisions without conditions?
+- How does a program decide whether a user is eligible?
+- What happens when a condition is True?
+- What happens when a condition is False?
+
 1. IF CONDITION: Executes code ONLY if condition is true otherwise result is nothing 
 # Basic Syntax
 if condition:
@@ -95,6 +110,13 @@ if is_eligible:
     ...
 
 3. elif(if-elif-else) - As a real software has multiple outcomes
+Multiple business conditions
+- if-elif-else
+- Condition ordering
+- First-match execution
+- Multiple independent if statements vs an if-elif chain
+- Boundary conditions
+
 if / elif / else: More than two outcomes, Python checks top to bottom — FIRST True wins then Rest are skipped
 Mana real systems rarely have only: yes/no decisions
 Usually:
@@ -286,6 +308,12 @@ elif x > 60: result = "C"
 else:        result = "F"
 
 4. NESTED IF - Condition inside another condition (if inside another if /if-else inside another if-else) 
+Nested conditions
+- Nested if
+- Nested if-else
+- Combining conditions with and, or, and not
+- Avoiding unnecessary nesting
+
 => A condition inside another condition. Use when Stage 2 only makes sense if Stage 1 passed
 # Syntax
 if outer_condition:
@@ -409,3 +437,17 @@ elif cgpa >= 7:
 else:
     print("Skill Improvement Required")
 
+
+Challenge: Build a Placement Eligibility Engine
+Requirements:
+- Accept CGPA, attendance percentage, and Python skill status
+- CGPA must be at least 7.0
+- Attendance must be at least 75%
+- Python skill must be available
+- Display the exact reason for ineligibility
+- Display "Eligible for Placement Drive" only if all criteria are satisfied
+
+
+I am not interested in how many lines of Python code you can memorize
+I want to see how you think. When I give you a business requirement, you must identify the inputs, conditions, decisions, and outputs
+You must write the logic, test it, and explain why it works. Copying code is not development. Understanding and implementing a requirement is development
