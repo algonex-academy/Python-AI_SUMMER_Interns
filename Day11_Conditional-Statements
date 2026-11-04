@@ -4,7 +4,7 @@ A conditional statement allows the program to execute different actions based on
 
 Because without conditions - software cannot:
 - validate logins (mobile/laptop authentication, suggestion when battery <10 and<20)
-- check eligibility (voting cards >=18, Loans, marks credit score..)
+- check eligibility (voting cards >18, Loans, marks, credit score..)
 - recommend products (YT, insta recommendation based on watched category-sport,education, Devotee,shopping..)
 - filter AI responses (keeping conditions in AI prompts for diff result)
 - automate workflows(copilot agent mode asking permission 'allow' to do action)
@@ -60,10 +60,9 @@ age = int(input("Enter your age") # variable, integer datatype (Can also give in
 age =20
 if age >= 18: 
 ''' if means checking
->= means comparison
-result becomes True or False
-: starts conditional block '''
-
+   >= means comparison
+   result becomes True or False
+   : starts conditional block '''
     print("Eligible for Algonex Internship") # indentation, block execution, action happens only if condition True
 
 print(20 >= 18) # True
@@ -136,7 +135,7 @@ else:
     print("Needs Improvement")
 
 # QUESTION For Interns
-marks = 80
+marks = int(input("marks enter cheyandii"))
 if marks >= 90:
     print("A")
 elif marks >= 70:
@@ -150,7 +149,8 @@ and: ALL conditions must be True even One False makes the whole thing False
 
 # Syntax
 if condition_A and condition_B and condition_C:
-    # only runs when A, B, and C are ALL True
+    # only prints when A, B, and C are ALL True
+
 # Real example from the project
 cgpa       = 7.8
 backlogs   = 0
@@ -314,7 +314,7 @@ Nested conditions
 - Combining conditions with and, or, and not
 - Avoiding unnecessary nesting
 
-=> A condition inside another condition. Use when Stage 2 only makes sense if Stage 1 passed
+=> A condition inside another condition, Use when Stage 2 only makes sense if Stage 1 passed
 # Syntax
 if outer_condition:
     # outer is True
@@ -336,6 +336,10 @@ if number_sim in phone:
       print("login Gpay/phone/any UPI")
    if password = exist_password:
       print("Open UPI")
+   else:
+      print("Incorrect password")
+else:
+   print("Make sure your sim regsitered number in mobile")
 
 # Example:
 cgpa = 8
