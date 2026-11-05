@@ -1,0 +1,137 @@
+ALGONEX IT SOLUTIONS
+Python Developer — Real Mock Test
+
+Assessment sections
+- Round 1: Technical MCQ & Fundamentals — 20 marks
+- Round 2: Python Coding — 30 marks
+- Round 3: MySQL — 20 marks
+- Round 4: Backend/API & Debugging — 20 marks
+- Round 5: Technical Viva — 10 marks
+
+Candidate instructions::
+- No ChatGPT, Claude, Google, or external assistance
+- Write executable code wherever requested
+- Explain your logic when asked
+- Assume Python 3.11+ and MySQL 8.0
+- Use proper naming conventions
+- Candidates must not receive marks for code they cannot explain
+
+# ROUND 1 — Technical Fundamentals
+Duration: 15 Minutes (Choose the best answer)
+### Python
+1. What is the output? (2 marks)
+x = [1, 2, 3]
+y = x
+y.append(4)
+print(x)
+A. [1, 2, 3]
+B. [1, 2, 3, 4]  
+C.[4] 
+D. Error
+
+2. What is the difference between `is` and `==`?
+A. Both compare values  
+B. `is` compares identity; `==` compares equality  
+C. `==` compares memory addresses  
+D. They are interchangeable
+
+3. Which is the correct way to handle a file safely?
+A. `open()` followed by `close()` only  
+B. `with open(...) as file:`  
+C. `try: open()` only  
+D. `read_file()`
+
+4. What does a Python generator primarily provide?
+A. A list stored in memory  
+B. Lazy iteration over values  
+C. Automatic database connection  
+D. A compiled executable
+
+5. What is the purpose of `*args` in a function?
+A. Accept arbitrary keyword arguments  
+B. Accept variable positional arguments  
+C. Declare a global variable  
+D. Return multiple values
+
+### Backend and Database
+6. What does HTTP status code 404 indicate?
+A. Successful request  
+B. Unauthorized request  
+C. Resource not found  
+D. Server error
+
+7. Which HTTP method is commonly used to create a resource?
+A. GET  
+B. POST  
+C. DELETE  
+D. HEAD
+
+8. Which SQL clause filters aggregated results?
+A. WHERE  
+B. ORDER BY  
+C. HAVING  
+D. LIMIT
+
+9. What is a database index used for?
+A. Increasing duplicate records  
+B. Improving query retrieval performance  
+C. Deleting rows automatically  
+D. Encrypting all database values
+
+10. What is SQL injection?
+A. A Python syntax error  
+B. A database backup technique  
+C. An attack involving malicious SQL input  
+D. A database indexing method
+
+ROUND 2 — Python Coding Assessment
+### Problem 1 — First Non-Repeating Character
+Write a function that returns the first non-repeating character in a string
+def first_non_repeating(text):
+    pass
+
+Test cases:
+print(first_non_repeating("aabbcdd"))   # c
+print(first_non_repeating("python"))    # p
+print(first_non_repeating("aabb"))      # None
+
+Requirements:
+- Case-sensitive behavior
+- Do not use external libraries
+- Aim for O(n) time complexity
+
+### Problem 2 — Employee Salary Processing
+Given the following data:
+employees = [
+    {"name": "Ravi", "department": "IT", "salary": 50000},
+    {"name": "Priya", "department": "IT", "salary": 70000},
+    {"name": "Arjun", "department": "HR", "salary": 40000},
+    {"name": "Neha", "department": "HR", "salary": 60000},
+    {"name": "Kiran", "department": "IT", "salary": 60000}
+]
+
+Write a Python function to:
+1. Calculate average salary per department
+2. Find the highest-paid employee
+3. Return employees earning above 55000
+
+Expected average salaries:
+{
+    "IT": 60000,
+    "HR": 50000
+}
+
+### Problem 3 — Debugging
+Identify the issue and correct the code
+def add_employee(name, employees=[]):
+    employees.append(name)
+    return employees
+
+print(add_employee("Ravi"))
+print(add_employee("Priya"))
+
+Explain:
+- Why the output is unexpected
+- Why the issue occurs
+- How to correct it
+
