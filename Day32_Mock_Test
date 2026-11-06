@@ -135,3 +135,44 @@ Explain:
 - Why the issue occurs
 - How to correct it
 
+ROUND 3 — MySQL Technical Assessment
+Assume the following database table: employees
+employee_id	name	department	salary
+1	Ravi	IT	50000
+2	Priya	IT	70000
+3	Arjun	HR	40000
+4	Neha	HR	60000
+5	Kiran	IT	60000
+
+### SQL Question 1 — Second Highest Salary
+Write a query to retrieve the second-highest distinct salary
+### SQL Question 2 — Department Average
+Write a query to display each department and its average salary
+### SQL Question 3 — Employees Above Department Average
+Write a query to display employees whose salary is greater than their own department's average salary
+
+### SQL Question 4 — JOIN
+Consider:  departments (
+            department_id INT,
+            department_name VARCHAR(100)
+        )
+employees (
+    employee_id INT,
+    name VARCHAR(100),
+    department_id INT
+)
+
+-> Write a query that returns employee names and their department names, including employees who do not have a matching department
+
+ROUND5 — Technical Viva/API & Debugging
+1. Explain the difference between mutable and immutable objects in Python
+2. What happens when a Python function calls itself?
+3. How do you connect Python to MySQL?
+4. What is the purpose of a virtual environment?
+5. Explain the request-response lifecycle in FastAPI
+6. What is the difference between authentication and authorization?
+7. How would you optimize a slow SQL query?
+8. Explain the project you built during training
+9. What is Git, and how have you used it?
+10. If your application works locally but fails in production, how would you debug it?
+
