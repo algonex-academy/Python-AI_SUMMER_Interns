@@ -1,12 +1,10 @@
-ALGONEX IT SOLUTIONS
-Python Developer — Real Mock Test
+ALGONEX IT SOLUTIONS | Python Developer — Real Mock Test
 
 Assessment sections
-- Round 1: Technical MCQ & Fundamentals — 20 marks
-- Round 2: Python Coding — 30 marks
-- Round 3: MySQL — 20 marks
-- Round 4: Backend/API & Debugging — 20 marks
-- Round 5: Technical Viva — 10 marks
+- Round 1: Technical MCQ & Fundamentals 
+- Round 2: Python Coding 
+- Round 3: MySQL 
+- Round 4: Technical Viva 
 
 Candidate instructions::
 - No ChatGPT, Claude, Google, or external assistance
@@ -19,7 +17,7 @@ Candidate instructions::
 # ROUND 1 — Technical Fundamentals
 Duration: 15 Minutes (Choose the best answer)
 ### Python
-1. What is the output? (2 marks)
+1. What is the output?
 x = [1, 2, 3]
 y = x
 y.append(4)
