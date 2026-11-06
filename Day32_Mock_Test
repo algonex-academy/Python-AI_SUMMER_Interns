@@ -15,7 +15,6 @@ Candidate instructions::
 - Candidates must not receive marks for code they cannot explain
 
 # ROUND 1 — Technical Fundamentals
-Duration: 15 Minutes (Choose the best answer)
 ### Python
 1. What is the output?
 x = [1, 2, 3]
