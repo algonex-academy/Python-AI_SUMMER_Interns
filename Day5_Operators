@@ -36,8 +36,8 @@ Operator              Example
 
  Operator  Meaning          
  ==     | Equal            if name == "Ganesh"
- !=     | Not equal        
- >      | Greater than     
+ !=     | Not equal        if password != "Rocky12"
+ >      | Greater than     if score > 95
  <      | Less than        
  >=     | Greater or equal 
  <=     | Less or equal    
@@ -48,10 +48,10 @@ if cgpa = 7:  # = means assignment
 = assigns a value
 == compares two values
 
-3. LOGICAL OPERATORS-> Used to combine conditions
+3. LOGICAL OPERATORS-> Used to combine conditions when dealing with multiple conditions
  Operator  Meaning              
-and    | True when both conditions are true
-or     |	True when at least one condition is true  
+and    | True when both conditions are true (Insta username, password both should be true to get login)
+or     |	True when at least one condition is true  (give username, email, mobile number)
 not    | Reverses the Boolean result      
 
 Ex: print(True and True) # True
@@ -61,6 +61,9 @@ print(not True) # False
 Example: 
 cgpa = int(input("Enter it amigo")
 skills = "Python"
+if cgpa == 91:
+    print("He got A+")
+
 if cgpa >= 7 and skills == "Python":
     print("Eligible")
 
@@ -74,10 +77,10 @@ Operator          | Example
 =                 | x = 5           Assign 5
 +=(Increment)     | x += 2 ,     x = x+2
 -= (Decrement)    | x -= 2 ,     x = x-2
-*=                | x *= 2
+*=                | x *= 2       x = x*2  
 /=, //=           | x /= 5         x = x / 2
-%=                | x %= 3         x = x % 3
-**=	                x **= 2       	x = x ** 2
+%= (reminder)     | x %= 3         x = x % 3
+**= (Exponential)	  x **= 2       	x = x ** 2
 
 Example: 
 count = 5
