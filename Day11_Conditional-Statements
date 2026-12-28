@@ -57,7 +57,7 @@ if condition:
 
 # Example
 age = int(input("Enter your age") # variable, integer datatype (Can also give int user input)
-age =20
+age =20 # static
 if age >= 18: 
 ''' if means checking
    >= means comparison
@@ -68,8 +68,8 @@ if age >= 18:
 print(20 >= 18) # True
 print(10 >= 18) #  conditions return boolean value False
 
-SOFTWARE DECISION FLOW with Instagram Login Example
-# Pseudocode
+How SOFTWARE DECISION FLOW works with Instagram Login Example
+# Pseudocode (High-level description about the actual code) 
 IF password correct
     Login success
 ELSE
@@ -78,13 +78,13 @@ ELSE
 # Python Code
 password = 1234
 if password == "1234":
-    print("Login Successful")
+    print("Login Successful") # False
 
 2. ELSE - (When if condition becomes False?) - Else is for two possible outcomes(True/False)
 Check condition
       |
-True ? -> Login Successful 
-False ? -> Login failed
+if - True ? -> Login Successful 
+else - False ? -> Login failed
 
 # Syntax
 if condition:
@@ -144,7 +144,7 @@ elif marks>55:
     print('D')
 else:
     print("C")
-
+## condition connector(AND, OR, NOT)
 and: ALL conditions must be True even One False makes the whole thing False
 
 # Syntax
@@ -163,7 +163,7 @@ if cgpa >= 7.0 and backlogs == 0 and attendance >= 75 and hallticket:
 else:
     print("One or more criteria not met")
 
-# For OR conditions
+#  OR conditions (ATLEAST one condition should be True)
 True or True -> True
 True or False -> True
 False or True -> True
