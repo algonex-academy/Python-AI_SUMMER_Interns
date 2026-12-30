@@ -2,7 +2,7 @@ Loops in Python
 
 Let's START WITH A REAL PROBLEM: Why loops exist?
 What if Algonex has 500 students? 
-Will you write:
+Will you write: 
 print("Vamsi Priya")
 print("Jaswanth")
 print("Indumathi") -> until 500 times? -> Obviously Nooo right 
